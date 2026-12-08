@@ -105,6 +105,14 @@
   }
   function notify(msg) { window.dispatchEvent(new CustomEvent('gemini-status', { detail: msg })); }
 
+  /* Gemini 3 Flash әдепкіде ұзақ «ойланады» — сабақ материалына бұл қажет емес, деңгейін төмендетеміз */
+  const noThink = new Set();
+  function withThinking(model, body) {
+    if (!/^gemini-[3-9]/.test(model) || /lite|image/.test(model) || noThink.has(model) || !body.generationConfig || body.generationConfig.responseModalities) return body;
+    const g = Object.assign({}, body.generationConfig, { thinkingConfig: { thinkingLevel: 'low' } });
+    return Object.assign({}, body, { generationConfig: g });
+  }
+
   /* kind: 'textModel' | 'imageModel'. Модель жабылса (404), Google ұсынған немесе ең жаңа модельге өзі ауысады. */
   async function call(kind, body, signal) {
     const s = getSettings();
@@ -115,9 +123,12 @@
     let busy = 0, persist = model;
     for (let attempt = 0; attempt < 8; attempt++) {
       tried.push(model);
-      res = await post(model, body, signal);
+      window.dispatchEvent(new CustomEvent('ai-model', { detail: model }));
+      const b = withThinking(model, body);
+      res = await post(model, b, signal);
       text = await res.text();
       if (res.ok) break;
+      if (res.status === 400 && b !== body && /thinking/i.test(text)) { noThink.add(model); tried.pop(); continue; }
       const gone = res.status === 404 || (res.status === 400 && /no longer available|deprecated|not found|not supported for generateContent/i.test(text));
       const perDay = /PerDay|per day|daily/i.test(text);
       const overloaded = [500, 502, 503, 504].includes(res.status) || (res.status === 429 && !perDay);
@@ -184,6 +195,7 @@
     })));
     messages[messages.length - 1].content += '\n\nОтветь строго одним JSON-объектом, без пояснений и без ```.';
     const body = { model: 'openrouter/free', messages, temperature: temperature == null ? 0.7 : temperature, response_format: { type: 'json_object' } };
+    window.dispatchEvent(new CustomEvent('ai-model', { detail: 'OpenRouter' }));
     let last = null;
     for (let attempt = 0; attempt < 3; attempt++) {
       let res;
@@ -214,32 +226,54 @@
   }
 
   /* Текст → JSON: алдымен Gemini, ол істемесе — қосалқы ИИ */
+  const HEDGE_MS = (window.METODIST_CONFIG || {}).hedgeMs || 75000; // Gemini осынша уақытта жауап бермесе, резервті қатар іске қосамыз
+  function linked(outer) {
+    const c = new AbortController();
+    if (outer) { if (outer.aborted) c.abort(); else outer.addEventListener('abort', () => c.abort(), { once: true }); }
+    return c;
+  }
   async function generateJSON(opts) {
     const contents = (opts.history || []).concat([{ role: 'user', parts: [{ text: opts.prompt }] }]);
-    const useFallback = async (why) => {
-      notify((why ? why + ' ' : '') + 'Переключаюсь на резервный ИИ (OpenRouter, бесплатные модели)…');
-      const r = await fallbackJSON(Object.assign({}, opts, { contents }));
-      window.dispatchEvent(new CustomEvent('ai-provider', { detail: 'openrouter' }));
-      return r;
+    const outer = opts.signal;
+    const provider = p => window.dispatchEvent(new CustomEvent('ai-provider', { detail: p }));
+    const fb = (why, signal) => {
+      notify((why ? why + ' ' : '') + 'Подключаю резервный ИИ (OpenRouter, бесплатные модели)…');
+      return fallbackJSON(Object.assign({}, opts, { contents, signal }));
     };
-    if (!hasGemini()) return useFallback('');
+    if (!hasGemini()) { const r = await fb('', outer); provider('openrouter'); return r; }
     if (Date.now() < geminiPauseUntil && hasFallback()) {
-      try { return await useFallback('Gemini недавно был перегружен.'); }
+      try { const r = await fb('Gemini недавно был перегружен.', outer); provider('openrouter'); return r; }
       catch (e) { if (e.name === 'AbortError') throw e; /* Gemini-ді қайта көреміз */ }
     }
-    try {
-      const r = await geminiJSON(opts, contents);
-      window.dispatchEvent(new CustomEvent('ai-provider', { detail: 'gemini' }));
-      return r;
-    } catch (e) {
-      if (e.name === 'AbortError' || !hasFallback() || /ACCESS_CODE|код доступа/.test(e.message)) throw e;
-      try { return await useFallback('Gemini не ответил.'); }
-      catch (e2) {
-        if (e2.name === 'AbortError') throw e2;
-        if (e2.message === 'NO_FALLBACK') throw e;
-        throw new GeminiError(e.message + '\n\nРезервный ИИ тоже не помог: ' + e2.message, e.status);
-      }
-    }
+    if (!hasFallback()) { const r = await geminiJSON(Object.assign({}, opts, { signal: outer }), contents); provider('gemini'); return r; }
+
+    const cg = linked(outer), cf = linked(outer);
+    return new Promise((resolve, reject) => {
+      let done = false, gErr = null, fErr = null, fStarted = false, gDone = false;
+      const end = (fn, v) => { if (done) return; done = true; clearTimeout(timer); fn(v); };
+      const fail = () => {
+        if (outer && outer.aborted) return end(reject, new DOMException('aborted', 'AbortError'));
+        if (!gDone || (fStarted && !fErr)) return; // біреуі әлі жұмыс істеп жатыр
+        if (!fErr || fErr.message === 'NO_FALLBACK') return end(reject, gErr);
+        end(reject, new GeminiError(gErr.message + '\n\nРезервный ИИ тоже не помог: ' + fErr.message, gErr.status));
+      };
+      const startF = why => {
+        if (fStarted || done) return; fStarted = true;
+        fb(why, cf.signal).then(v => { cg.abort(); provider('openrouter'); end(resolve, v); },
+          e => { fErr = e; if (gDone || e.name === 'AbortError') fail(); });
+      };
+      const timer = setTimeout(() => startF('Gemini отвечает слишком долго.'), HEDGE_MS);
+      geminiJSON(Object.assign({}, opts, { signal: cg.signal }), contents).then(v => { cf.abort(); provider('gemini'); end(resolve, v); },
+        e => {
+          gDone = true; gErr = e;
+          if (e.name === 'AbortError' || /ACCESS_CODE|код доступа/.test(e.message)) {
+            if (outer && outer.aborted) return fail();
+            if (/ACCESS_CODE|код доступа/.test(e.message)) return end(reject, e);
+            return; // резерв жеңді
+          }
+          if (!fStarted) startF('Gemini не ответил.'); else fail();
+        });
+    });
   }
 
   async function geminiJSON({ system, temperature, signal, maxTokens }, contents) {
