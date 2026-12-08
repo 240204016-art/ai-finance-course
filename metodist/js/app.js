@@ -537,10 +537,10 @@
       const models = await Gemini.listModels(key);
       $('#modelList').innerHTML = models.map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('');
       const ids = models.map(m => m.id);
-      const pick = (cur, re, avoid) => ids.includes(cur) ? cur : (ids.filter(id => re.test(id) && !(avoid && avoid.test(id))).sort().reverse()[0] || cur);
-      $('#setText').value = pick($('#setText').value, /^gemini-[\d.]+-flash(-latest)?$|^gemini-flash-latest$/, /image|lite|tts|live/);
-      $('#setImage').value = pick($('#setImage').value, /image/, /preview-tts/);
-      Gemini.saveSettings({ apiKey: key, textModel: $('#setText').value.trim() || 'gemini-2.5-flash', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' });
+      const t = Gemini.rankModels('textModel', ids), im = Gemini.rankModels('imageModel', ids);
+      if (t.length && !t.slice(0, 3).includes($('#setText').value)) $('#setText').value = t[0];
+      if (im.length && !im.includes($('#setImage').value)) $('#setImage').value = im[0];
+      Gemini.saveSettings({ apiKey: key, textModel: $('#setText').value.trim() || 'gemini-3.5-flash-lite', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' });
       updateKeyBadge();
       st.textContent = `✓ Ключ работает и сохранён. Доступно моделей: ${models.length}.`;
     } catch (e) { st.textContent = '✕ ' + e.message; }
@@ -582,7 +582,7 @@
       else if (el.name) project.passport[el.name] = el.type === 'number' ? (parseInt(el.value, 10) || '') : el.value;
       save(); renderNav();
     });
-    $('#view').addEventListener('change', e => { if (e.target.closest('#passportForm')) { save(); renderNav(); } });
+    $('#view').addEventListener('change', e => { if (e.target.closest('#passportForm')) save(); });
     $('#view').addEventListener('paste', e => {
       // мәтінді формат­сыз қоямыз
       if (!e.target.closest('.ed')) return;
@@ -596,7 +596,7 @@
     $('#btnCheck').onclick = checkKey;
     $('#setSave').onclick = e => {
       e.preventDefault();
-      Gemini.saveSettings({ apiKey: $('#setKey').value.trim(), textModel: $('#setText').value.trim() || 'gemini-2.5-flash', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' });
+      Gemini.saveSettings({ apiKey: $('#setKey').value.trim(), textModel: $('#setText').value.trim() || 'gemini-3.5-flash-lite', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' });
       $('#settings').close(); toast('Настройки сохранены'); updateKeyBadge();
     };
     $('#btnNew').onclick = () => { $('#projects').close(); project = blank(); undo.length = 0; current = 'passport'; save(); render(); };

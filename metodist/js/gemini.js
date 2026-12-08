@@ -5,7 +5,7 @@
 
   const DEFAULTS = {
     apiKey: '',
-    textModel: 'gemini-2.5-flash',
+    textModel: 'gemini-3.5-flash-lite',
     imageModel: 'gemini-2.5-flash-image',
   };
 
@@ -39,12 +39,26 @@
     return 'Ошибка Gemini (' + status + ').' + tail;
   }
 
-  async function call(model, body, signal) {
+  /* Модельдерді рейтингтеу: жаңа нұсқа, тұрақты (preview/exp емес), мәтінге flash, суретке image */
+  function rankModels(kind, ids) {
+    const ver = id => { const m = id.match(/gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
+    const ok = kind === 'imageModel'
+      ? ids.filter(id => /^gemini-.*image/.test(id) && !/tts|live|embedding/.test(id))
+      : ids.filter(id => /^gemini-.*flash/.test(id) && !/image|tts|live|audio|embedding|thinking|computer/.test(id));
+    const score = id => ver(id) * 10 - (/preview|exp/.test(id) ? 3 : 0) - (/lite/.test(id) ? 1 : 0) - (/\d{2,}$|-\d{3}$/.test(id) ? 0.5 : 0);
+    return ok.sort((a, b) => score(b) - score(a));
+  }
+  let cachedIds = null;
+  async function modelIds() {
+    if (cachedIds) return cachedIds;
+    try { cachedIds = (await listModels(getSettings().apiKey)).map(m => m.id); } catch (e) { cachedIds = []; }
+    return cachedIds;
+  }
+
+  async function post(model, body, signal) {
     const s = getSettings();
-    if (!s.apiKey) throw new GeminiError('Нет ключа Gemini. Откройте «Настройки» и вставьте ключ из Google AI Studio.', 0);
-    let res;
     try {
-      res = await fetch(`${BASE}/models/${encodeURIComponent(model)}:generateContent`, {
+      return await fetch(`${BASE}/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': s.apiKey },
         body: JSON.stringify(body),
@@ -54,8 +68,31 @@
       if (e.name === 'AbortError') throw e;
       throw new GeminiError('Нет связи с Gemini. Проверьте интернет.', 0);
     }
-    const text = await res.text();
+  }
+
+  /* kind: 'textModel' | 'imageModel'. Модель жабылса (404), Google ұсынған немесе ең жаңа модельге өзі ауысады. */
+  async function call(kind, body, signal) {
+    const s = getSettings();
+    if (!s.apiKey) throw new GeminiError('Нет ключа Gemini. Откройте «Настройки» и вставьте ключ из Google AI Studio.', 0);
+    let model = s[kind];
+    const tried = [];
+    let res, text;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      tried.push(model);
+      res = await post(model, body, signal);
+      text = await res.text();
+      const gone = res.status === 404 || (res.status === 400 && /no longer available|deprecated|not found|not supported for generateContent/i.test(text));
+      if (res.ok || !gone) break;
+      const sugg = (text.match(/use (?:models\/)?(gemini-[a-z0-9.\-]+[a-z0-9])/i) || [])[1];
+      const cands = [];
+      if (sugg && (kind !== 'imageModel' || /image/.test(sugg))) cands.push(sugg);
+      rankModels(kind, await modelIds()).forEach(id => cands.push(id));
+      const next = cands.find(id => !tried.includes(id));
+      if (!next) break;
+      model = next;
+    }
     if (!res.ok) throw new GeminiError(friendly(res.status, text), res.status);
+    if (model !== s[kind]) { const ns = getSettings(); ns[kind] = model; saveSettings(ns); }
     let data;
     try { data = JSON.parse(text); } catch (e) { throw new GeminiError('Gemini вернул непонятный ответ.', res.status); }
     const cand = data.candidates && data.candidates[0];
@@ -81,7 +118,7 @@
   async function generateJSON({ system, prompt, history, temperature, signal }) {
     const s = getSettings();
     const contents = (history || []).concat([{ role: 'user', parts: [{ text: prompt }] }]);
-    const cand = await call(s.textModel, {
+    const cand = await call('textModel', {
       systemInstruction: { parts: [{ text: system }] },
       contents,
       generationConfig: {
@@ -109,12 +146,12 @@
     };
     if (aspect) body.generationConfig.imageConfig = { aspectRatio: aspect };
     let cand;
-    try { cand = await call(s.imageModel, body, signal); }
+    try { cand = await call('imageModel', body, signal); }
     catch (e) {
       // Ескі модельдер imageConfig білмеуі мүмкін — онсыз қайталаймыз
       if (aspect && e.status === 400 && !/key/i.test(e.message)) {
         delete body.generationConfig.imageConfig;
-        cand = await call(s.imageModel, body, signal);
+        cand = await call('imageModel', body, signal);
       } else throw e;
     }
     const parts = (cand.content && cand.content.parts) || [];
@@ -138,5 +175,5 @@
       .map(m => ({ id: m.name.replace(/^models\//, ''), label: m.displayName || m.name }));
   }
 
-  window.Gemini = { getSettings, saveSettings, generateJSON, generateImage, listModels, GeminiError, parseJSON };
+  window.Gemini = { rankModels, getSettings, saveSettings, generateJSON, generateImage, listModels, GeminiError, parseJSON };
 })();
