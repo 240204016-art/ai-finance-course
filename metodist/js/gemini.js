@@ -19,15 +19,24 @@
     constructor(msg, status) { super(msg); this.status = status; }
   }
 
+  function googleMsg(raw) {
+    try { const j = JSON.parse(raw); return (j.error && (j.error.message || j.error.status)) || ''; }
+    catch (e) { return String(raw || '').slice(0, 200); }
+  }
   function friendly(status, raw) {
     const t = String(raw || '');
-    if (status === 400 && /API key not valid|API_KEY_INVALID/i.test(t)) return 'Ключ Gemini не подходит. Проверьте его в «Настройках».';
-    if (status === 400 && /location is not supported|User location/i.test(t)) return 'Gemini API недоступен из вашего региона/сети.';
-    if (status === 403) return 'Доступ запрещён (403). Проверьте ключ и включён ли Gemini API в Google AI Studio.';
-    if (status === 404) return 'Модель не найдена (404). Выберите другую модель в «Настройках».';
-    if (status === 429) return 'Превышен лимит запросов Gemini (429). Подождите минуту и повторите — бесплатный тариф ограничен.';
+    const g = googleMsg(raw);
+    const tail = g ? '\nОтвет Google: ' + g.slice(0, 260) : '';
+    if (/API key not valid|API_KEY_INVALID/i.test(t)) return 'Ключ Gemini не подходит: скопируйте его заново целиком из Google AI Studio.' + tail;
+    if (/location is not supported|User location/i.test(t)) return 'Gemini API недоступен из вашего региона или сети (попробуйте другую сеть).' + tail;
+    if (/leaked/i.test(t)) return 'Google заблокировал этот ключ как «утёкший». Создайте новый ключ в Google AI Studio.' + tail;
+    if (/referer|referrer|API_KEY_HTTP_REFERRER_BLOCKED|API_KEY_SERVICE_BLOCKED|blocked/i.test(t)) return 'У ключа стоят ограничения (сайты/API), и они не пускают этот сайт. Снимите ограничения ключа или создайте новый ключ в Google AI Studio.' + tail;
+    if (/SERVICE_DISABLED|has not been used|is disabled/i.test(t)) return 'В проекте Google не включён Generative Language API. Создайте ключ именно в Google AI Studio (aistudio.google.com/apikey).' + tail;
+    if (status === 403) return 'Доступ запрещён (403).' + (tail || ' Проверьте ключ в Google AI Studio.');
+    if (status === 404) return 'Модель не найдена (404). Нажмите в «Настройках» «Проверить ключ» и выберите модель из списка.' + tail;
+    if (status === 429) return 'Превышен лимит запросов Gemini (429). Подождите минуту и повторите — бесплатный тариф ограничен.' + tail;
     if (status >= 500) return 'Сервер Gemini временно не отвечает (' + status + '). Повторите через минуту.';
-    return 'Ошибка Gemini (' + status + '): ' + t.slice(0, 300);
+    return 'Ошибка Gemini (' + status + ').' + tail;
   }
 
   async function call(model, body, signal) {

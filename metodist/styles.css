@@ -305,7 +305,7 @@ legend { font-weight: 600; font-size: 13.5px; color: var(--ink-2); margin-bottom
 .dlg form { display: grid; gap: 12px; }
 .dlg label { display: grid; gap: 6px; font-weight: 600; font-size: 13.5px; color: var(--ink-2); }
 .dlg .btn.sm { justify-self: start; }
-.status-line { margin: 0; font-size: 13.5px; min-height: 1.3em; }
+.status-line { white-space: pre-line; margin: 0; font-size: 13.5px; min-height: 1.3em; }
 .dlg-foot { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 10px; }
 .plist { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 6px; max-height: 50vh; overflow: auto; }
 .plist li { display: flex; gap: 6px; align-items: center; }
@@ -314,7 +314,7 @@ legend { font-weight: 600; font-size: 13.5px; color: var(--ink-2); margin-bottom
 .plink b { display: block; }
 .plink small { color: var(--ink-3); }
 .toasts { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: grid; gap: 8px; z-index: 50; width: min(560px, 92vw); }
-.toast { background: var(--board-2); color: var(--chalk); padding: 11px 16px; border-radius: 12px; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .5); font-size: 14px; animation: up .25s ease; transition: opacity .5s, transform .5s; }
+.toast { white-space: pre-line; background: var(--board-2); color: var(--chalk); padding: 11px 16px; border-radius: 12px; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .5); font-size: 14px; animation: up .25s ease; transition: opacity .5s, transform .5s; }
 .toast.bad { background: var(--red-2); }
 .toast.out { opacity: 0; transform: translateY(8px); }
 @keyframes up { from { opacity: 0; transform: translateY(10px); } }

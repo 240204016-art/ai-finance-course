@@ -526,6 +526,7 @@
     const s = Gemini.getSettings();
     $('#setKey').value = s.apiKey; $('#setText').value = s.textModel; $('#setImage').value = s.imageModel;
     $('#setStatus').textContent = '';
+    $('#setKey').addEventListener('input', () => { $('#setStatus').textContent = ''; }, { once: true });
     $('#settings').showModal();
   }
   async function checkKey() {
