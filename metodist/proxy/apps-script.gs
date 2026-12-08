@@ -11,6 +11,8 @@
  *     Қаласаңыз (міндетті емес):
  *       DAILY_LIMIT = 300      — сайт арқылы тәулігіне неше сұраныс жіберуге болады (әдепкі 300)
  *       ACCESS_CODE = 1234     — қойсаңыз, сайт бұл кодты бір рет сұрайды (бөгде адамдардан қорғау)
+ *       OPENROUTER_API_KEY = sk-or-…  — қосалқы ИИ (openrouter.ai → Keys). Gemini жүктелсе немесе
+ *                                       лимиті бітсе, сайт тегін модельдерге (openrouter/free) өзі ауысады.
  *  3. «Развернуть» → «Новое развертывание» → түрі: «Веб-приложение».
  *       Выполнять как: «Я»;   У кого есть доступ: «Все».
  *     «Развернуть» басып, Google сұраған рұқсаттарды беріңіз.
@@ -20,19 +22,22 @@
  */
 
 var BASE = 'https://generativelanguage.googleapis.com/v1beta';
+var OPENROUTER = 'https://openrouter.ai/api/v1/chat/completions';
 
 function doGet() {
-  return out_(200, { ok: true, service: 'metodist-proxy', hasKey: !!prop_('GEMINI_API_KEY') });
+  return out_(200, { ok: true, service: 'metodist-proxy', hasKey: !!prop_('GEMINI_API_KEY'), hasOpenRouter: !!prop_('OPENROUTER_API_KEY') });
 }
 
 function doPost(e) {
   try {
     var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    var key = prop_('GEMINI_API_KEY');
-    if (!key) return out_(500, err_('В прокси не задан GEMINI_API_KEY (Настройки проекта → Свойства скрипта).'));
-
     var code = prop_('ACCESS_CODE');
     if (code && String(req.code || '') !== String(code)) return out_(401, err_('ACCESS_CODE: неверный код доступа к сайту.'));
+
+    if (req.action === 'openrouter') return openRouter_(req.body || {});
+
+    var key = prop_('GEMINI_API_KEY');
+    if (!key) return out_(500, err_('В прокси не задан GEMINI_API_KEY (Настройки проекта → Свойства скрипта).'));
 
     var url, opts = { muteHttpExceptions: true, headers: { 'x-goog-api-key': key } };
     if (req.action === 'models') {
@@ -51,6 +56,22 @@ function doPost(e) {
   } catch (x) {
     return out_(500, err_('Ошибка прокси: ' + x));
   }
+}
+
+/* Қосалқы ИИ: тек тегін модельдер (openrouter/free немесе атауы :free-мен аяқталатындар) */
+function openRouter_(body) {
+  var key = prop_('OPENROUTER_API_KEY');
+  if (!key) return out_(503, err_('NO_FALLBACK: в прокси не задан OPENROUTER_API_KEY.'));
+  var free = function (m) { return m === 'openrouter/free' || /:free$/.test(String(m)); };
+  if (!free(body.model || 'openrouter/free')) return out_(400, err_('Разрешены только бесплатные модели.'));
+  if (body.models && !body.models.every(free)) return out_(400, err_('Разрешены только бесплатные модели.'));
+  if (!takeQuota_()) return out_(429, err_('Дневной лимит сайта исчерпан (DAILY_LIMIT). Попробуйте завтра.'));
+  var r = UrlFetchApp.fetch(OPENROUTER, {
+    method: 'post', muteHttpExceptions: true, contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + key, 'X-Title': 'Metodist AI' },
+    payload: JSON.stringify(body),
+  });
+  return out_(r.getResponseCode(), r.getContentText());
 }
 
 /* Тәуліктік есептегіш (Google аккаунтының уақыт белдеуі бойынша) */
