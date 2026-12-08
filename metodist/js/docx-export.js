@@ -260,9 +260,20 @@
     if (S.slides) {
       const sl = S.slides;
       out.push(new D.Paragraph({ children: [new D.PageBreak()] }), H1('Презентация'));
-      if (sl.design) out.push(P(`Стиль: ${s(sl.design.style)}\nПалитра: ${s((sl.design.palette || []).join(', '))}\nШрифты: ${s(sl.design.fonts)}${sl.design.mascot ? '\nМаскот: ' + s(sl.design.mascot) : ''}`));
-      const rows = [[cell('№', { bold: true, shade: true, w: 5 }), cell('Слайд', { bold: true, shade: true, w: 40 }), cell('Визуал', { bold: true, shade: true, w: 25 }), cell('Интерактив / заметки', { bold: true, shade: true, w: 30 })]];
-      (sl.slides || []).forEach((x, i) => rows.push([cell(String(i + 1)), cell(`**${s(x.title)}**\n${s(x.text)}`), cell(x.visual), cell([s(x.interactive), s(x.notes)].filter(Boolean).join('\n\n'))]));
+      if (sl.design && sl.design.style) out.push(P('Стиль: ' + s(sl.design.style), { italics: true }));
+      const slideText = x => {
+        const t = x.task || {};
+        return [s(x.subtitle), s(x.body || x.text),
+          (x.bullets || []).map(b => '• ' + b).join('\n'),
+          x.example ? 'Пример: ' + s(x.example) : '',
+          x.left ? s(x.left.heading) + ':\n' + (x.left.items || []).map(b => '• ' + b).join('\n') : '',
+          x.right ? s(x.right.heading) + ':\n' + (x.right.items || []).map(b => '• ' + b).join('\n') : '',
+          t.instruction ? s(t.label) + '\n' + s(t.instruction) + '\n' + (t.items || []).map((b, j) => (j + 1) + '. ' + b).join('\n') : '',
+          x.table ? [(x.table.head || []).join(' | '), ...(x.table.rows || []).map(r => r.join(' | '))].join('\n') : '',
+        ].filter(Boolean).join('\n\n');
+      };
+      const rows = [[cell('№', { bold: true, shade: true, w: 6 }), cell('Слайд', { bold: true, shade: true, w: 60 }), cell('Заметки учителя', { bold: true, shade: true, w: 34 })]];
+      (sl.slides || []).forEach((x, i) => rows.push([cell(String(i + 1)), cell(`**${s(x.title)}**\n${slideText(x)}`), cell(x.notes)]));
       out.push(table(rows));
     }
 

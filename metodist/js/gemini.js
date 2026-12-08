@@ -161,7 +161,7 @@
   }
 
   /* Текст → JSON */
-  async function generateJSON({ system, prompt, history, temperature, signal }) {
+  async function generateJSON({ system, prompt, history, temperature, signal, maxTokens }) {
     const s = getSettings();
     const contents = (history || []).concat([{ role: 'user', parts: [{ text: prompt }] }]);
     const cand = await call('textModel', {
@@ -170,7 +170,7 @@
       generationConfig: {
         responseMimeType: 'application/json',
         temperature: temperature == null ? 0.8 : temperature,
-        maxOutputTokens: 16384,
+        maxOutputTokens: maxTokens || 16384,
       },
     }, signal);
     const parts = (cand.content && cand.content.parts) || [];
