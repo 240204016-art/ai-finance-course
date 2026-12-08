@@ -35,7 +35,7 @@
   function blank() {
     return {
       id: uid(), created: Date.now(), updated: Date.now(), title: 'Новый урок',
-      passport: { teacher: '', school: '', date: new Date().toISOString().slice(0, 10), grade: '7', focus: 'lang', section: '', theme: '', objectives: '', duration: 45, students: '', features: '', equipment: ['Проектор', 'Интернет'], format: 'любой — на выбор ИИ', wishes: '', kspForm: 'full' },
+      passport: { teacher: '', school: '', date: new Date().toISOString().slice(0, 10), grade: '7', focus: 'lang', section: '', theme: '', objectives: '', duration: 45, students: '', features: '', equipment: ['Проектор', 'Интернет'], format: 'любой — на выбор ИИ', wishes: '', kspForm: 'full', slidesDetail: 'full' },
       chosenConcept: null, sections: {}, chat: [],
     };
   }
@@ -78,7 +78,8 @@
     opt = opt || {};
     const kind = opt.kind || (Array.isArray(value) ? 'lines' : (typeof value === 'number' ? 'num' : 'text'));
     const tag = opt.tag || 'div';
-    return `<${tag} class="ed ${opt.cls || ''}" contenteditable="true" spellcheck="true" data-path="${esc(path)}" data-kind="${kind}" ${opt.ph ? `data-ph="${esc(opt.ph)}"` : ''}>${txt(value)}</${tag}>`;
+    const inner = kind === 'lines' && Array.isArray(value) ? value.map(v => `<div>${esc(v)}</div>`).join('') : txt(value);
+    return `<${tag} class="ed ${opt.cls || ''}" contenteditable="true" spellcheck="true" data-path="${esc(path)}" data-kind="${kind}" ${opt.ph ? `data-ph="${esc(opt.ph)}"` : ''}>${inner}</${tag}>`;
   }
   function onEdit(e) {
     const el = e.target.closest('.ed'); if (!el) return;
@@ -136,12 +137,16 @@
     render();
     let i = 0; const tick = setInterval(() => { const el = $('.writing small'); if (el) el.textContent = LOADING[++i % LOADING.length]; }, 2600);
     try {
-      const res = await Gemini.generateJSON({ system: Prompts.SYSTEM, prompt: Prompts.buildStep(step, project, extra.trim()), signal: ctrl.signal, temperature: step === 'concepts' ? 1 : 0.7 });
+      const res = await Gemini.generateJSON({ system: Prompts.SYSTEM, prompt: Prompts.buildStep(step, project, extra.trim()), signal: ctrl.signal, temperature: step === 'concepts' ? 1 : 0.7, maxTokens: step === 'slides' ? 32768 : undefined });
       snapshot(SECTION_NAME[step] + ' (генерация)');
       if (step === 'visuals' && project.sections.visuals) {
         // бұрын жасалған суреттерді аты сәйкес келсе сақтаймыз
         const old = {}; (project.sections.visuals.visuals || []).forEach(v => { if (v.image) old[v.title] = v.image; });
         (res.visuals || []).forEach(v => { if (old[v.title]) v.image = old[v.title]; });
+      }
+      if (step === 'slides' && project.sections.slides) {
+        const old = {}; (project.sections.slides.slides || []).forEach(v => { if (v.image) old[v.title] = v.image; });
+        (res.slides || []).forEach(v => { if (old[v.title]) v.image = old[v.title]; });
       }
       if (step === 'ksp') (res.stages || []).forEach(s => { s.minutes = parseInt(s.minutes, 10) || 0; });
       project.sections[step] = res;
@@ -349,21 +354,60 @@
     return html;
   };
 
+  function slideHTML(x, i, T) {
+    const P = `slides.slides.${i}`;
+    const layout = x.layout || (i === 0 ? 'title' : 'content');
+    const dark = layout === 'title' || layout === 'final';
+    const img = x.image ? `<div class="s-img"><img src="${x.image}" alt=""></div>` : '';
+    let inner = '';
+    if (dark) {
+      inner = `<div class="s-main"><h3 class="s-big">${ed(P + '.title', x.title, { tag: 'span' })}</h3><i class="s-rule"></i>
+        ${ed(P + '.subtitle', x.subtitle || '', { cls: 's-sub', ph: 'подзаголовок' })}
+        ${layout === 'final' ? ed(P + '.bullets', x.bullets || [], { kind: 'lines', cls: 's-list', ph: 'итоги, домашнее задание' }) : ''}</div>`;
+    } else if (layout === 'task') {
+      const t = x.task || {};
+      inner = `<div class="s-main"><span class="s-label">${ed(P + '.task.label', t.label || '', { tag: 'span', ph: 'Задание' })}${t.time ? ` · ⏱ ${esc(t.time)}` : ''}</span>
+        <h3>${ed(P + '.title', x.title, { tag: 'span' })}</h3>
+        ${ed(P + '.task.instruction', t.instruction || '', { cls: 's-instr', ph: 'инструкция' })}
+        ${ed(P + '.task.items', t.items || [], { kind: 'lines', cls: 's-list num' })}</div>`;
+    } else if (layout === 'two') {
+      const col = (k, c) => `<div class="s-col"><b>${ed(`${P}.${k}.heading`, (c || {}).heading || '', { tag: 'span' })}</b>${ed(`${P}.${k}.items`, (c || {}).items || [], { kind: 'lines', cls: 's-list' })}</div>`;
+      inner = `<div class="s-main"><h3>${ed(P + '.title', x.title, { tag: 'span' })}</h3><div class="s-two">${col('left', x.left)}${col('right', x.right)}</div></div>`;
+    } else if (layout === 'table' && x.table) {
+      const t = x.table;
+      inner = `<div class="s-main"><h3>${ed(P + '.title', x.title, { tag: 'span' })}</h3><table class="s-table">
+        ${(t.head || []).length ? `<tr>${t.head.map((h, j) => `<th>${ed(`${P}.table.head.${j}`, h, { tag: 'span' })}</th>`).join('')}</tr>` : ''}
+        ${(t.rows || []).map((r, ri) => `<tr>${r.map((c, j) => `<td>${ed(`${P}.table.rows.${ri}.${j}`, c, { tag: 'span' })}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    } else {
+      inner = `<div class="s-main"><h3>${ed(P + '.title', x.title, { tag: 'span' })}</h3>
+        ${x.text && !x.body ? ed(P + '.text', x.text, { cls: 's-body' }) : ed(P + '.body', x.body || '', { cls: 's-body', ph: 'основной текст' })}
+        ${ed(P + '.bullets', x.bullets || [], { kind: 'lines', cls: 's-list' + (layout === 'answers' ? ' num' : ''), ph: 'пункты' })}
+        ${x.example ? `<div class="s-ex"><b>Пример:</b> ${ed(P + '.example', x.example, { tag: 'span' })}</div>` : ''}</div>`;
+    }
+    return `<div class="slide2 ${dark ? 'dark' : ''} ${x.image ? 'has-img' : ''} l-${esc(layout)}" style="--d:#${T.dark};--l:#${T.light};--a:#${T.accent};--a2:#${T.accent2};--ink:#${T.ink};--soft:#${T.soft}">${inner}${img}<span class="s-n">${i + 1}</span></div>`;
+  }
+
   V.slides = () => {
     const sl = project.sections.slides;
+    const detail = project.passport.slidesDetail === 'short' ? 'short' : 'full';
     let html = `<header class="chead"><span class="kicker">Глава VI</span><h1>Презентация</h1>
-      <p class="lead">Структура слайдов с готовым текстом и единым дизайном. Перенесите в Canva / PowerPoint — палитра и шрифты указаны.</p></header>${genBar('slides')}`;
+      <p class="lead">Готовые слайды с полным текстом: правила, примеры, задания и ответы. Любой текст можно исправить прямо на слайде. Скачайте файл PowerPoint — откроется в PowerPoint, Google Slides, Keynote и Canva.</p></header>
+      <div class="detail"><span>Объём текста на слайдах:</span>
+        <label class="chip"><input type="radio" name="slidesDetail" value="full" ${detail === 'full' ? 'checked' : ''}><span>Подробно — полный текст</span></label>
+        <label class="chip"><input type="radio" name="slidesDetail" value="short" ${detail === 'short' ? 'checked' : ''}><span>Кратко — тезисы</span></label></div>
+      ${genBar('slides')}`;
     if (!sl) return html;
-    const pal = ((sl.design || {}).palette || []).filter(c => /^#[0-9a-f]{3,8}$/i.test(c));
-    const bg = pal[0] || '#1f4d3f', fg = pal[pal.length - 1] || '#f6f1e7', ac = pal[1] || '#c8362b';
-    html += `<div class="design paper"><div class="pal">${pal.map(c => `<span style="background:${c}" title="${c}"></span>`).join('')}</div>
-      <p><b>Стиль:</b> ${esc((sl.design || {}).style)}<br><b>Шрифты:</b> ${esc((sl.design || {}).fonts)}${(sl.design || {}).mascot ? `<br><b>Маскот:</b> ${esc(sl.design.mascot)}` : ''}</p></div>
-      <div class="slides">${(sl.slides || []).map((x, i) => `
-        <article class="slide-card">
-          <div class="slide" style="--sbg:${bg};--sfg:${fg};--sac:${ac}"><span class="sn">${i + 1}</span><h3>${ed(`slides.slides.${i}.title`, x.title, { tag: 'span' })}</h3>${ed(`slides.slides.${i}.text`, x.text, { cls: 'stext' })}</div>
-          <p><b>Визуал:</b> ${ed(`slides.slides.${i}.visual`, x.visual, { tag: 'span' })}</p>
-          ${x.interactive ? `<p><b>Интерактив:</b> ${ed(`slides.slides.${i}.interactive`, x.interactive, { tag: 'span' })}</p>` : ''}
-          ${x.notes ? `<p class="muted">${ed(`slides.slides.${i}.notes`, x.notes, { tag: 'span' })}</p>` : ''}
+    const T = SlideTheme(sl.design);
+    html += `<div class="ksp-tools"><button class="btn primary" data-dl="pptx">⬇ Скачать презентацию (.pptx)</button>
+      <span class="muted">${(sl.slides || []).length} слайдов · ${esc((sl.design || {}).style || '')}</span></div>
+      <div class="slides2">${(sl.slides || []).map((x, i) => `
+        <article class="sc">
+          ${slideHTML(x, i, T)}
+          <div class="sc-tools">
+            ${x.imagePrompt ? `<button class="btn ghost sm" data-simg="${i}" ${busy ? 'disabled' : ''}>${busy && busy.step === 'simg' + i ? 'Рисую…' : x.image ? '↻ Другая картинка' : '🖼 Картинка на слайд'}</button>` : ''}
+            ${x.image ? `<button class="btn ghost sm" data-simgdel="${i}">Убрать картинку</button>` : ''}
+            <details><summary>Заметки учителя</summary>${ed(`slides.slides.${i}.notes`, x.notes || '', { ph: 'что говорить на этом слайде' })}</details>
+          </div>
         </article>`).join('')}</div>`;
     return html;
   };
@@ -435,6 +479,7 @@
       <div class="dl">
         <button class="dlcard paper" data-dl="ksp" ${S.ksp ? '' : 'disabled'}><span class="ico">КСП</span><b>Краткосрочный план</b><small>Отдельный файл, альбомная ориентация</small></button>
         <button class="dlcard paper" data-dl="handout" ${S.tasks ? '' : 'disabled'}><span class="ico">✂</span><b>Раздаточный материал</b><small>Карточки заданий без ответов + листы оценивания</small></button>
+        <button class="dlcard paper" data-dl="pptx" ${S.slides ? '' : 'disabled'}><span class="ico">▶</span><b>Презентация</b><small>PowerPoint .pptx — полный текст, дизайн урока, картинки, заметки учителя</small></button>
         <button class="dlcard paper" data-dl="full" ${S.ksp ? '' : 'disabled'}><span class="ico">❖</span><b>Полный пакет урока</b><small>Концепция, КСП, задания, сценарий, слайды, визуал${imgs ? ` (${imgs} изобр.)` : ''}, рефлексия, защита</small></button>
       </div>
       <div class="paper status"><h3>Что готово</h3><ul class="done-list">${st}</ul></div>`;
@@ -507,13 +552,24 @@
     } catch (e) { toast(e.message, 'bad'); } finally { busy = null; render(); }
   }
 
+  async function genSlideImage(i) {
+    if (busy) return;
+    const sl = project.sections.slides, x = sl.slides[i];
+    const d = sl.design || {};
+    busy = { step: 'simg' + i }; render();
+    try {
+      x.image = await Gemini.generateImage({ prompt: `${x.imagePrompt}. Style: ${d.style || 'clean modern educational illustration'}; colour palette ${(d.palette || []).join(', ')}. Illustration for a school presentation slide, no text, no letters, no watermark.`, aspect: (x.layout === 'title' || x.layout === 'final') ? '3:4' : '3:4' });
+      save(); toast('Картинка добавлена на слайд ' + (i + 1));
+    } catch (e) { toast(e.message, 'bad'); } finally { busy = null; render(); }
+  }
+
   /* ---------- жүктеу ---------- */
   async function download(kind) {
-    const names = { ksp: 'КСП', handout: 'Раздатка', full: 'Открытый урок' };
+    const names = { ksp: 'КСП', handout: 'Раздатка', full: 'Открытый урок', pptx: 'Презентация' };
     try {
-      const blob = await DocxExport[kind](project);
+      const blob = kind === 'pptx' ? await PptxExport.slides(project) : await DocxExport[kind](project);
       const a = document.createElement('a');
-      const nm = `${names[kind]} — ${project.passport.grade} класс — ${(project.passport.theme || 'урок').slice(0, 60)}.docx`.replace(/[\\/:*?"<>|]/g, '');
+      const nm = `${names[kind]} — ${project.passport.grade} класс — ${(project.passport.theme || 'урок').slice(0, 60)}.${kind === 'pptx' ? 'pptx' : 'docx'}`.replace(/[\\/:*?"<>|]/g, '');
       a.href = URL.createObjectURL(blob); a.download = nm;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -572,6 +628,8 @@
       else if (d.choose != null) { project.chosenConcept = +d.choose; save(); render(); toast('Концепция выбрана — теперь создайте КСП'); }
       else if (d.dl) download(d.dl);
       else if (d.img != null) genImage(+d.img);
+      else if (d.simg != null) genSlideImage(+d.simg);
+      else if (d.simgdel != null) { snapshot('удаление картинки'); delete project.sections.slides.slides[+d.simgdel].image; save(); render(); }
       else if (d.imgdel != null) { snapshot('удаление картинки'); delete project.sections.visuals.visuals[+d.imgdel].image; save(); render(); }
       else if (d.copy != null) { navigator.clipboard.writeText(d.copy).then(() => toast('Скопировано')); }
       else if (d.q) sendChat(d.q);
@@ -581,6 +639,7 @@
     });
     $('#view').addEventListener('input', e => {
       if (e.target.closest('.ed')) return onEdit(e);
+      if (e.target.name === 'slidesDetail') { project.passport.slidesDetail = e.target.value; save(); return; }
       const f = e.target.closest('#passportForm'); if (!f) return;
       const el = e.target;
       if (el.name === 'equipment') project.passport.equipment = $$('input[name=equipment]:checked', f).map(x => x.value);
@@ -626,6 +685,11 @@
     render(); updateKeyBadge();
     if (!Gemini.mode()) setTimeout(() => toast('Чтобы ИИ заработал, вставьте ключ Gemini в «Настройках» (значок ⚙). Посмотреть пример — «Уроки» → «Демо-урок».'), 600);
   }
+
+  window.addEventListener('gemini-status', e => {
+    const el = $('.writing small');
+    if (el) el.textContent = e.detail; else if (chatBusy) toast(e.detail);
+  });
 
   window.App = { links };
   document.addEventListener('DOMContentLoaded', init);
