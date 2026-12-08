@@ -627,6 +627,11 @@
     if (!Gemini.mode()) setTimeout(() => toast('Чтобы ИИ заработал, вставьте ключ Gemini в «Настройках» (значок ⚙). Посмотреть пример — «Уроки» → «Демо-урок».'), 600);
   }
 
+  window.addEventListener('gemini-status', e => {
+    const el = $('.writing small');
+    if (el) el.textContent = e.detail; else if (chatBusy) toast(e.detail);
+  });
+
   window.App = { links };
   document.addEventListener('DOMContentLoaded', init);
 })();

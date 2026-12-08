@@ -53,8 +53,8 @@
     if (/SERVICE_DISABLED|has not been used|is disabled/i.test(t)) return 'В проекте Google не включён Generative Language API. Создайте ключ именно в Google AI Studio (aistudio.google.com/apikey).' + tail;
     if (status === 403) return 'Доступ запрещён (403).' + (tail || ' Проверьте ключ в Google AI Studio.');
     if (status === 404) return 'Модель не найдена (404). Нажмите в «Настройках» «Проверить ключ» и выберите модель из списка.' + tail;
-    if (status === 429) return 'Превышен лимит запросов Gemini (429). Подождите минуту и повторите — бесплатный тариф ограничен.' + tail;
-    if (status >= 500) return 'Сервер Gemini временно не отвечает (' + status + '). Повторите через минуту.';
+    if (status === 429) return (/PerDay|per day|daily/i.test(t) ? 'Дневной лимит Gemini исчерпан. Он обновится около 13:00 по времени Казахстана.' : 'Слишком много запросов в минуту (429). Подождите минуту и повторите.') + tail;
+    if (status >= 500) return 'Серверы Gemini сейчас перегружены (' + status + '). Я повторил несколько раз — не помогло. Подождите 1–2 минуты и нажмите ещё раз.';
     return 'Ошибка Gemini (' + status + ').' + tail;
   }
 
@@ -90,6 +90,14 @@
     }
   }
 
+  function sleep(ms, signal) {
+    return new Promise((resolve, reject) => {
+      const t = setTimeout(resolve, ms);
+      if (signal) signal.addEventListener('abort', () => { clearTimeout(t); reject(new DOMException('aborted', 'AbortError')); }, { once: true });
+    });
+  }
+  function notify(msg) { window.dispatchEvent(new CustomEvent('gemini-status', { detail: msg })); }
+
   /* kind: 'textModel' | 'imageModel'. Модель жабылса (404), Google ұсынған немесе ең жаңа модельге өзі ауысады. */
   async function call(kind, body, signal) {
     const s = getSettings();
@@ -97,22 +105,40 @@
     let model = s[kind];
     const tried = [];
     let res, text;
-    for (let attempt = 0; attempt < 4; attempt++) {
+    let busy = 0, persist = model;
+    for (let attempt = 0; attempt < 8; attempt++) {
       tried.push(model);
       res = await post(model, body, signal);
       text = await res.text();
+      if (res.ok) break;
       const gone = res.status === 404 || (res.status === 400 && /no longer available|deprecated|not found|not supported for generateContent/i.test(text));
-      if (res.ok || !gone) break;
-      const sugg = (text.match(/use (?:models\/)?(gemini-[a-z0-9.\-]+[a-z0-9])/i) || [])[1];
+      const perDay = /PerDay|per day|daily/i.test(text);
+      const overloaded = [500, 502, 503, 504].includes(res.status) || (res.status === 429 && !perDay);
+      if (!gone && !overloaded) break;
+      if (overloaded) {
+        busy++;
+        const hinted = parseInt((text.match(/"retryDelay"\s*:\s*"(\d+)s"/) || [])[1], 10);
+        if (busy <= 3 && !(res.status === 429 && busy > 1)) {
+          const wait = res.status === 429 && hinted && hinted <= 45 ? hinted : [3, 6, 12][busy - 1];
+          notify('Gemini перегружен (' + res.status + '), повторяю через ' + wait + ' с…');
+          await sleep(wait * 1000, signal);
+          tried.pop();
+          continue;
+        }
+      }
+      // модель жабылған немесе ұзақ жүктелген: басқа модельге ауысамыз
+      const sugg = gone ? (text.match(/use (?:models\/)?(gemini-[a-z0-9.\-]+[a-z0-9])/i) || [])[1] : null;
       const cands = [];
       if (sugg && (kind !== 'imageModel' || /image/.test(sugg))) cands.push(sugg);
       rankModels(kind, await modelIds()).forEach(id => cands.push(id));
       const next = cands.find(id => !tried.includes(id));
       if (!next) break;
-      model = next;
+      if (gone) persist = next; // жабылған модельді біржола ауыстырамыз; уақытша жүктемеде — жоқ
+      notify(gone ? 'Модель ' + model + ' недоступна, пробую ' + next + '…' : 'Модель перегружена, пробую ' + next + '…');
+      model = next; busy = 0;
     }
     if (!res.ok) throw new GeminiError(friendly(res.status, text), res.status);
-    if (model !== s[kind]) { const ns = getSettings(); ns[kind] = model; saveSettings(ns); }
+    if (res.ok && persist !== s[kind]) { const ns = getSettings(); ns[kind] = persist; saveSettings(ns); }
     let data;
     try { data = JSON.parse(text); } catch (e) { throw new GeminiError('Gemini вернул непонятный ответ.', res.status); }
     const cand = data.candidates && data.candidates[0];
