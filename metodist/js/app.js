@@ -135,7 +135,12 @@
     const ctrl = new AbortController();
     busy = { step, ctrl };
     render();
-    let i = 0; const tick = setInterval(() => { const el = $('.writing small'); if (el) el.textContent = LOADING[++i % LOADING.length]; }, 2600);
+    const t0 = Date.now();
+    const tick = setInterval(() => {
+      const sec = Math.round((Date.now() - t0) / 1000);
+      const el = $('.writing small'); if (el && sec % 3 === 0) el.textContent = LOADING[(sec / 3) % LOADING.length];
+      const tm = $('.writing .wtime'); if (tm) tm.textContent = sec + ' с' + (sec > 40 ? ' · большой раздел пишется 1–2 минуты' : '');
+    }, 1000);
     try {
       const res = await Gemini.generateJSON({ system: Prompts.SYSTEM, prompt: Prompts.buildStep(step, project, extra.trim()), signal: ctrl.signal, temperature: step === 'concepts' ? 1 : 0.7, maxTokens: step === 'slides' ? 32768 : undefined });
       snapshot(SECTION_NAME[step] + ' (генерация)');
@@ -170,7 +175,7 @@
       <button class="btn ${has ? 'ghost' : 'primary'}" data-gen="${step}" ${isBusy ? 'disabled' : ''}>${isBusy ? 'Пишу…' : has ? '↻ Пересоздать' : '✦ Сгенерировать ' + STEP_LABEL[step]}</button>
       ${why && !has ? `<p class="warn">${esc(why)}</p>` : ''}
     </div>
-    ${isBusy ? `<div class="writing"><div class="quill"><svg viewBox="0 0 64 64"><path d="M54 6C34 10 18 26 12 48l-4 10 9-6C34 44 50 28 58 8z" fill="currentColor" opacity=".9"/><path d="M12 48 30 28" stroke="var(--paper)" stroke-width="2"/></svg></div><p>ИИ пишет ${STEP_LABEL[step]}</p><small>${LOADING[0]}</small><button class="btn ghost sm" data-abort>Остановить</button></div>` : ''}`;
+    ${isBusy ? `<div class="writing"><div class="quill"><svg viewBox="0 0 64 64"><path d="M54 6C34 10 18 26 12 48l-4 10 9-6C34 44 50 28 58 8z" fill="currentColor" opacity=".9"/><path d="M12 48 30 28" stroke="var(--paper)" stroke-width="2"/></svg></div><p>ИИ пишет ${STEP_LABEL[step]}</p><small>${LOADING[0]}</small><span class="wtime">0 с</span><em class="wstat"></em><button class="btn ghost sm" data-abort>Остановить</button></div>` : ''}`;
   }
 
   /* ---------- беттер ---------- */
@@ -692,7 +697,7 @@
     if (e.detail === 'openrouter') toast('Ответ подготовил резервный ИИ (OpenRouter), а не Gemini — проверьте текст внимательнее.');
   });
   window.addEventListener('gemini-status', e => {
-    const el = $('.writing small');
+    const el = $('.writing .wstat');
     if (el) el.textContent = e.detail; else if (chatBusy) toast(e.detail);
   });
 

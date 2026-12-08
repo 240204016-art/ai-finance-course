@@ -98,6 +98,8 @@ button { font: inherit; color: inherit; }
 .writing p { margin: 6px 0 0; font: 600 28px var(--serif); }
 .writing small { opacity: .75; min-height: 1.4em; }
 .writing .btn { margin-top: 10px; }
+.writing .wtime { font-size: 13px; opacity: .6; font-variant-numeric: tabular-nums; }
+.writing .wstat { font-style: normal; font-size: 14px; color: #f3d9a4; min-height: 1.2em; max-width: 520px; }
 .quill { width: 54px; height: 54px; color: #f0b9a8; animation: write 1.4s ease-in-out infinite; }
 @keyframes write { 0%, 100% { transform: translate(-10px, 0) rotate(-6deg); } 50% { transform: translate(10px, 4px) rotate(4deg); } }
 @keyframes spin { to { transform: rotate(360deg); } }
