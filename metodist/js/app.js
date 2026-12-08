@@ -526,12 +526,17 @@
     const s = Gemini.getSettings();
     $('#setKey').value = s.apiKey; $('#setText').value = s.textModel; $('#setImage').value = s.imageModel;
     $('#setStatus').textContent = '';
+    $('#setCode').value = s.accessCode || '';
+    const px = !!Gemini.proxyUrl();
+    $('#proxyInfo').hidden = !px; $('#codeWrap').hidden = !px;
+    $('#keyLabel').firstChild.textContent = px ? 'Свой API-ключ Gemini (необязательно — по умолчанию работает ключ сайта)' : 'API-ключ Gemini';
     $('#setKey').addEventListener('input', () => { $('#setStatus').textContent = ''; }, { once: true });
     $('#settings').showModal();
   }
   async function checkKey() {
     const key = $('#setKey').value.trim(); const st = $('#setStatus');
-    if (!key) { st.textContent = 'Вставьте ключ.'; return; }
+    if (!key && !Gemini.proxyUrl()) { st.textContent = 'Вставьте ключ.'; return; }
+    if (!key) Gemini.saveSettings(Object.assign(Gemini.getSettings(), { apiKey: '', accessCode: $('#setCode').value.trim() }));
     st.textContent = 'Проверяю…';
     try {
       const models = await Gemini.listModels(key);
@@ -540,9 +545,9 @@
       const t = Gemini.rankModels('textModel', ids), im = Gemini.rankModels('imageModel', ids);
       if (t.length && !ids.includes($('#setText').value)) $('#setText').value = t[0];
       if (im.length && !im.includes($('#setImage').value)) $('#setImage').value = im[0];
-      Gemini.saveSettings({ apiKey: key, textModel: $('#setText').value.trim() || 'gemini-3.5-flash-lite', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' });
+      Gemini.saveSettings(Object.assign(Gemini.getSettings(), { apiKey: key, accessCode: $('#setCode').value.trim(), textModel: $('#setText').value.trim() || 'gemini-3.5-flash-lite', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' }));
       updateKeyBadge();
-      st.textContent = `✓ Ключ работает и сохранён. Доступно моделей: ${models.length}.`;
+      st.textContent = (key ? '✓ Ключ работает и сохранён.' : '✓ Ключ сайта работает.') + ` Доступно моделей: ${models.length}.`;
     } catch (e) { st.textContent = '✕ ' + e.message; }
   }
   async function openProjects() {
@@ -596,7 +601,7 @@
     $('#btnCheck').onclick = checkKey;
     $('#setSave').onclick = e => {
       e.preventDefault();
-      Gemini.saveSettings({ apiKey: $('#setKey').value.trim(), textModel: $('#setText').value.trim() || 'gemini-3.5-flash-lite', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' });
+      Gemini.saveSettings({ apiKey: $('#setKey').value.trim(), accessCode: $('#setCode').value.trim(), textModel: $('#setText').value.trim() || 'gemini-3.5-flash-lite', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' });
       $('#settings').close(); toast('Настройки сохранены'); updateKeyBadge();
     };
     $('#btnNew').onclick = () => { $('#projects').close(); project = blank(); undo.length = 0; current = 'passport'; save(); render(); };
@@ -607,7 +612,7 @@
     $$('dialog [data-close]').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
   }
   function updateKeyBadge() {
-    const has = !!Gemini.getSettings().apiKey;
+    const has = !!Gemini.mode();
     $('#btnSettings').classList.toggle('nokey', !has);
     $('#btnSettings').title = has ? 'Настройки Gemini' : 'Нужен ключ Gemini';
   }
@@ -619,7 +624,7 @@
     try { if (last) p = await Store.get(last); } catch (e) { /* IndexedDB жоқ */ }
     project = p || blank();
     render(); updateKeyBadge();
-    if (!Gemini.getSettings().apiKey) setTimeout(() => toast('Чтобы ИИ заработал, вставьте ключ Gemini в «Настройках» (значок ⚙). Посмотреть пример — «Уроки» → «Демо-урок».'), 600);
+    if (!Gemini.mode()) setTimeout(() => toast('Чтобы ИИ заработал, вставьте ключ Gemini в «Настройках» (значок ⚙). Посмотреть пример — «Уроки» → «Демо-урок».'), 600);
   }
 
   window.App = { links };

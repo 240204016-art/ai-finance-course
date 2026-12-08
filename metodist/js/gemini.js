@@ -1,4 +1,5 @@
-/* Gemini API: браузерден тікелей шақыру. Кілт тек осы құрылғының localStorage-ында сақталады. */
+/* Gemini API. Екі режим: (1) сайттың прокси-сервері арқылы — кілт серверде (config.js → proxyUrl);
+   (2) мұғалімнің өз кілті — тек осы браузердің localStorage-ында. Өз кілті енгізілсе, ол басым. */
 (function () {
   const BASE = 'https://generativelanguage.googleapis.com/v1beta';
   const LS = 'metodist.settings';
@@ -14,6 +15,22 @@
     catch (e) { return Object.assign({}, DEFAULTS); }
   }
   function saveSettings(s) { localStorage.setItem(LS, JSON.stringify(s)); }
+  function proxyUrl() { return ((window.METODIST_CONFIG || {}).proxyUrl || '').trim(); }
+  /* 'own' — өз кілті, 'proxy' — сайттың кілті, null — ештеңе жоқ */
+  function mode() { const s = getSettings(); return s.apiKey ? 'own' : (proxyUrl() ? 'proxy' : null); }
+
+  async function viaProxy(payload, signal) {
+    let r;
+    try {
+      r = await fetch(proxyUrl(), { method: 'POST', body: JSON.stringify(Object.assign({ code: getSettings().accessCode || '' }, payload)), signal, redirect: 'follow' });
+    } catch (e) {
+      if (e.name === 'AbortError') throw e;
+      throw new GeminiError('Нет связи с сервером сайта (прокси). Проверьте интернет.', 0);
+    }
+    let j;
+    try { j = await r.json(); } catch (e) { throw new GeminiError('Прокси вернул непонятный ответ. Проверьте, что он развёрнут как веб-приложение с доступом «Все».', 0); }
+    return new Response(j.body, { status: j.status || 500 });
+  }
 
   class GeminiError extends Error {
     constructor(msg, status) { super(msg); this.status = status; }
@@ -28,6 +45,8 @@
     const g = googleMsg(raw);
     const tail = g ? '\nОтвет Google: ' + g.slice(0, 260) : '';
     if (/API key not valid|API_KEY_INVALID/i.test(t)) return 'Ключ Gemini не подходит: скопируйте его заново целиком из Google AI Studio.' + tail;
+    if (/ACCESS_CODE/.test(t)) return 'Неверный код доступа к сайту. Введите код в «Настройках».';
+    if (/DAILY_LIMIT|GEMINI_API_KEY|Ошибка прокси/.test(t)) return (googleMsg(raw) || 'Ошибка прокси.');
     if (/location is not supported|User location/i.test(t)) return 'Gemini API недоступен из вашего региона или сети (попробуйте другую сеть).' + tail;
     if (/leaked/i.test(t)) return 'Google заблокировал этот ключ как «утёкший». Создайте новый ключ в Google AI Studio.' + tail;
     if (/referer|referrer|API_KEY_HTTP_REFERRER_BLOCKED|API_KEY_SERVICE_BLOCKED|blocked/i.test(t)) return 'У ключа стоят ограничения (сайты/API), и они не пускают этот сайт. Снимите ограничения ключа или создайте новый ключ в Google AI Studio.' + tail;
@@ -51,12 +70,13 @@
   let cachedIds = null;
   async function modelIds() {
     if (cachedIds) return cachedIds;
-    try { cachedIds = (await listModels(getSettings().apiKey)).map(m => m.id); } catch (e) { cachedIds = []; }
+    try { cachedIds = (await listModels(mode() === 'own' ? getSettings().apiKey : '')).map(m => m.id); } catch (e) { cachedIds = []; }
     return cachedIds;
   }
 
   async function post(model, body, signal) {
     const s = getSettings();
+    if (mode() === 'proxy') return viaProxy({ model, body }, signal);
     try {
       return await fetch(`${BASE}/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST',
@@ -73,7 +93,7 @@
   /* kind: 'textModel' | 'imageModel'. Модель жабылса (404), Google ұсынған немесе ең жаңа модельге өзі ауысады. */
   async function call(kind, body, signal) {
     const s = getSettings();
-    if (!s.apiKey) throw new GeminiError('Нет ключа Gemini. Откройте «Настройки» и вставьте ключ из Google AI Studio.', 0);
+    if (!mode()) throw new GeminiError('Нет ключа Gemini. Откройте «Настройки» и вставьте ключ из Google AI Studio.', 0);
     let model = s[kind];
     const tried = [];
     let res, text;
@@ -166,7 +186,8 @@
 
   /* Кілт пен модельдерді тексеру */
   async function listModels(key) {
-    const res = await fetch(`${BASE}/models?pageSize=200`, { headers: { 'x-goog-api-key': key } });
+    const res = key ? await fetch(`${BASE}/models?pageSize=200`, { headers: { 'x-goog-api-key': key } })
+      : await viaProxy({ action: 'models' });
     const text = await res.text();
     if (!res.ok) throw new GeminiError(friendly(res.status, text), res.status);
     const data = JSON.parse(text);
@@ -175,5 +196,5 @@
       .map(m => ({ id: m.name.replace(/^models\//, ''), label: m.displayName || m.name }));
   }
 
-  window.Gemini = { rankModels, getSettings, saveSettings, generateJSON, generateImage, listModels, GeminiError, parseJSON };
+  window.Gemini = { mode, proxyUrl, rankModels, getSettings, saveSettings, generateJSON, generateImage, listModels, GeminiError, parseJSON };
 })();
