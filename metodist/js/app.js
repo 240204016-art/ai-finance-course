@@ -27,6 +27,7 @@
   let current = 'passport';
   let busy = null; // {step, ctrl}
   let chatBusy = false;
+  let aiModel = '';
   const undo = [];
   let saveTimer = null;
 
@@ -135,11 +136,11 @@
     const ctrl = new AbortController();
     busy = { step, ctrl };
     render();
-    const t0 = Date.now();
+    const t0 = Date.now(); aiModel = '';
     const tick = setInterval(() => {
       const sec = Math.round((Date.now() - t0) / 1000);
       const el = $('.writing small'); if (el && sec % 3 === 0) el.textContent = LOADING[(sec / 3) % LOADING.length];
-      const tm = $('.writing .wtime'); if (tm) tm.textContent = sec + ' с' + (sec > 40 ? ' · большой раздел пишется 1–2 минуты' : '');
+      const tm = $('.writing .wtime'); if (tm) tm.textContent = sec + ' с' + (aiModel ? ' · ' + aiModel : '') + (sec > 40 && sec < 75 ? ' · большой раздел пишется 1–2 минуты' : '');
     }, 1000);
     try {
       const res = await Gemini.generateJSON({ system: Prompts.SYSTEM, prompt: Prompts.buildStep(step, project, extra.trim()), signal: ctrl.signal, temperature: step === 'concepts' ? 1 : 0.7, maxTokens: step === 'slides' ? 32768 : undefined });
@@ -693,6 +694,7 @@
     if (!Gemini.mode()) setTimeout(() => toast('Чтобы ИИ заработал, вставьте ключ Gemini в «Настройках» (значок ⚙). Посмотреть пример — «Уроки» → «Демо-урок».'), 600);
   }
 
+  window.addEventListener('ai-model', e => { aiModel = e.detail === 'OpenRouter' && aiModel && !/OpenRouter/.test(aiModel) ? aiModel + ' + OpenRouter' : e.detail; });
   window.addEventListener('ai-provider', e => {
     if (e.detail === 'openrouter') toast('Ответ подготовил резервный ИИ (OpenRouter), а не Gemini — проверьте текст внимательнее.');
   });
