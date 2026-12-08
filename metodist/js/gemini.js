@@ -125,7 +125,8 @@
       if (overloaded) {
         busy++;
         const hinted = parseInt((text.match(/"retryDelay"\s*:\s*"(\d+)s"/) || [])[1], 10);
-        if (busy <= 3 && !(res.status === 429 && busy > 1)) {
+        const maxBusy = kind === 'textModel' && hasFallback() ? 1 : 3;
+        if (busy <= maxBusy && !(res.status === 429 && busy > 1)) {
           const wait = res.status === 429 && hinted && hinted <= 45 ? hinted : [3, 6, 12][busy - 1];
           notify('Gemini перегружен (' + res.status + '), повторяю через ' + wait + ' с…');
           await sleep(wait * 1000, signal);
@@ -140,6 +141,7 @@
       rankModels(kind, await modelIds()).forEach(id => cands.push(id));
       const next = cands.find(id => !tried.includes(id));
       if (!next) break;
+      if (!gone && kind === 'textModel' && hasFallback() && tried.length >= 2) break; // резервке өтеміз
       if (gone) persist = next; // жабылған модельді біржола ауыстырамыз; уақытша жүктемеде — жоқ
       notify(gone ? 'Модель ' + model + ' недоступна, пробую ' + next + '…' : 'Модель перегружена, пробую ' + next + '…');
       model = next; busy = 0;
