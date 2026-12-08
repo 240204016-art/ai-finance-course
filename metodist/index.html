@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Golos+Text:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=202612081210">
+<link rel="stylesheet" href="styles.css?v=202612081620">
 </head>
 <body>
 <div class="app">
@@ -50,12 +50,16 @@
 
 <dialog id="settings" class="dlg">
   <form method="dialog">
-    <h2>Настройки Gemini</h2>
+    <h2>Настройки ИИ</h2>
     <p class="muted">Ключ хранится только в этом браузере и отправляется только в Google. Получить бесплатный ключ: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio → Get API key</a>.</p>
     <p id="proxyInfo" class="okbox" hidden>✓ Сайт подключён к общему ключу — вводить свой ключ не нужно. Просто пользуйтесь.</p>
     <label id="keyLabel">API-ключ Gemini<input id="setKey" type="password" autocomplete="off" placeholder="AIza…"></label>
     <button type="button" class="btn ghost sm" id="btnCheck">Проверить ключ и загрузить список моделей</button>
     <p id="setStatus" class="status-line"></p>
+    <details class="altai"><summary>Резервный ИИ, если Gemini перегружен</summary>
+      <p class="muted">Если Gemini не отвечает или исчерпан дневной лимит, сайт сам переключается на бесплатные модели OpenRouter, а картинки рисует Pollinations.ai. <span id="altInfo"></span></p>
+      <label>Свой ключ OpenRouter (необязательно)<input id="setOr" type="password" autocomplete="off" placeholder="sk-or-…"></label>
+    </details>
     <label id="codeWrap" hidden>Код доступа к сайту (если выдан)<input id="setCode" autocomplete="off"></label>
     <datalist id="modelList"></datalist>
     <label>Модель для текста<input id="setText" list="modelList" placeholder="gemini-3.5-flash-lite"></label>
@@ -73,15 +77,15 @@
 
 <div id="toasts" class="toasts" aria-live="polite"></div>
 
-<script src="vendor/docx.iife.js?v=202612081210"></script>
-<script src="config.js?v=202612081210"></script>
-<script src="js/gemini.js?v=202612081210"></script>
-<script src="js/prompts.js?v=202612081210"></script>
-<script src="js/store.js?v=202612081210"></script>
-<script src="js/sample.js?v=202612081210"></script>
-<script src="vendor/pptxgen.bundle.js?v=202612081210"></script>
-<script src="js/pptx-export.js?v=202612081210"></script>
-<script src="js/docx-export.js?v=202612081210"></script>
-<script src="js/app.js?v=202612081210"></script>
+<script src="vendor/docx.iife.js?v=202612081620"></script>
+<script src="config.js?v=202612081620"></script>
+<script src="js/gemini.js?v=202612081620"></script>
+<script src="js/prompts.js?v=202612081620"></script>
+<script src="js/store.js?v=202612081620"></script>
+<script src="js/sample.js?v=202612081620"></script>
+<script src="vendor/pptxgen.bundle.js?v=202612081620"></script>
+<script src="js/pptx-export.js?v=202612081620"></script>
+<script src="js/docx-export.js?v=202612081620"></script>
+<script src="js/app.js?v=202612081620"></script>
 </body>
 </html>

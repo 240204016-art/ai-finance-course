@@ -583,6 +583,8 @@
     $('#setKey').value = s.apiKey; $('#setText').value = s.textModel; $('#setImage').value = s.imageModel;
     $('#setStatus').textContent = '';
     $('#setCode').value = s.accessCode || '';
+    $('#setOr').value = s.openrouterKey || '';
+    $('#altInfo').textContent = Gemini.proxyUrl() ? 'Ключ OpenRouter можно хранить в прокси сайта (OPENROUTER_API_KEY) — тогда здесь ничего вводить не нужно.' : '';
     const px = !!Gemini.proxyUrl();
     $('#proxyInfo').hidden = !px; $('#codeWrap').hidden = !px;
     $('#keyLabel').firstChild.textContent = px ? 'Свой API-ключ Gemini (необязательно — по умолчанию работает ключ сайта)' : 'API-ключ Gemini';
@@ -660,7 +662,7 @@
     $('#btnCheck').onclick = checkKey;
     $('#setSave').onclick = e => {
       e.preventDefault();
-      Gemini.saveSettings({ apiKey: $('#setKey').value.trim(), accessCode: $('#setCode').value.trim(), textModel: $('#setText').value.trim() || 'gemini-3.5-flash-lite', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' });
+      Gemini.saveSettings({ apiKey: $('#setKey').value.trim(), openrouterKey: $('#setOr').value.trim(), accessCode: $('#setCode').value.trim(), textModel: $('#setText').value.trim() || 'gemini-3.5-flash-lite', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' });
       $('#settings').close(); toast('Настройки сохранены'); updateKeyBadge();
     };
     $('#btnNew').onclick = () => { $('#projects').close(); project = blank(); undo.length = 0; current = 'passport'; save(); render(); };
@@ -686,6 +688,9 @@
     if (!Gemini.mode()) setTimeout(() => toast('Чтобы ИИ заработал, вставьте ключ Gemini в «Настройках» (значок ⚙). Посмотреть пример — «Уроки» → «Демо-урок».'), 600);
   }
 
+  window.addEventListener('ai-provider', e => {
+    if (e.detail === 'openrouter') toast('Ответ подготовил резервный ИИ (OpenRouter), а не Gemini — проверьте текст внимательнее.');
+  });
   window.addEventListener('gemini-status', e => {
     const el = $('.writing small');
     if (el) el.textContent = e.detail; else if (chatBusy) toast(e.detail);

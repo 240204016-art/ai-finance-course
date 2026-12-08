@@ -8,7 +8,10 @@
     apiKey: '',
     textModel: 'gemini-3.5-flash-lite',
     imageModel: 'gemini-2.5-flash-image',
+    openrouterKey: '',
   };
+  const OPENROUTER = 'https://openrouter.ai/api/v1/chat/completions';
+  const POLLINATIONS = 'https://image.pollinations.ai/prompt/';
 
   function getSettings() {
     try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(LS) || '{}')); }
@@ -17,7 +20,11 @@
   function saveSettings(s) { localStorage.setItem(LS, JSON.stringify(s)); }
   function proxyUrl() { return ((window.METODIST_CONFIG || {}).proxyUrl || '').trim(); }
   /* 'own' — өз кілті, 'proxy' — сайттың кілті, null — ештеңе жоқ */
-  function mode() { const s = getSettings(); return s.apiKey ? 'own' : (proxyUrl() ? 'proxy' : null); }
+  function mode() { const s = getSettings(); return s.apiKey ? 'own' : (proxyUrl() ? 'proxy' : (s.openrouterKey ? 'own' : null)); }
+  function hasGemini() { return !!(getSettings().apiKey || proxyUrl()); }
+  function hasFallback() { return !!(getSettings().openrouterKey || proxyUrl()); }
+  /* Gemini лимиті біткенде немесе ұзақ жүктелгенде оны біраз уақыт айналып өтеміз */
+  let geminiPauseUntil = 0;
 
   async function viaProxy(payload, signal) {
     let r;
@@ -137,7 +144,13 @@
       notify(gone ? 'Модель ' + model + ' недоступна, пробую ' + next + '…' : 'Модель перегружена, пробую ' + next + '…');
       model = next; busy = 0;
     }
-    if (!res.ok) throw new GeminiError(friendly(res.status, text), res.status);
+    if (!res.ok) {
+      const perDay = /PerDay|per day|daily/i.test(text);
+      if (kind !== 'textModel') { /* суреттің лимиті бөлек */ }
+      else if (res.status === 429 && perDay) geminiPauseUntil = Date.now() + 60 * 60 * 1000;
+      else if (res.status === 429 || res.status >= 500) geminiPauseUntil = Date.now() + 3 * 60 * 1000;
+      throw new GeminiError(friendly(res.status, text), res.status);
+    }
     if (res.ok && persist !== s[kind]) { const ns = getSettings(); ns[kind] = persist; saveSettings(ns); }
     let data;
     try { data = JSON.parse(text); } catch (e) { throw new GeminiError('Gemini вернул непонятный ответ.', res.status); }
@@ -160,10 +173,74 @@
     throw new GeminiError('ИИ вернул ответ не в том формате. Нажмите «Сгенерировать» ещё раз.', 200);
   }
 
-  /* Текст → JSON */
-  async function generateJSON({ system, prompt, history, temperature, signal, maxTokens }) {
+  /* Қосалқы ИИ — OpenRouter, тек тегін модельдер (openrouter/free маршрутизаторы өзі таңдайды) */
+  async function fallbackJSON({ system, contents, temperature, signal }) {
     const s = getSettings();
-    const contents = (history || []).concat([{ role: 'user', parts: [{ text: prompt }] }]);
+    const messages = [{ role: 'system', content: system }].concat(contents.map(c => ({
+      role: c.role === 'model' ? 'assistant' : 'user',
+      content: (c.parts || []).map(p => p.text || '').join('\n'),
+    })));
+    messages[messages.length - 1].content += '\n\nОтветь строго одним JSON-объектом, без пояснений и без ```.';
+    const body = { model: 'openrouter/free', messages, temperature: temperature == null ? 0.7 : temperature, response_format: { type: 'json_object' } };
+    let last = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      let res;
+      if (s.openrouterKey) {
+        try {
+          res = await fetch(OPENROUTER, { method: 'POST', signal, body: JSON.stringify(body),
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.openrouterKey, 'X-Title': 'Metodist AI' } });
+        } catch (e) { if (e.name === 'AbortError') throw e; throw new GeminiError('Нет связи с OpenRouter.', 0); }
+      } else if (proxyUrl()) res = await viaProxy({ action: 'openrouter', body }, signal);
+      else throw new GeminiError('NO_FALLBACK', 0);
+      const text = await res.text();
+      if (/NO_FALLBACK/.test(text)) throw new GeminiError('NO_FALLBACK', 0);
+      let data = null; try { data = JSON.parse(text); } catch (e) { /* төменде */ }
+      if (!res.ok || !data || data.error) {
+        const msg = (data && data.error && data.error.message) || googleMsg(text) || ('ошибка ' + res.status);
+        last = new GeminiError('OpenRouter: ' + msg, res.status);
+        if ([400, 401, 402, 403].includes(res.status)) throw last;
+        if (res.status === 429 && /day|daily/i.test(msg)) throw new GeminiError('Дневной лимит резервного ИИ (OpenRouter) тоже исчерпан.', 429);
+        await sleep(2500 * (attempt + 1), signal);
+        continue;
+      }
+      const m = data.choices && data.choices[0] && data.choices[0].message;
+      const out = m && (typeof m.content === 'string' ? m.content : (m.content || []).map(p => p.text || '').join(''));
+      try { return parseJSON(out); }
+      catch (e) { last = new GeminiError('Резервный ИИ вернул ответ не в том формате.', 200); notify('Резервный ИИ ответил не по формату, пробую другую модель…'); }
+    }
+    throw last || new GeminiError('Резервный ИИ не ответил.', 0);
+  }
+
+  /* Текст → JSON: алдымен Gemini, ол істемесе — қосалқы ИИ */
+  async function generateJSON(opts) {
+    const contents = (opts.history || []).concat([{ role: 'user', parts: [{ text: opts.prompt }] }]);
+    const useFallback = async (why) => {
+      notify((why ? why + ' ' : '') + 'Переключаюсь на резервный ИИ (OpenRouter, бесплатные модели)…');
+      const r = await fallbackJSON(Object.assign({}, opts, { contents }));
+      window.dispatchEvent(new CustomEvent('ai-provider', { detail: 'openrouter' }));
+      return r;
+    };
+    if (!hasGemini()) return useFallback('');
+    if (Date.now() < geminiPauseUntil && hasFallback()) {
+      try { return await useFallback('Gemini недавно был перегружен.'); }
+      catch (e) { if (e.name === 'AbortError') throw e; /* Gemini-ді қайта көреміз */ }
+    }
+    try {
+      const r = await geminiJSON(opts, contents);
+      window.dispatchEvent(new CustomEvent('ai-provider', { detail: 'gemini' }));
+      return r;
+    } catch (e) {
+      if (e.name === 'AbortError' || !hasFallback() || /ACCESS_CODE|код доступа/.test(e.message)) throw e;
+      try { return await useFallback('Gemini не ответил.'); }
+      catch (e2) {
+        if (e2.name === 'AbortError') throw e2;
+        if (e2.message === 'NO_FALLBACK') throw e;
+        throw new GeminiError(e.message + '\n\nРезервный ИИ тоже не помог: ' + e2.message, e.status);
+      }
+    }
+  }
+
+  async function geminiJSON({ system, temperature, signal, maxTokens }, contents) {
     const cand = await call('textModel', {
       systemInstruction: { parts: [{ text: system }] },
       contents,
@@ -183,9 +260,31 @@
     return parseJSON(text);
   }
 
-  /* Сурет → dataURL */
-  async function generateImage({ prompt, aspect, signal }) {
-    const s = getSettings();
+  /* Қосалқы сурет: Pollinations.ai (кілтсіз, баяулау) */
+  async function pollinations(prompt, aspect, signal) {
+    const [w, h] = ({ '16:9': [1280, 720], '4:3': [1024, 768], '3:4': [768, 1024], '9:16': [720, 1280], '1:1': [1024, 1024] })[aspect] || [1024, 768];
+    const url = POLLINATIONS + encodeURIComponent(String(prompt).slice(0, 700)) + `?width=${w}&height=${h}&nologo=true&seed=${Math.floor(Math.random() * 1e6)}`;
+    let res;
+    try { res = await fetch(url, { signal }); }
+    catch (e) { if (e.name === 'AbortError') throw e; throw new GeminiError('Нет связи с Pollinations.', 0); }
+    const blob = await res.blob();
+    if (!res.ok || !/^image\//.test(blob.type)) throw new GeminiError('Pollinations не вернул картинку (' + res.status + ').', res.status);
+    return await new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => bad(new GeminiError('Не удалось прочитать картинку.', 0)); r.readAsDataURL(blob); });
+  }
+
+  /* Сурет → dataURL: алдымен Gemini, ол істемесе — Pollinations */
+  async function generateImage(opts) {
+    if (!hasGemini()) return pollinations(opts.prompt, opts.aspect, opts.signal);
+    try { return await geminiImage(opts); }
+    catch (e) {
+      if (e.name === 'AbortError' || /ACCESS_CODE|код доступа/.test(e.message)) throw e;
+      notify('Gemini не нарисовал картинку — пробую резервный генератор (Pollinations)…');
+      try { return await pollinations(opts.prompt, opts.aspect, opts.signal); }
+      catch (e2) { if (e2.name === 'AbortError') throw e2; throw new GeminiError(e.message + '\n\nРезервный генератор тоже не помог: ' + e2.message, e.status); }
+    }
+  }
+
+  async function geminiImage({ prompt, aspect, signal }) {
     const body = {
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { responseModalities: ['TEXT', 'IMAGE'] },
@@ -222,5 +321,5 @@
       .map(m => ({ id: m.name.replace(/^models\//, ''), label: m.displayName || m.name }));
   }
 
-  window.Gemini = { mode, proxyUrl, rankModels, getSettings, saveSettings, generateJSON, generateImage, listModels, GeminiError, parseJSON };
+  window.Gemini = { mode, proxyUrl, hasGemini, hasFallback, rankModels, getSettings, saveSettings, generateJSON, generateImage, listModels, GeminiError, parseJSON };
 })();
