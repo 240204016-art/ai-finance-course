@@ -540,7 +540,9 @@
       const pick = (cur, re, avoid) => ids.includes(cur) ? cur : (ids.filter(id => re.test(id) && !(avoid && avoid.test(id))).sort().reverse()[0] || cur);
       $('#setText').value = pick($('#setText').value, /^gemini-[\d.]+-flash(-latest)?$|^gemini-flash-latest$/, /image|lite|tts|live/);
       $('#setImage').value = pick($('#setImage').value, /image/, /preview-tts/);
-      st.textContent = `✓ Ключ работает. Доступно моделей: ${models.length}.`;
+      Gemini.saveSettings({ apiKey: key, textModel: $('#setText').value.trim() || 'gemini-2.5-flash', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' });
+      updateKeyBadge();
+      st.textContent = `✓ Ключ работает и сохранён. Доступно моделей: ${models.length}.`;
     } catch (e) { st.textContent = '✕ ' + e.message; }
   }
   async function openProjects() {
