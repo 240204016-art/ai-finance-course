@@ -42,25 +42,38 @@
   const H2 = t => P(t, { bold: true, size: 28, after: 140, before: 240 });
   const H3 = t => P(t, { bold: true, size: 24, after: 80, before: 160 });
 
+  /* Кесте ендері twips (DXA) бірлігінде: iPhone Pages / Quick Look пайызды енді түсінбейді. */
+  let PAGE_W = 10056; // беттің жұмыс ені; альбомдық бет үшін doc() алдында өзгертіледі
   function cell(content, opt) {
     opt = opt || {};
     const children = Array.isArray(content) && content.length && content[0] instanceof D.Paragraph
       ? content
       : s(content).split(/\n{2,}/).map(par => P(par, { bold: opt.bold, after: 40 }));
-    return new D.TableCell({
-      children: children.length ? children : [P('')],
-      columnSpan: opt.span,
-      width: opt.w ? { size: opt.w, type: D.WidthType.PERCENTAGE } : undefined,
-      shading: opt.shade ? SHADE : undefined,
-      borders: BORDERS,
-      margins: { top: 60, bottom: 60, left: 100, right: 100 },
-    });
+    return { children: children.length ? children : [P('')], opt };
   }
   function table(rows, widths) {
+    const n = Math.max(...rows.map(r => r.length));
+    let pct = widths || (rows[0] || []).map(c => c.opt.w || 0);
+    if (pct.length !== n) pct = Array(n).fill(0);
+    const given = pct.reduce((a, b) => a + b, 0), free = pct.filter(x => !x).length;
+    pct = pct.map(x => x || Math.max(5, (100 - given) / (free || 1)));
+    const sum = pct.reduce((a, b) => a + b, 0);
+    const cols = pct.map(x => Math.round(PAGE_W * x / sum));
     return new D.Table({
-      width: { size: 100, type: D.WidthType.PERCENTAGE },
-      columnWidths: widths,
-      rows: rows.map(r => new D.TableRow({ children: r, cantSplit: false })),
+      width: { size: PAGE_W, type: D.WidthType.DXA },
+      columnWidths: cols,
+      layout: D.TableLayoutType.FIXED,
+      rows: rows.map(r => new D.TableRow({
+        cantSplit: false,
+        children: r.map((c, i) => new D.TableCell({
+          children: c.children,
+          columnSpan: c.opt.span,
+          width: { size: cols[i] || cols[cols.length - 1], type: D.WidthType.DXA },
+          shading: c.opt.shade ? SHADE : undefined,
+          borders: BORDERS,
+          margins: { top: 60, bottom: 60, left: 100, right: 100 },
+        })),
+      })),
     });
   }
   const gap = () => P('', { after: 120 });
@@ -318,7 +331,7 @@
   }
 
   const Export = {
-    ksp: p => D.Packer.toBlob(doc(kspBlocks(p), true)),
+    ksp: p => { PAGE_W = 14988; try { return D.Packer.toBlob(doc(kspBlocks(p), true)); } finally { PAGE_W = 10056; } },
     handout: p => D.Packer.toBlob(doc([H1('Раздаточный материал'), P('«' + s(p.passport.theme) + '»', { align: 'center', italics: true, after: 240 }), ...taskBlocks(p, true), ...sheetBlocks(p)], false)),
     full: async p => D.Packer.toBlob(doc(await fullBlocks(p), false)),
   };
