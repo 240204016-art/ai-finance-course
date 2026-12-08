@@ -538,7 +538,7 @@
       $('#modelList').innerHTML = models.map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('');
       const ids = models.map(m => m.id);
       const t = Gemini.rankModels('textModel', ids), im = Gemini.rankModels('imageModel', ids);
-      if (t.length && !t.slice(0, 3).includes($('#setText').value)) $('#setText').value = t[0];
+      if (t.length && !ids.includes($('#setText').value)) $('#setText').value = t[0];
       if (im.length && !im.includes($('#setImage').value)) $('#setImage').value = im[0];
       Gemini.saveSettings({ apiKey: key, textModel: $('#setText').value.trim() || 'gemini-3.5-flash-lite', imageModel: $('#setImage').value.trim() || 'gemini-2.5-flash-image' });
       updateKeyBadge();
