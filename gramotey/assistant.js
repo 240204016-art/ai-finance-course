@@ -1,5 +1,5 @@
 /*
- * Грамотей — голосовой помощник, который «ходит» рядом по краю экрана.
+ * Грамотей — голосовой помощник (мультяшный мальчик), который «ходит» рядом по краю экрана.
  * Подключение на любой сайт:  <script src="assistant.js"></script>
  * Настройки (необязательно, ДО подключения):
  *   window.GRAMOTEY_CONFIG = { name:"Грамотей", greeting:"Привет! Я Грамотей, помогу тебе в этом!", lang:"ru-RU" };
@@ -26,10 +26,11 @@
   .gr-buddy.walking .gr-wing-l{animation:gr-wave .32s ease-in-out infinite}
   .gr-buddy.walking .gr-wing-r{animation:gr-wave .32s ease-in-out infinite reverse}
   .gr-buddy.happy .gr-body{animation:gr-jump .5s ease 2}
-  .gr-mouth{transform-origin:56px 77px;transform:scaleY(.25);transition:transform .08s}
+  .gr-mouth{transform-origin:56px 61px;transform:scaleY(0);transition:transform .08s}
+  .gr-buddy.speaking .gr-smile{opacity:0}
   .gr-buddy.speaking .gr-mouth{animation:gr-talk .22s ease-in-out infinite alternate}
   .gr-lid{transform-origin:center;transform:scaleY(0);animation:gr-blink 4.5s infinite}
-  .gr-wing-l{transform-origin:22px 70px}.gr-wing-r{transform-origin:90px 70px}
+  .gr-wing-l{transform-origin:28px 76px}.gr-wing-r{transform-origin:84px 76px}
   .gr-buddy.speaking .gr-wing-r{animation:gr-wave .6s ease-in-out infinite}
   .gr-foot-l,.gr-foot-r{transform-origin:center top;transform-box:fill-box}
   @keyframes gr-idle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.5deg)}}
@@ -37,7 +38,7 @@
   @keyframes gr-jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px) scale(1.04)}}
   @keyframes gr-step{0%,100%{transform:translateY(0) rotate(-14deg)}50%{transform:translateY(-4px) rotate(14deg)}}
   @keyframes gr-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
-  @keyframes gr-talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+  @keyframes gr-talk{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
   @keyframes gr-blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
   .gr-bubble{pointer-events:auto;position:absolute;right:118px;top:6px;width:max-content;max-width:min(300px,calc(100vw - 170px));background:#fff;color:#2b1d14;
     border:2px solid #e2d3b3;border-radius:18px 18px 4px 18px;padding:11px 14px;font-size:15.5px;line-height:1.4;font-weight:600;
@@ -71,28 +72,39 @@
   /* ---------- character (owl in glasses) ---------- */
   const svg = `
   <svg class="gr-body" viewBox="0 0 112 128" aria-hidden="true">
-    <g class="gr-foot-l"><path d="M38 112 l-7 9 h16z" fill="#ffb938"/></g>
-    <g class="gr-foot-r"><path d="M74 112 l-7 9 h16z" fill="#ffb938"/></g>
-    <path class="gr-wing-l" d="M22 58 C6 70 8 92 24 100 C26 84 26 70 22 58z" fill="#5c111b"/>
-    <path class="gr-wing-r" d="M90 58 C106 70 104 92 88 100 C86 84 86 70 90 58z" fill="#5c111b"/>
-    <ellipse cx="56" cy="74" rx="38" ry="42" fill="#7a1c26"/>
-    <ellipse cx="56" cy="88" rx="24" ry="24" fill="#f3e6c8"/>
-    <path d="M44 86 q4 4 8 0 M56 92 q4 4 8 0 M46 100 q4 4 8 0" stroke="#d9c08a" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <path d="M22 40 L30 22 L40 36z M90 40 L82 22 L72 36z" fill="#7a1c26"/>
+    <!-- legs + shoes -->
+    <rect x="42" y="100" width="11" height="16" rx="4" fill="#2f3a56"/><rect x="59" y="100" width="11" height="16" rx="4" fill="#2f3a56"/>
+    <g class="gr-foot-l"><ellipse cx="46" cy="118" rx="9" ry="5" fill="#3b2418"/></g>
+    <g class="gr-foot-r"><ellipse cx="66" cy="118" rx="9" ry="5" fill="#3b2418"/></g>
+    <!-- arms -->
+    <g class="gr-wing-l"><rect x="22" y="74" width="12" height="26" rx="6" fill="#7a1c26"/><circle cx="28" cy="101" r="5.5" fill="#f6cfa8"/>
+      <rect x="14" y="94" width="18" height="14" rx="2" fill="#1f4b37" transform="rotate(-12 23 101)"/><rect x="16" y="96" width="2" height="10" fill="#c39a45" transform="rotate(-12 23 101)"/></g>
+    <g class="gr-wing-r"><rect x="78" y="74" width="12" height="26" rx="6" fill="#7a1c26"/><circle cx="84" cy="101" r="5.5" fill="#f6cfa8"/></g>
+    <!-- body: sweater with collar -->
+    <path d="M34 80 Q34 70 46 70 H66 Q78 70 78 80 V104 H34z" fill="#7a1c26"/>
+    <path d="M47 70 L56 80 L65 70z" fill="#fff"/><path d="M54 78 L56 92 L58 78z" fill="#c39a45"/>
+    <circle cx="56" cy="96" r="1.6" fill="#c39a45"/>
+    <!-- neck + head -->
+    <rect x="51" y="62" width="10" height="10" fill="#f0c39a"/>
+    <circle cx="25" cy="46" r="6" fill="#f6cfa8"/><circle cx="87" cy="46" r="6" fill="#f6cfa8"/>
+    <circle cx="56" cy="42" r="30" fill="#f6cfa8"/>
+    <!-- hair -->
+    <path d="M26 40 C24 16 44 8 58 10 C74 10 90 20 86 40 C80 30 70 24 58 26 C50 22 40 24 34 32 C31 36 28 38 26 40z" fill="#5a3420"/>
+    <path d="M52 12 C50 4 58 2 62 6 C58 6 56 9 56 12z" fill="#5a3420"/>
+    <!-- eyes -->
     <g class="gr-eyes">
-      <circle cx="40" cy="56" r="14" fill="#fff"/><circle cx="72" cy="56" r="14" fill="#fff"/>
-      <circle class="gr-pupil" cx="40" cy="57" r="6" fill="#2b1d14"/><circle class="gr-pupil" cx="72" cy="57" r="6" fill="#2b1d14"/>
-      <circle cx="42" cy="54" r="2" fill="#fff"/><circle cx="74" cy="54" r="2" fill="#fff"/>
-      <ellipse class="gr-lid" cx="40" cy="56" rx="15" ry="15" fill="#7a1c26"/><ellipse class="gr-lid" cx="72" cy="56" rx="15" ry="15" fill="#7a1c26"/>
-      <circle cx="40" cy="56" r="16" fill="none" stroke="#2b1d14" stroke-width="3"/>
-      <circle cx="72" cy="56" r="16" fill="none" stroke="#2b1d14" stroke-width="3"/>
-      <path d="M56 54 h0" stroke="#2b1d14" stroke-width="3"/><path d="M53 55 q3 -3 6 0" stroke="#2b1d14" stroke-width="3" fill="none"/>
+      <ellipse cx="46" cy="45" rx="6.5" ry="7.5" fill="#fff"/><ellipse cx="66" cy="45" rx="6.5" ry="7.5" fill="#fff"/>
+      <circle class="gr-pupil" cx="46" cy="46" r="4" fill="#2b1d14"/><circle class="gr-pupil" cx="66" cy="46" r="4" fill="#2b1d14"/>
+      <circle cx="47.5" cy="44" r="1.4" fill="#fff"/><circle cx="67.5" cy="44" r="1.4" fill="#fff"/>
+      <ellipse class="gr-lid" cx="46" cy="45" rx="7.5" ry="8.5" fill="#f6cfa8"/><ellipse class="gr-lid" cx="66" cy="45" rx="7.5" ry="8.5" fill="#f6cfa8"/>
+      <circle cx="46" cy="45" r="10" fill="none" stroke="#2b1d14" stroke-width="2"/><circle cx="66" cy="45" r="10" fill="none" stroke="#2b1d14" stroke-width="2"/>
+      <path d="M53.5 44 q2.5 -2 5 0" stroke="#2b1d14" stroke-width="2" fill="none"/>
+      <path d="M38 32 q7 -4 13 0 M61 32 q7 -4 13 0" stroke="#5a3420" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     </g>
-    <path d="M51 66 L56 72 L61 66z" fill="#ffb938"/>
-    <ellipse class="gr-mouth" cx="56" cy="77" rx="6" ry="4" fill="#a3122b"/>
-    <path d="M24 26 L56 14 L88 26 L56 38z" fill="#2b1d14"/>
-    <rect x="44" y="28" width="24" height="9" rx="2" fill="#2b1d14"/>
-    <path d="M86 26 v14" stroke="#ffb938" stroke-width="2.5"/><circle cx="86" cy="42" r="3.5" fill="#ffb938"/>
+    <ellipse cx="38" cy="57" rx="5" ry="3" fill="#f29a8f" opacity=".55"/><ellipse cx="74" cy="57" rx="5" ry="3" fill="#f29a8f" opacity=".55"/>
+    <path d="M54 52 q2 3 4 0" stroke="#d99a72" stroke-width="1.6" fill="none"/>
+    <path d="M49 58 Q56 65 63 58" stroke="#8a2b2b" stroke-width="2" fill="none" stroke-linecap="round" class="gr-smile"/>
+    <ellipse class="gr-mouth" cx="56" cy="61" rx="5" ry="4" fill="#8a2b2b"/>
   </svg>`;
 
   const root = document.createElement("div");
@@ -165,7 +177,7 @@
     const r = root.getBoundingClientRect();
     const dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + 50);
     const d = Math.hypot(dx, dy) || 1;
-    pupils.forEach((p,i)=>{ p.setAttribute("cx", (i ? 72 : 40) + dx / d * 4 * Math.min(1, d/120)); p.setAttribute("cy", 57 + dy / d * 4 * Math.min(1, d/120)); });
+    pupils.forEach((p,i)=>{ p.setAttribute("cx", (i ? 66 : 46) + dx / d * 2.5 * Math.min(1, d/120)); p.setAttribute("cy", 46 + dy / d * 2.5 * Math.min(1, d/120)); });
   }, {passive:true});
 
   /* ---------- speech synthesis ---------- */
