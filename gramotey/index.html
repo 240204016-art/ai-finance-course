@@ -23,7 +23,7 @@ a{color:var(--wine)}
 header.top{position:sticky;top:0;z-index:20;background:rgba(246,238,221,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:18px;height:76px}
 .logo{text-decoration:none;color:var(--wine);display:flex;align-items:center;gap:10px}
-.logo .mark{width:42px;height:42px;border-radius:50%;background:var(--wine);color:#f6e3b4;display:grid;place-items:center;font-family:var(--serif);font-size:26px;font-weight:700}
+.logo .mark{width:50px;height:50px;object-fit:contain}
 .logo b{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1}
 .logo b em{color:var(--gold);font-style:normal}
 .logo small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:3px}
@@ -47,6 +47,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink)}
 .row{display:flex;gap:14px;flex-wrap:wrap}
 .frame{position:relative;background:var(--wine);padding:22px;transform:rotate(1.6deg);box-shadow:0 24px 40px -24px rgba(60,20,10,.6)}
 .frame .inner{background:var(--card);padding:34px 30px;transform:rotate(-3deg);box-shadow:0 10px 30px -12px rgba(0,0,0,.4);text-align:center}
+.frame .inner.photo{padding:14px 14px 10px}
+.frame .inner.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.frame .inner.photo blockquote{font-size:16px;margin-top:10px}.frame .inner.photo cite{display:inline;margin:0;font-size:inherit}
+.yat-corner{position:absolute;right:-10px;top:-34px;font-family:var(--serif);font-size:64px;color:var(--gold);transform:rotate(-3deg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 30px}
+.chip{font:inherit;font-size:15.5px;cursor:pointer;padding:9px 16px;border-radius:99px;border:1px solid var(--gold);background:var(--card);color:var(--wine)}
+.chip:hover{background:var(--paper-2)}
 .frame .yat{font-family:var(--serif);font-size:120px;line-height:1;color:var(--wine)}
 .frame .yat span{color:var(--gold)}
 .frame blockquote{margin:14px 0 0;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--soft)}
@@ -113,11 +120,11 @@ footer .copy{text-align:center;margin-top:36px;font-size:14px;opacity:.8}
 @media (max-width:560px){.doors{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
-<script>window.GRAMOTEY_CONFIG={name:"Грамотей",greeting:"Привет! Я Грамотей, помогу тебе в этом!"};</script>
+<script>window.GRAMOTEY_CONFIG={name:"Грамотей",greeting:"Привет! Я Грамотей, помогу тебе в этом! Не бойся ошибаться — вместе у нас всё получится."};</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#top"><span class="mark">Г</span><span><b>Грамотей <em>AI</em></b><small>кабинет русской словесности</small></span></a>
+  <a class="logo" href="#top"><img class="mark" src="img/emblem.png" alt=""><span><b>Грамотей <em>AI</em></b><small>кабинет русской словесности</small></span></a>
   <nav>
     <a href="#top" class="active">Главная</a><a href="#check">Проверка текста</a><a href="#rules">Правила русского языка</a><a href="#quiz">Обучение</a><a href="#help">ИИ-помощник</a><a href="#about">О проекте</a>
   </nav>
@@ -135,10 +142,10 @@ footer .copy{text-align:center;margin-top:36px;font-size:14px;opacity:.8}
         <button class="btn ghost" type="button" onclick="Gramotey.start()">🎤 Задать вопрос голосом</button>
       </div>
     </div>
-    <div class="frame"><div class="inner">
-      <div class="yat">Ѣ<span>ъ</span></div>
-      <blockquote>«Слово — полководец человечьей силы»</blockquote>
-      <cite>В. В. Маяковский</cite>
+    <div class="frame"><div class="inner photo">
+      <img src="img/hero-book.jpg" alt="Раскрытая старинная книга с рукописным текстом, гусиное перо и чернильница" width="1200" height="900">
+      <blockquote>«Слово — полководец человечьей силы» · <cite>В. В. Маяковский</cite></blockquote>
+      <span class="yat-corner">Ѣ</span>
     </div></div>
   </div>
   <div class="band" aria-hidden="true"><div class="track" id="band"></div></div>
@@ -184,13 +191,21 @@ footer .copy{text-align:center;margin-top:36px;font-size:14px;opacity:.8}
 
   <section id="help" data-assistant="Я твой наставник. Нажми на микрофон и скажи любую команду!"><div class="wrap">
     <div class="center"><span class="eyebrow">Дверь четвёртая</span><h2>ИИ-помощник</h2><div class="orn c">◆ ❦ ◆</div>
-    <p class="lead">Сова Грамотей всегда рядом — справа на экране. Нажмите 🎤 и говорите.</p></div>
+    <p class="lead">Грамотей всегда рядом — справа на экране. Он объяснит правило и поддержит, если трудно. Нажмите 🎤 и говорите.</p></div>
+    <div class="chips">
+      <button class="chip" type="button" onclick="Gramotey.handle('Я устал')">😮‍💨 Я устал</button>
+      <button class="chip" type="button" onclick="Gramotey.handle('У меня не получается')">😕 Не получается</button>
+      <button class="chip" type="button" onclick="Gramotey.handle('Я волнуюсь перед экзаменом')">😰 Волнуюсь перед экзаменом</button>
+      <button class="chip" type="button" onclick="Gramotey.handle('Мне грустно')">😔 Мне грустно</button>
+      <button class="chip" type="button" onclick="Gramotey.handle('Подбодри меня')">💪 Подбодри меня</button>
+    </div>
     <div class="grid">
       <div class="card"><h3>«Как пишется <i>вообще</i>?»</h3><p>Скажу, как правильно, и объясню.</p></div>
       <div class="card"><h3>«Расскажи правило про <i>тся</i>»</h3><p>Прочитаю правило вслух. Ещё: жи-ши, не с глаголами, н и нн, запятая, о-ё.</p></div>
       <div class="card"><h3>«Проверь текст»</h3><p>Проверю текст в поле «Проверка текста» и назову ошибки.</p></div>
       <div class="card"><h3>«Начать тест»</h3><p>Отвечайте голосом: «первый», «второй», «третий».</p></div>
       <div class="card"><h3>«Что ты умеешь?»</h3><p>Расскажу о себе и о сайте.</p></div>
+      <div class="card"><h3>«Я устал» · «Не получается»</h3><p>Поддержу, подбодрю и подскажу, что делать. Я не только учитель, но и друг.</p></div>
       <div class="card"><h3>«Стоп» или «пока»</h3><p>Выключу микрофон.</p></div>
     </div>
   </div></section>
@@ -208,7 +223,7 @@ footer .copy{text-align:center;margin-top:36px;font-size:14px;opacity:.8}
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><a class="logo" href="#top"><span class="mark">Г</span><span><b>Грамотей <em>AI</em></b></span></a>
+    <div><a class="logo" href="#top"><img class="mark" src="img/emblem.png" alt=""><span><b>Грамотей <em>AI</em></b></span></a>
       <p><i>Интеллектуальное пространство для тех, кто любит русское слово: правила, практика и наставник, который всегда объяснит.</i></p></div>
     <div><h4>Разделы</h4><a href="#top">Главная</a><a href="#check">Проверка текста</a><a href="#rules">Правила русского языка</a><a href="#quiz">Обучение</a><a href="#help">ИИ-помощник</a><a href="#about">О проекте</a></div>
     <div><h4>Ex libris</h4><p>«Обращаться с языком кое-как — значит и мыслить кое-как: неточно, приблизительно, неверно».</p><p>— А. Н. Толстой</p></div>
@@ -288,10 +303,39 @@ function renderWords(f=""){
 document.getElementById("dictSearch").addEventListener("input",e=>renderWords(e.target.value));
 renderWords();
 
+/* ---------- Support: помощник-психолог ---------- */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const Support={
+  praise(streak){
+    if(streak===3) return "Молодец! Три подряд — ты на волне!";
+    if(streak===5) return "Пять правильных подряд! Я тобой горжусь!";
+    return pick(["Молодец!","Умница, верно!","Молодец, так держать!","Отлично! Ты молодец!","Верно! Видишь, у тебя получается!","Супер, молодец!"]);
+  },
+  comfort(){
+    return pick(["Ничего страшного, ты молодец, что стараешься!","Ошибаться — это нормально, так мы учимся. Молодец, идём дальше!",
+      "Не расстраивайся, ты всё равно молодец! Запомни правило.","Почти! Ты молодец, в следующий раз точно получится.",
+      "Это сложное слово, в нём ошибаются даже взрослые. Ты молодец!"]);
+  },
+  final(p){
+    return p>=80?"Ты настоящий грамотей! Я очень тобой горжусь! 🏆"
+      : p>=50?"Молодец! Ты уже многое знаешь. Ещё немного практики — и будет отлично!"
+      : "Ты молодец, что дошёл до конца! Каждая попытка делает тебя сильнее. Повтори правила — и у тебя всё получится.";
+  }
+};
+const FEELINGS=[
+  {re:/(устал|устала|нет сил|надоело)/, a:["Ты много поработал, и это здорово! Сделай перерыв на пять минут: попей воды, потянись. Я подожду.","Устать — это нормально. Ты молодец, что стараешься. Отдохни немного, а потом продолжим вместе."]},
+  {re:/(не получается|не понимаю|трудно|сложно|не могу)/, a:["Всё получится, просто не сразу. Давай разберём по шагам: скажи, какое правило тебе непонятно?","Трудно — значит, ты учишься чему-то новому. Это хороший знак! Давай попробуем ещё раз, вместе."]},
+  {re:/(волну|боюсь|страшно|экзамен|контрольн|(^| )(ент|ұбт|убт)( |$))/, a:["Волноваться перед экзаменом — нормально. Давай сделаем вдох на четыре счёта, задержим дыхание и медленно выдохнем. Ты готовишься, и это главное. Я в тебя верю!","Ты уже сделал большой путь. Повторяй понемногу каждый день, и на экзамене ты будешь спокоен. Я верю в тебя!"]},
+  {re:/(грустно|плохо|печаль|расстро|плачу)/, a:["Мне жаль, что тебе грустно. Ты не один, я рядом. Хочешь, сделаем что-нибудь лёгкое и приятное — например, пройдём пару заданий?","Иногда бывает грустно, и это нормально. Ты важен, и твои старания важны. Если тяжело, поговори со взрослым, которому доверяешь."]},
+  {re:/(я глуп|я туп|я не умный|ничего не знаю|у меня не выйдет)/, a:["Это не так! Ошибки не значат, что ты глупый. Они значат, что ты учишься. Ты молодец!","Никто не рождается грамотеем. Каждый, кто сейчас пишет без ошибок, когда-то ошибался. У тебя всё получится!"]},
+  {re:/(скучно)/, a:["Давай сделаем интереснее! Скажи «начать тест» — проверим, сколько правильных ответов подряд ты сможешь дать."]},
+  {re:/(похвали|поддержи|подбодри|мотивац)/, a:["Ты молодец! Ты пришёл учиться, а это уже победа. Каждый день понемногу — и ты станешь настоящим грамотеем!"]}
+];
+
 /* ---------- Quiz ---------- */
 const Quiz = {
   i:0, score:0, locked:false, box:document.getElementById("quizBox"),
-  start(){ this.i=0; this.score=0; this.render(); },
+  start(){ this.i=0; this.score=0; this.streak=0; this.render(); },
   render(){
     if(this.i>=QUIZ.length) return this.finish();
     const t=QUIZ[this.i]; this.locked=false;
@@ -314,16 +358,20 @@ const Quiz = {
     btns[t.a].classList.add("ok");
     const right=k===t.a;
     if(right) this.score++; else btns[k]?.classList.add("bad");
-    document.getElementById("why").textContent=(right?"Верно! ":"Неверно. ")+t.why;
-    Gramotey.say((right?"Верно! ":"Не совсем. Правильно: "+t.o[t.a]+". ")+t.why,{mood:right?"happy":"think",point:"#quizBox"});
-    setTimeout(()=>{ this.i++; this.render(); if(Gramotey.listening && this.i<QUIZ.length) setTimeout(()=>this.readCurrent(),300); }, 2600);
+    this.streak = right ? (this.streak||0)+1 : 0;
+    const cheer = right ? Support.praise(this.streak) : Support.comfort();
+    document.getElementById("why").textContent=cheer+" "+(right?"":"Правильно: «"+t.o[t.a]+"». ")+t.why;
+    const sp=Gramotey.say(cheer+" "+(right?"":"Правильно: "+t.o[t.a]+". ")+t.why,{mood:"happy",point:"#quizBox"});
+    const last=this.i>=QUIZ.length-1;
+    setTimeout(()=>{ if(!last){ this.i++; this.render(); } }, 3200);
+    sp.then(()=>{ if(last){ this.i++; this.render(); } else if(Gramotey.listening) setTimeout(()=>this.readCurrent(),400); });
   },
   finish(){
     const p=Math.round(this.score/QUIZ.length*100);
     this.box.innerHTML=`<div class="result"><div class="big">${this.score}/${QUIZ.length}</div>
-      <p>${p>=80?"Отлично! Ты настоящий грамотей! 🏆":p>=50?"Хорошо! Ещё немного практики.":"Повтори правила и попробуй снова."}</p>
+      <p>${Support.final(p)}</p>
       <button class="btn" type="button" onclick="Quiz.start()">Пройти ещё раз</button></div>`;
-    Gramotey.say(`Тест окончен. У тебя ${this.score} из ${QUIZ.length}. ${p>=80?"Отлично, ты настоящий грамотей!":"Повтори правила, и всё получится!"}`,{mood:"happy",point:"#quizBox"});
+    Gramotey.say(`Тест окончен. У тебя ${this.score} из ${QUIZ.length}. ${Support.final(p)}`,{mood:"happy",point:"#quizBox"});
   }
 };
 Quiz.start();
@@ -362,7 +410,7 @@ window.GRAMOTEY_COMMANDS = [
   {re:/словар/, run(){ return {text:"Вот словарь трудных слов.",point:"#dict"}; }},
   {re:/(наверх|главн|в начало)/, run(){ return {text:"Возвращаемся наверх.",point:"#top"}; }},
   {re:/(что ты умеешь|помощь|помоги|команд)/, run(){
-    return {text:"Я умею подсказывать, как пишется слово, рассказывать правила, проводить тест и показывать словарь. Спроси, например: как пишется вообще.",point:"#help"};
+    return {text:"Я умею подсказывать, как пишется слово, рассказывать правила, проводить тест и проверять текст. А ещё я могу поддержать тебя, если ты устал или волнуешься. Спроси, например: как пишется вообще.",point:"#help"};
   }},
   {re:/(кто ты|как тебя зовут)/, run(){ return "Я Грамотей — твой помощник по русскому языку. Помогу писать без ошибок!"; }},
   {re:/(привет|здравствуй|салем|сәлем)/, run(){ return {text:"Привет! Я Грамотей, помогу тебе в этом!",mood:"happy"}; }},
@@ -394,12 +442,13 @@ function checkText(){
 }
 document.getElementById("chkBtn").onclick=()=>{
   const f=checkText();
-  Gramotey.say(f.length?`Нашёл ошибок: ${f.length}. `+f.slice(0,4).map(w=>w[1]?`Не ${w[1]}, а ${w[0]}.`:"Не забудь запятую перед что или который.").join(" "):"Ошибок не нашёл. Молодец!",{point:"#chkOut",mood:f.length?"think":"happy"});
+  Gramotey.say(f.length?`Нашёл ошибок: ${f.length}. `+f.slice(0,4).map(w=>w[1]?`Не ${w[1]}, а ${w[0]}.`:"Не забудь запятую перед что или который.").join(" ")+" Ничего страшного, теперь ты знаешь, как правильно. Молодец!":"Ошибок не нашёл. Молодец, ты пишешь грамотно!",{point:"#chkOut",mood:f.length?"think":"happy"});
 };
 GRAMOTEY_COMMANDS.unshift({re:/проверь (мой )?текст|проверка текста/, run(){
   const f=checkText();
-  return {text:f.length?`Нашёл ошибок: ${f.length}. `+f.slice(0,4).map(w=>w[1]?`Не ${w[1]}, а ${w[0]}.`:"Не забудь запятую.").join(" "):"Ошибок не нашёл. Молодец!",point:"#check"};
+  return {text:f.length?`Нашёл ошибок: ${f.length}. `+f.slice(0,4).map(w=>w[1]?`Не ${w[1]}, а ${w[0]}.`:"Не забудь запятую.").join(" ")+" Ничего страшного, ты молодец!":"Ошибок не нашёл. Молодец!",point:"#check"};
 }});
+FEELINGS.slice().reverse().forEach(f=>GRAMOTEY_COMMANDS.unshift({re:f.re, run(){ return {text:pick(f.a),mood:"happy"}; }}));
 GRAMOTEY_COMMANDS.push({re:/(буква е|букву е|кто придумал|дашков)/, run(){ return {text:"Букву ё предложила княгиня Екатерина Дашкова в 1783 году.",point:"#about"}; }});
 </script>
 <script src="assistant.js"></script>
