@@ -17,9 +17,9 @@
   /* ---------- styles ---------- */
   const css = `
   .gr-buddy{position:fixed;right:18px;top:60vh;z-index:9999;width:132px;display:flex;flex-direction:column;align-items:center;
-    transition:top .9s cubic-bezier(.45,.05,.3,1),right .9s cubic-bezier(.45,.05,.3,1);font-family:Nunito,"Segoe UI",Arial,sans-serif;pointer-events:none}
+    transition:top .9s cubic-bezier(.45,.05,.3,1),right .9s cubic-bezier(.45,.05,.3,1);font-family:"PT Serif",Georgia,serif;pointer-events:none}
   .gr-buddy *{box-sizing:border-box}
-  .gr-body{width:112px;height:128px;pointer-events:auto;cursor:pointer;animation:gr-idle 3s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(60,40,140,.28))}
+  .gr-body{width:112px;height:128px;pointer-events:auto;cursor:pointer;animation:gr-idle 3s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(60,20,10,.28))}
   .gr-buddy.walking .gr-body{animation:gr-bounce .32s ease-in-out infinite}
   .gr-buddy.walking .gr-foot-l{animation:gr-step .32s ease-in-out infinite}
   .gr-buddy.walking .gr-foot-r{animation:gr-step .32s ease-in-out infinite reverse}
@@ -39,24 +39,24 @@
   @keyframes gr-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
   @keyframes gr-talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
   @keyframes gr-blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
-  .gr-bubble{pointer-events:auto;position:absolute;right:118px;top:6px;width:max-content;max-width:min(300px,calc(100vw - 170px));background:#fff;color:#221b3a;
-    border:2px solid #e4defa;border-radius:18px 18px 4px 18px;padding:11px 14px;font-size:15.5px;line-height:1.4;font-weight:600;
-    box-shadow:0 10px 30px -12px rgba(60,40,140,.4);opacity:0;transform:translateX(10px) scale(.96);transform-origin:right top;transition:opacity .25s,transform .25s}
+  .gr-bubble{pointer-events:auto;position:absolute;right:118px;top:6px;width:max-content;max-width:min(300px,calc(100vw - 170px));background:#fff;color:#2b1d14;
+    border:2px solid #e2d3b3;border-radius:18px 18px 4px 18px;padding:11px 14px;font-size:15.5px;line-height:1.4;font-weight:600;
+    box-shadow:0 10px 30px -12px rgba(60,20,10,.4);opacity:0;transform:translateX(10px) scale(.96);transform-origin:right top;transition:opacity .25s,transform .25s}
   .gr-bubble.show{opacity:1;transform:none}
-  .gr-bubble .gr-heard{display:block;color:#6c4cf5;font-size:13.5px;margin-bottom:4px;font-weight:800}
+  .gr-bubble .gr-heard{display:block;color:#7a1c26;font-size:13.5px;margin-bottom:4px;font-weight:800}
   .gr-bubble .gr-heard:empty{display:none}
   .gr-controls{pointer-events:auto;display:flex;gap:6px;margin-top:-4px}
   .gr-mic,.gr-kbd{border:0;cursor:pointer;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:20px;
-    background:#6c4cf5;color:#fff;box-shadow:0 6px 16px -6px rgba(108,76,245,.8);transition:transform .15s,background .15s}
-  .gr-kbd{width:36px;height:36px;font-size:15px;background:#fff;color:#6c4cf5;border:2px solid #e4defa;box-shadow:none;align-self:center}
+    background:#7a1c26;color:#fff;box-shadow:0 6px 16px -6px rgba(92,17,27,.7);transition:transform .15s,background .15s}
+  .gr-kbd{width:36px;height:36px;font-size:15px;background:#fff;color:#7a1c26;border:2px solid #e2d3b3;box-shadow:none;align-self:center}
   .gr-mic:hover,.gr-kbd:hover{transform:scale(1.08)}
-  .gr-mic.on{background:#e04848;animation:gr-pulse 1.4s infinite}
-  @keyframes gr-pulse{0%{box-shadow:0 0 0 0 rgba(224,72,72,.55)}100%{box-shadow:0 0 0 16px rgba(224,72,72,0)}}
+  .gr-mic.on{background:#c39a45;animation:gr-pulse 1.4s infinite}
+  @keyframes gr-pulse{0%{box-shadow:0 0 0 0 rgba(195,154,69,.55)}100%{box-shadow:0 0 0 16px rgba(195,154,69,0)}}
   .gr-type{pointer-events:auto;display:none;margin-top:8px;position:absolute;right:118px;bottom:0;width:250px}
   .gr-type.show{display:flex}
-  .gr-type input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border-radius:12px 0 0 12px;border:2px solid #e4defa;border-right:0;outline:none}
-  .gr-type button{font:inherit;font-weight:800;border:0;border-radius:0 12px 12px 0;background:#6c4cf5;color:#fff;padding:0 12px;cursor:pointer}
-  .gr-name{pointer-events:none;font-size:12px;font-weight:900;color:#5235d6;background:#ece7ff;border-radius:99px;padding:1px 9px;margin-top:4px}
+  .gr-type input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border-radius:12px 0 0 12px;border:2px solid #e2d3b3;border-right:0;outline:none}
+  .gr-type button{font:inherit;font-weight:800;border:0;border-radius:0 12px 12px 0;background:#7a1c26;color:#fff;padding:0 12px;cursor:pointer}
+  .gr-name{pointer-events:none;font-size:12px;font-weight:900;color:#5c111b;background:#f3e6c8;border-radius:99px;padding:1px 9px;margin-top:4px}
   @media (max-width:640px){
     .gr-buddy{right:6px;width:96px}
     .gr-body{width:80px;height:92px}
@@ -73,25 +73,25 @@
   <svg class="gr-body" viewBox="0 0 112 128" aria-hidden="true">
     <g class="gr-foot-l"><path d="M38 112 l-7 9 h16z" fill="#ffb938"/></g>
     <g class="gr-foot-r"><path d="M74 112 l-7 9 h16z" fill="#ffb938"/></g>
-    <path class="gr-wing-l" d="M22 58 C6 70 8 92 24 100 C26 84 26 70 22 58z" fill="#5235d6"/>
-    <path class="gr-wing-r" d="M90 58 C106 70 104 92 88 100 C86 84 86 70 90 58z" fill="#5235d6"/>
-    <ellipse cx="56" cy="74" rx="38" ry="42" fill="#6c4cf5"/>
-    <ellipse cx="56" cy="88" rx="24" ry="24" fill="#ece7ff"/>
-    <path d="M44 86 q4 4 8 0 M56 92 q4 4 8 0 M46 100 q4 4 8 0" stroke="#c9bdfb" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <path d="M22 40 L30 22 L40 36z M90 40 L82 22 L72 36z" fill="#6c4cf5"/>
+    <path class="gr-wing-l" d="M22 58 C6 70 8 92 24 100 C26 84 26 70 22 58z" fill="#5c111b"/>
+    <path class="gr-wing-r" d="M90 58 C106 70 104 92 88 100 C86 84 86 70 90 58z" fill="#5c111b"/>
+    <ellipse cx="56" cy="74" rx="38" ry="42" fill="#7a1c26"/>
+    <ellipse cx="56" cy="88" rx="24" ry="24" fill="#f3e6c8"/>
+    <path d="M44 86 q4 4 8 0 M56 92 q4 4 8 0 M46 100 q4 4 8 0" stroke="#d9c08a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M22 40 L30 22 L40 36z M90 40 L82 22 L72 36z" fill="#7a1c26"/>
     <g class="gr-eyes">
       <circle cx="40" cy="56" r="14" fill="#fff"/><circle cx="72" cy="56" r="14" fill="#fff"/>
-      <circle class="gr-pupil" cx="40" cy="57" r="6" fill="#221b3a"/><circle class="gr-pupil" cx="72" cy="57" r="6" fill="#221b3a"/>
+      <circle class="gr-pupil" cx="40" cy="57" r="6" fill="#2b1d14"/><circle class="gr-pupil" cx="72" cy="57" r="6" fill="#2b1d14"/>
       <circle cx="42" cy="54" r="2" fill="#fff"/><circle cx="74" cy="54" r="2" fill="#fff"/>
-      <ellipse class="gr-lid" cx="40" cy="56" rx="15" ry="15" fill="#6c4cf5"/><ellipse class="gr-lid" cx="72" cy="56" rx="15" ry="15" fill="#6c4cf5"/>
-      <circle cx="40" cy="56" r="16" fill="none" stroke="#221b3a" stroke-width="3"/>
-      <circle cx="72" cy="56" r="16" fill="none" stroke="#221b3a" stroke-width="3"/>
-      <path d="M56 54 h0" stroke="#221b3a" stroke-width="3"/><path d="M53 55 q3 -3 6 0" stroke="#221b3a" stroke-width="3" fill="none"/>
+      <ellipse class="gr-lid" cx="40" cy="56" rx="15" ry="15" fill="#7a1c26"/><ellipse class="gr-lid" cx="72" cy="56" rx="15" ry="15" fill="#7a1c26"/>
+      <circle cx="40" cy="56" r="16" fill="none" stroke="#2b1d14" stroke-width="3"/>
+      <circle cx="72" cy="56" r="16" fill="none" stroke="#2b1d14" stroke-width="3"/>
+      <path d="M56 54 h0" stroke="#2b1d14" stroke-width="3"/><path d="M53 55 q3 -3 6 0" stroke="#2b1d14" stroke-width="3" fill="none"/>
     </g>
     <path d="M51 66 L56 72 L61 66z" fill="#ffb938"/>
     <ellipse class="gr-mouth" cx="56" cy="77" rx="6" ry="4" fill="#a3122b"/>
-    <path d="M24 26 L56 14 L88 26 L56 38z" fill="#221b3a"/>
-    <rect x="44" y="28" width="24" height="9" rx="2" fill="#221b3a"/>
+    <path d="M24 26 L56 14 L88 26 L56 38z" fill="#2b1d14"/>
+    <rect x="44" y="28" width="24" height="9" rx="2" fill="#2b1d14"/>
     <path d="M86 26 v14" stroke="#ffb938" stroke-width="2.5"/><circle cx="86" cy="42" r="3.5" fill="#ffb938"/>
   </svg>`;
 
