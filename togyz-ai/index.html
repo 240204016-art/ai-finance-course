@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тоғыз AI</title>
+<meta name="claude:search" content="Тоғызқұмалақ ойынын үйрететін және ЖИ-ботпен жарыстыратын веб-қосымша. Ойыншы ағаш тақтадағы ұяларды басып жүреді, бот Minimax алгоритмімен жауап береді, жаттықтырушы әр жүрісті бағалап түсіндіреді. Интерактивті сабақтар, ережелер және нәтижелер статистикасы бар. Togyz kumalak, mancala түріндегі қазақтың ұлттық логикалық ойыны.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=PT+Sans:wght@400;700&display=swap">
+<style>
+/* VOICE  everyday learning game: warm, clear, a little festive
+   IDEA   a carved walnut togyz kumalak board laid on a sky-blue felt, like a real board at a yurt table
+   PICTURE the live board itself: 2×9 pits with ivory stones, two kazans between, tuzdyk marked in gold
+   COLOUR sky blue #0096b8 band (flag), walnut wood, ivory stones, sun gold #f2b705 accent; white page, deep teal night
+   TYPE   Rubik 700/800 display + PT Sans text (both cover Kazakh letters)
+   LAYOUT laptop: board 60% left, coach panel right; 720px and phone: title, board, controls, coach below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1d23);--ink:light-dark(#13262c,#e8f1f3);--soft:light-dark(#4f666d,#9fb6bc);--sky:#0096b8;--skyd:#006f8a;--gold:#f2b705;--goldd:light-dark(#9a6f00,#f2b705);--panel:light-dark(#f2f8fa,#12303a);--line:light-dark(#d5e4e8,#24434d);--w1:#8a5530;--w2:#6a3d1f;--w3:#4a2912;--hole:#2c1709;--ivory:#f6ecd6;--ok:light-dark(#178a4a,#4fd18b);--okt:light-dark(#e2f5ea,#133b28);--warn:light-dark(#a86400,#f2b705);--warnt:light-dark(#fff3d6,#3a2e0c);--bad:light-dark(#c42f2f,#ff7b7b);--badt:light-dark(#fde6e6,#40191b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit}
+.band{padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sky);color:#fff;padding-top:18px}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.brand h1{font-size:clamp(30px,4.4vw,44px);font-weight:800}
+.brand p{margin:2px 0 0;font-size:17px;opacity:.95}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{border:0;background:transparent;color:#fff;padding:12px 16px;border-radius:12px 12px 0 0;font-family:Rubik,sans-serif;font-weight:500;cursor:pointer;min-height:44px}
+.tabs button:hover{background:rgba(255,255,255,.15)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.orn{display:block;height:14px;width:100%;margin-top:14px}
+.view{padding-block:22px 40px}
+.view[hidden]{display:none}
+.play{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:24px;align-items:start}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;padding:8px 12px;border-radius:9px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--sky);color:#fff;font-weight:700}
+.btn{border:1px solid var(--line);background:var(--bg);padding:9px 14px;border-radius:12px;cursor:pointer;min-height:44px;font-weight:700}
+.btn:hover{border-color:var(--sky)}
+.btn.pri{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#2a1d00}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--soft);cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--sky)}
+.wood{border-radius:22px;padding:clamp(8px,1.6vw,18px);background:repeating-linear-gradient(97deg,transparent 0 22px,rgba(0,0,0,.05) 22px 24px,transparent 24px 41px),linear-gradient(180deg,var(--w1),var(--w2) 55%,var(--w3));box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -4px 0 rgba(0,0,0,.25),0 10px 0 -2px #3a200d22;color:#fbeedd}
+.who{display:flex;justify-content:space-between;align-items:center;font-family:Rubik,sans-serif;font-weight:500;font-size:15px;padding:2px 6px 8px}
+.who.b{padding:8px 6px 2px}
+.who .turn{font-size:13px;background:var(--gold);color:#2a1d00;border-radius:99px;padding:2px 10px;visibility:hidden}
+.who .turn.on{visibility:visible}
+.row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(3px,.7vw,8px)}
+.pit{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;padding:6px 2px 8px;border-radius:999px;background:radial-gradient(ellipse at 50% 35%,#3e2210,var(--hole) 70%);box-shadow:inset 0 3px 6px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.18);min-height:clamp(112px,13vw,150px);cursor:default;color:#fbeedd}
+.pit .n{font-family:Rubik,sans-serif;font-weight:700;font-size:clamp(14px,1.6vw,18px);line-height:1}
+.pit .st{display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;margin-top:auto;gap:2px;width:100%;padding-inline:3px}
+.dot{width:var(--d,9px);height:var(--d,9px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--ivory) 45%,#c8b48e);box-shadow:0 1px 1px rgba(0,0,0,.45)}
+.pit.me{cursor:pointer}
+.pit.me:not(:disabled):hover{box-shadow:inset 0 3px 6px rgba(0,0,0,.6),0 0 0 3px var(--gold)}
+.pit:disabled{cursor:default}
+.pit.tuz{background:radial-gradient(ellipse at 50% 35%,#5a4000,#2b1d00 70%);box-shadow:inset 0 0 0 3px var(--gold)}
+.pit.tuz::after{content:"Х";position:absolute;top:50%;font-family:Rubik,sans-serif;font-weight:800;color:var(--gold);font-size:18px}
+.pit.from{box-shadow:inset 0 3px 6px rgba(0,0,0,.6),0 0 0 2px #fbeedd88}
+.pit.aim{box-shadow:inset 0 3px 6px rgba(0,0,0,.6),0 0 0 3px #fbeedd;outline:2px dashed var(--gold);outline-offset:3px}
+.pit.hint{box-shadow:inset 0 3px 6px rgba(0,0,0,.6),0 0 0 4px var(--gold)}
+.pit.hit{animation:hit .5s ease-out both;animation-delay:var(--t,0ms)}
+@keyframes hit{0%{background:radial-gradient(ellipse at 50% 35%,#9a6a2a,var(--hole) 70%)}100%{}}
+.lab{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(3px,.7vw,8px);text-align:center;font-size:13px;opacity:.8;padding:3px 0}
+.kz{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:8px 0;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#2b1608,var(--hole));box-shadow:inset 0 3px 8px rgba(0,0,0,.7)}
+.kz .k{font-size:14px;white-space:nowrap}
+.kz .c{font-family:Rubik,sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.kz .c small{font-size:14px;font-weight:500;opacity:.7}
+.kz .st{display:flex;flex-wrap:wrap;gap:2px;max-height:30px;overflow:hidden}
+.kz .dot{--d:6px}
+.status{margin:12px 2px 0;min-height:52px;font-size:17px}
+.status b{font-family:Rubik,sans-serif}
+.coach{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.coach h2{font-size:22px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.card h3{font-size:16px;margin-bottom:6px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:3px 0}
+.chip{display:inline-block;margin-block:2px;border-radius:99px;padding:2px 10px;font-size:14px;font-weight:700;margin-right:6px}
+.g-best{background:var(--okt);color:var(--ok)}
+.g-good{background:color-mix(in srgb,var(--sky) 16%,var(--bg));color:var(--skyd)}
+.g-inaccuracy{background:var(--warnt);color:var(--warn)}
+.g-mistake{background:var(--badt);color:var(--bad)}
+.muted{color:var(--soft)}
+.log{max-height:260px;overflow:auto;margin:0;padding:0;list-style:none;font-size:15px}
+.log li{display:flex;justify-content:space-between;gap:8px;padding:5px 2px;border-bottom:1px solid var(--line)}
+.log li span:last-child{white-space:nowrap}
+.res{border:2px solid var(--gold)}
+.res .big{font-family:Rubik,sans-serif;font-weight:800;font-size:30px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.meter i{display:block;height:100%;background:var(--ok)}
+.learn{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.lessons{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lessons button{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px;display:flex;gap:10px;align-items:center}
+.lessons button[aria-current=true]{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,var(--bg))}
+.lessons .no{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-weight:700;font-size:14px}
+.lessons .done .no{background:var(--ok);color:#fff}
+.ltext{font-size:17px;max-width:70ch;margin:0 0 14px}
+.ltext h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.fb{margin:0 0 14px;border-radius:14px;padding:12px 14px;font-size:17px}
+.fb.ok{background:var(--okt)}
+.fb.bad{background:var(--badt)}
+.fb[hidden]{display:none}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px 32px;max-width:1240px}
+.rules section{max-width:70ch}
+.rules h2{font-size:24px;margin:0 0 8px;color:var(--skyd)}
+:root[data-theme=dark] .rules h2{color:var(--gold)}
+.rules ol,.rules ul{padding-left:20px;margin:0}
+.rules li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:22px}
+.tile{background:var(--panel);border-radius:14px;padding:14px}
+.tile b{display:block;font-family:Rubik,sans-serif;font-size:32px;line-height:1.1}
+footer{border-top:1px solid var(--line);padding-block:18px;color:var(--soft);font-size:14px}
+@media(max-width:980px){.play{grid-template-columns:minmax(0,1fr)}.learn{grid-template-columns:minmax(0,1fr)}.lessons{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:600px){.dot{--d:6px}.pit{padding-top:4px;border-radius:22px}.wood{border-radius:16px}.kz{padding:6px 10px;gap:6px}.kz .st{display:none}.kz{grid-template-columns:auto auto;justify-content:space-between}.tabs button{padding:10px 11px}.who{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.pit.hit{animation:none}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Тоғыз AI</h1>
+      <p>Тоғызқұмалақты үйрен, ЖИ-ботпен жарыс</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Бөлімдер">
+      <button role="tab" id="t-play" data-v="play" aria-selected="true">Ойын</button>
+      <button role="tab" id="t-learn" data-v="learn" aria-selected="false">Үйрену</button>
+      <button role="tab" id="t-rules" data-v="rules" aria-selected="false">Ережелер және ЖИ</button>
+      <button role="tab" id="t-stats" data-v="stats" aria-selected="false">Нәтижелер</button>
+    </nav>
+  </div>
+  <svg class="orn" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="orn" width="56" height="14" patternUnits="userSpaceOnUse"><path d="M0 14 Q14 0 28 7 Q20 12 16 7 M28 7 Q42 0 56 14 M28 7 Q36 12 40 7" fill="none" stroke="#f2b705" stroke-width="2"/></pattern></defs><rect width="100%" height="14" fill="url(#orn)"/></svg>
+</header>
+
+<main>
+<section class="view band" id="v-play">
+  <div class="wrap play">
+    <div>
+      <div class="bar">
+        <div class="seg" id="level" role="group" aria-label="Боттың деңгейі">
+          <button data-l="easy" aria-pressed="false">Бастаушы</button>
+          <button data-l="medium" aria-pressed="true">Орта</button>
+          <button data-l="hard" aria-pressed="false">Шебер</button>
+        </div>
+        <button class="btn pri" id="new">Жаңа ойын</button>
+        <button class="btn" id="undo">Қайтару</button>
+        <button class="btn gold" id="hintb">Кеңес</button>
+        <label class="chk"><input type="checkbox" id="botfirst"> Бот бастасын</label>
+      </div>
+      <div id="board"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+    <aside class="coach" aria-label="Жаттықтырушы">
+      <h2>ЖИ-жаттықтырушы <label class="chk"><input type="checkbox" id="coachon" checked> қосулы</label></h2>
+      <div id="coach"></div>
+      <div class="card">
+        <h3>Жүрістер</h3>
+        <ol class="log" id="log"></ol>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="view band" id="v-learn" hidden>
+  <div class="wrap learn">
+    <ol class="lessons" id="lessons"></ol>
+    <div>
+      <div class="ltext" id="ltext"></div>
+      <div class="fb" id="lfb" hidden></div>
+      <div id="lboard"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view band" id="v-rules" hidden>
+  <div class="wrap rules">
+    <section>
+      <h2>Ойын туралы</h2>
+      <p>Тоғызқұмалақ — қазақ және қырғыз халықтарына ортақ ежелгі логикалық ойын. Атауы тақтаның құрылысынан шыққан: әр ойыншыда тоғыз ұя, әр ұяда басында тоғыз құмалақтан. Ойын есеп, алдын ала болжау және стратегиялық ойлауды дамытады, оны шахмат пен даманың қатарында спорт түрі ретінде де ойнайды.</p>
+      <p>Тақтада барлығы 162 құмалақ бар. Әр ойыншының өз <b>қазаны</b> бар, ұтып алған құмалақтар сонда жиналады.</p>
+    </section>
+    <section>
+      <h2>Ережелер</h2>
+      <ol>
+        <li><b>Жүріс.</b> Өз ұяңыздың бірін таңдап, ондағы барлық құмалақты аласыз. Біріншісін сол ұяның өзіне қайта саласыз, қалғанын оңға қарай (сағат тіліне қарсы) бір-бірден таратасыз.</li>
+        <li><b>Жалғыз құмалақ.</b> Ұяда бір ғана құмалақ болса, ол келесі ұяға көшеді.</li>
+        <li><b>Ұту.</b> Соңғы құмалақ қарсыластың ұясына түсіп, ондағы сан жұп болса (2, 4, 6…), сол ұядағы барлық құмалақ сіздің қазаныңызға өтеді. Тақ болса, ұту жоқ.</li>
+        <li><b>Тұздық.</b> Соңғы құмалақ қарсылас ұясындағы санды дәл 3 етсе, ол ұя сіздің тұздығыңызға айналады. Оған кейін түскен әр құмалақ ойын соңына дейін сіздің қазаныңызға барады.</li>
+        <li><b>Тұздық шектеулері.</b> Әр ойыншыда бір ғана тұздық болады. Қарсыластың 9-ұясы тұздық бола алмайды. Қарсыласыңыздың тұздығымен бірдей нөмірлі ұяны тұздық ете алмайсыз.</li>
+        <li><b>Жеңіс.</b> 82 және одан көп құмалақ жинаған ойыншы жеңеді, 81:81 — тең ойын. Жүретін ойыншыда құмалақ қалмаса (атсыз қалу), қарсылас өз жағындағы құмалақтарды қазанына алып, ойын аяқталады.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>ЖИ қалай ойлайды?</h2>
+      <p>Бот <b>Minimax</b> алгоритмімен ойлайды. Ол әр мүмкін жүрісті, оған қарсыластың әр жауабын, одан кейінгі жүрістерді ойша ойнап, ағаш құрады. Ағаштың соңындағы күйді <b>бағалау функциясы</b> есептейді: қазандар айырмасы, тұздықтың құны (тақтада құмалақ көп болса жоғары) және өз жағыңдағы құмалақтар.</p>
+      <p><b>Альфа-бета кесу</b> нәтижеге әсер етпейтін тармақтарды тастап, есептеуді бірнеше есе қысқартады. «Шебер» деңгейде <b>итеративті тереңдету</b> қолданылады: бот 1 секунд ішінде мүмкіндігінше терең (8–12 жүріс) есептейді.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Деңгей</th><th>Қалай ойлайды</th></tr></thead>
+        <tbody>
+          <tr><td>Бастаушы</td><td>1 жүріс алға, 35% жағдайда кездейсоқ жүреді</td></tr>
+          <tr><td>Орта</td><td>3 жүріс алға</td></tr>
+          <tr><td>Шебер</td><td>≈1 секундта 8–12 жүріс алға</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Жаттықтырушы және шектеулер</h2>
+      <p>Сіз жүрген сайын жаттықтырушы барлық мүмкін жүрісті 4 жүріс тереңдікпен бағалап, сіздікін ең жақсысымен салыстырады. Айырма бойынша баға қояды: <span class="chip g-best">Үздік</span><span class="chip g-good">Жақсы</span><span class="chip g-inaccuracy">Дәлсіздік</span><span class="chip g-mistake">Қате</span>. Түсіндірме мәтіні ереже бойынша нақты есептелген фактілерден құралады: қанша ұттыңыз, тұздық алдыңыз ба, қарсыластың қандай қаупі бар.</p>
+      <ul>
+        <li>Жаттықтырушы 4 жүріспен шектеледі, сондықтан ұзақ стратегиялық жоспарды толық көрмеуі мүмкін.</li>
+        <li>Бағалау функциясы қолмен құрастырылған, ол кәсіби ойыншының түйсігін толық алмастырмайды.</li>
+        <li>Барлық есептеу браузерде жүреді. Ешқандай дерек серверге жіберілмейді, нәтижелер тек осы құрылғыда сақталады.</li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+<section class="view band" id="v-stats" hidden>
+  <div class="wrap stats">
+    <h2>Менің нәтижелерім</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="scroll"><table id="bylevel"></table></div>
+    <h2 style="margin-top:26px">Соңғы ойындар</h2>
+    <div class="scroll"><table id="recent"></table></div>
+    <p><button class="btn" id="reset">Нәтижелерді тазалау</button></p>
+  </div>
+</section>
+</main>
+<footer class="band"><div class="wrap">Тоғыз AI — ЖИ негіздері пәні бойынша оқу жобасы. Ойын қозғалтқышы, бот және жаттықтырушы JavaScript-те жазылған, интернетсіз жұмыс істейді.</div></footer>
+
+<script src="engine.js"></script>
+<script>
+{
+const T = window.Togyz;
+const $ = (q) => document.querySelector(q);
+const KEY = 'togyz-ai-v1';
+const LV = T.LEVELS;
+
+// ---------- Сақтау ----------
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({ games: store.games, lesson: store.lesson, done: store.done, cur: G })); } catch (e) {}
+}
+let store = { games: [], lesson: 0, done: [] };
+let G = null;
+
+function newGame(botFirst) {
+  const s = T.initialState();
+  if (botFirst) s.turn = 1;
+  G = { s, hist: [], moves: [], level: G ? G.level : 'medium', coach: G ? G.coach : true, last: null, botFirst: !!botFirst, hints: 0, saved: false, note: null };
+}
+
+// ---------- Тақта ----------
+function dots(n, cap) {
+  let h = '';
+  for (let i = 0; i < Math.min(n, cap); i++) h += '<i class="dot"></i>';
+  return h;
+}
+function pitHtml(s, i, o) {
+  const mine = i < 9;
+  const can = mine && o.active && s.pits[i] > 0;
+  const cls = ['pit', mine ? 'me' : ''];
+  if (s.tuzdyk[0] === i || s.tuzdyk[1] === i) cls.push('tuz');
+  if (o.mark && o.mark.from === i) cls.push('from');
+  if (o.hint === i) cls.push('hint');
+  let st = '';
+  if (o.anim && o.mark) {
+    const k = o.mark.path.indexOf(i);
+    if (k >= 0) { cls.push('hit'); st = ` style="--t:${Math.min(k * 45, 900)}ms"`; }
+  }
+  const lbl = `${mine ? 'Сіздің' : 'Қарсыластың'} ${(i % 9) + 1}-${mine ? 'ұяңыз' : 'ұясы'}, ${s.pits[i]} құмалақ`;
+  return `<button class="${cls.join(' ')}" data-i="${i}"${st} ${can ? '' : 'disabled'} aria-label="${lbl}"><span class="n">${s.pits[i]}</span><span class="st">${dots(s.pits[i], 21)}</span></button>`;
+}
+function renderBoard(el, s, o) {
+  const top = [];
+  for (let i = 17; i >= 9; i--) top.push(i);
+  const bot = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  const nums = (a) => `<div class="lab">${a.map((i) => `<span>${(i % 9) + 1}</span>`).join('')}</div>`;
+  const kz = (p, name) => `<div class="kz"><span class="k">${name}</span><span class="st">${dots(s.kazan[p], 82)}</span><span class="c">${s.kazan[p]} <small>/ 82</small></span></div>`;
+  el.innerHTML = `<div class="wood">
+    <div class="who"><span>${o.topName}</span><span class="turn ${!s.over && s.turn === 1 ? 'on' : ''}">${o.thinking ? 'ойлануда…' : 'кезек'}</span></div>
+    ${nums(top)}<div class="row">${top.map((i) => pitHtml(s, i, o)).join('')}</div>
+    ${kz(1, o.topKazan)}${kz(0, 'Сіздің қазаныңыз')}
+    <div class="row">${bot.map((i) => pitHtml(s, i, o)).join('')}</div>${nums(bot)}
+    <div class="who b"><span>Сіз</span><span class="turn ${!s.over && s.turn === 0 ? 'on' : ''}">сіздің кезегіңіз</span></div>
+  </div>`;
+  el.querySelectorAll('.pit.me:not(:disabled)').forEach((b) => {
+    const m = +b.dataset.i;
+    b.addEventListener('click', () => o.onPick(m));
+    if (o.onAim) {
+      b.addEventListener('pointerenter', () => o.onAim(m));
+      b.addEventListener('focus', () => o.onAim(m));
+      b.addEventListener('pointerleave', () => o.onAim(null));
+      b.addEventListener('blur', () => o.onAim(null));
+    }
+  });
+}
+function aimText(s, m) {
+  const p = T.preview(s, m);
+  const where = p.last >= 9 ? `қарсыластың ${(p.last % 9) + 1}-ұясына` : `өз ${(p.last % 9) + 1}-ұяңызға`;
+  let r = `<b>${m + 1}-ұя:</b> ${s.pits[m]} құмалақ, соңғысы ${where} түседі`;
+  if (p.tuzdyk) r += ' — <b>тұздық аласыз!</b>';
+  else if (p.gain > 0) r += ` — <b>+${p.gain}</b> құмалақ`;
+  return r + '.';
+}
+function setAim(el, s, m) {
+  el.querySelectorAll('.aim').forEach((x) => x.classList.remove('aim'));
+  if (m === null) return false;
+  const p = T.preview(s, m);
+  const t = el.querySelector(`[data-i="${p.last}"]`);
+  if (t) t.classList.add('aim');
+  return true;
+}
+
+// ---------- Ойын ----------
+let thinking = false, hintMove = -1, anim = false;
+const gradeChip = (g, n) => `<span class="chip g-${g}">${n}</span>`;
+
+function render() {
+  const s = G.s;
+  document.querySelectorAll('#level button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === G.level)));
+  $('#coachon').checked = G.coach;
+  $('#botfirst').checked = G.botFirst;
+  renderBoard($('#board'), s, {
+    active: !s.over && s.turn === 0 && !thinking, mark: G.last, anim, hint: hintMove, thinking,
+    topName: `ЖИ-бот · ${LV[G.level].name}`, topKazan: 'Боттың қазаны',
+    onPick: userMove,
+    onAim: (m) => {
+      if (!G.coach || !setAim($('#board'), G.s, m)) { setStatus(); return; }
+      $('#status').innerHTML = aimText(G.s, m);
+    }
+  });
+  anim = false;
+  $('#undo').disabled = thinking || !G.hist.some((h) => h.turn === 0);
+  $('#hintb').disabled = thinking || s.over || s.turn !== 0;
+  setStatus();
+  renderCoach();
+  renderLog();
+  save();
+}
+function setStatus() {
+  const s = G.s;
+  let t;
+  if (s.over) t = s.winner === 0 ? '<b>Жеңіс!</b> Сіз ботты ұттыңыз.' : s.winner === 1 ? '<b>Бот жеңді.</b> Талдауды қарап, қайта көріңіз.' : '<b>Тең ойын</b> — 81 : 81.';
+  else if (thinking) t = 'Бот ойлануда…';
+  else if (s.turn === 0) t = G.coach ? 'Сіздің кезегіңіз. Ұяның үстіне апарсаңыз, соңғы құмалақтың қайда түсетінін көресіз.' : 'Сіздің кезегіңіз.';
+  else t = 'Боттың кезегі.';
+  if (G.note && !s.over && !thinking) t = G.note + ' ' + t;
+  $('#status').innerHTML = t;
+}
+function renderCoach() {
+  const el = $('#coach');
+  const s = G.s;
+  let h = '';
+  if (s.over) h += resultCard();
+  if (G.hintText) h += `<div class="card"><h3>Кеңес: ${G.hintText.move + 1}-ұя</h3><ul>${G.hintText.lines.map((l) => `<li>${l}</li>`).join('')}</ul></div>`;
+  const lastMine = [...G.moves].reverse().find((x) => x.p === 0 && x.a);
+  if (G.coach && lastMine) {
+    const a = lastMine.a;
+    h += `<div class="card"><h3>${gradeChip(a.grade, a.gradeName)} ${a.move + 1}-ұя</h3><ul>${a.explain.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+    if (a.bestExplain) h += `<h3 style="margin-top:10px">Жақсырақ еді: ${a.best + 1}-ұя</h3><ul>${a.bestExplain.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+    h += '</div>';
+  }
+  const lastBot = [...G.moves].reverse().find((x) => x.p === 1);
+  if (lastBot) {
+    let b = `Бот ${lastBot.m + 1}-ұядан жүрді`;
+    b += lastBot.tuz ? ' және <b>тұздық алды</b>.' : lastBot.cap ? `: <b>+${lastBot.cap}</b> құмалақ ұтты.` : ', ұту болмады.';
+    if (lastBot.depth) b += ` <span class="muted">(${lastBot.depth} жүріс тереңдік, ${lastBot.nodes.toLocaleString('ru-RU')} күй қаралды)</span>`;
+    h += `<div class="card"><h3>Боттың жүрісі</h3><p style="margin:0">${b}</p></div>`;
+  }
+  if (!h) h = `<div class="card"><p style="margin:0">Жүрісіңізді жасаңыз — жаттықтырушы оны бағалап, себебін түсіндіреді. Қиналсаңыз, <b>Кеңес</b> батырмасын басыңыз.</p></div>`;
+  el.innerHTML = h;
+  el.querySelectorAll('[data-again]').forEach((b) => b.addEventListener('click', () => { newGame(G.botFirst); hintMove = -1; render(); maybeBot(); }));
+}
+function accuracy(moves) {
+  const mine = moves.filter((x) => x.p === 0 && x.a);
+  if (!mine.length) return null;
+  return Math.round(100 * mine.filter((x) => x.a.grade === 'best' || x.a.grade === 'good').length / mine.length);
+}
+function resultCard() {
+  const s = G.s;
+  const mine = G.moves.filter((x) => x.p === 0 && x.a);
+  const acc = accuracy(G.moves);
+  const cnt = (g) => mine.filter((x) => x.a.grade === g).length;
+  const title = s.winner === 0 ? 'Сіз жеңдіңіз!' : s.winner === 1 ? 'Бот жеңді' : 'Тең ойын';
+  let worst = null;
+  for (const x of mine) if (!worst || x.a.loss > worst.a.loss) worst = x;
+  return `<div class="card res"><h3>${title}</h3><div class="big">${s.kazan[0]} : ${s.kazan[1]}</div>
+    ${acc === null ? '' : `<p style="margin:8px 0 0">Дәлдік: <b>${acc}%</b></p><div class="meter"><i style="width:${acc}%"></i></div>`}
+    <p style="margin:6px 0">${gradeChip('best', 'Үздік: ' + cnt('best'))}${gradeChip('good', 'Жақсы: ' + cnt('good'))}${gradeChip('inaccuracy', 'Дәлсіздік: ' + cnt('inaccuracy'))}${gradeChip('mistake', 'Қате: ' + cnt('mistake'))}</p>
+    ${worst && worst.a.loss > 3 ? `<p style="margin:0 0 8px">Ең қымбат қате: ${worst.n}-жүріс, ${worst.m + 1}-ұя (жақсысы — ${worst.a.best + 1}-ұя).</p>` : ''}
+    <button class="btn pri" data-again>Тағы ойнау</button></div>`;
+}
+function renderLog() {
+  let n = 0;
+  $('#log').innerHTML = G.moves.map((x) => {
+    const who = x.p === 0 ? 'Сіз' : 'Бот';
+    const res = x.tuz ? 'тұздық' : x.cap ? `+${x.cap}` : '';
+    const g = x.a && G.coach ? gradeChip(x.a.grade, x.a.gradeName) : '';
+    return `<li><span>${++n}. ${who}: ${x.m + 1}-ұя ${res ? `<b>${res}</b>` : ''}</span><span>${g}</span></li>`;
+  }).join('') || '<li class="muted">Әзірге жүріс жоқ</li>';
+  const l = $('#log');
+  l.scrollTop = l.scrollHeight;
+}
+function record(p, m, extra) {
+  const before = G.s;
+  const r = T.applyMove(before, m);
+  G.hist.push(before);
+  G.s = r.state;
+  G.last = { from: r.info.from, path: r.info.path };
+  G.moves.push(Object.assign({ p, m, n: G.moves.length + 1, cap: r.info.captured, tuz: r.info.tuzdyk }, extra || {}));
+  G.note = r.info.collected && r.info.collected.stones ? `Жүруге құмалақ қалмады: ${r.info.collected.player === 0 ? 'сіз' : 'бот'} өз жағындағы ${r.info.collected.stones} құмалақты алды.` : null;
+  anim = true;
+}
+function userMove(m) {
+  if (thinking || G.s.over || G.s.turn !== 0) return;
+  const a = T.legalMoves(G.s).length > 1 ? T.analyzeMove(G.s, m, 4) : null;
+  hintMove = -1; G.hintText = null;
+  record(0, m, { a });
+  finishTurn();
+}
+function finishTurn() {
+  render();
+  if (G.s.over) endGame(); else maybeBot();
+}
+function maybeBot() {
+  if (G.s.over || G.s.turn !== 1) return;
+  thinking = true; render();
+  setTimeout(() => {
+    const r = T.chooseMove(G.s, { level: G.level });
+    thinking = false;
+    record(1, r.move, { depth: r.depth, nodes: r.nodes });
+    finishTurn();
+  }, 380);
+}
+function endGame() {
+  if (G.saved) return;
+  G.saved = true;
+  const d = new Date();
+  store.games.unshift({ t: `${d.getDate().toString().padStart(2, '0')}.${(d.getMonth() + 1).toString().padStart(2, '0')}.${d.getFullYear()}`, level: G.level, res: G.s.winner === 0 ? 'win' : G.s.winner === 1 ? 'loss' : 'draw', sc: G.s.kazan.slice(), acc: accuracy(G.moves), moves: G.moves.length, hints: G.hints });
+  store.games = store.games.slice(0, 100);
+  save();
+}
+
+$('#new').addEventListener('click', () => { thinking = false; newGame($('#botfirst').checked); hintMove = -1; render(); maybeBot(); });
+$('#botfirst').addEventListener('change', (e) => { G.botFirst = e.target.checked; save(); });
+$('#coachon').addEventListener('change', (e) => { G.coach = e.target.checked; render(); });
+document.querySelectorAll('#level button').forEach((b) => b.addEventListener('click', () => {
+  G.level = b.dataset.l;
+  if (!G.moves.length || G.s.over) { newGame(G.botFirst); maybeBot(); }
+  render();
+}));
+$('#undo').addEventListener('click', () => {
+  if (thinking) return;
+  while (G.hist.length) {
+    const st = G.hist.pop(); G.moves.pop();
+    if (st.turn === 0) { G.s = st; break; }
+  }
+  G.last = null; G.saved = false; hintMove = -1; G.hintText = null; G.note = null;
+  render();
+});
+$('#hintb').addEventListener('click', () => {
+  if (thinking || G.s.over || G.s.turn !== 0) return;
+  const h = T.hint(G.s, 5);
+  hintMove = h.move; G.hintText = { move: h.move, lines: h.explain }; G.hints++;
+  render();
+});
+
+// ---------- Сабақтар ----------
+const z = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+const LESSONS = [
+  { t: 'Тақта және жүріс', me: [9, 9, 9, 9, 9, 9, 9, 9, 9], op: [9, 9, 9, 9, 9, 9, 9, 9, 9], expect: 'any',
+    h: 'Әр ойыншыда 9 ұя, әр ұяда 9 құмалақ. Төменгі қатар — сіздікі. Өз ұяңыздың бірін басыңыз: құмалақтың біріншісі сол ұяға қайта түседі, қалғаны оңға қарай бір-бірден таратылады.',
+    ok: 'Дұрыс! Жыпылықтаған ұяларды қараңыз: құмалақтар солай таралды. Соңғысы қарсыластың ұясына түсіп, жұп сан шықса, ол сіздің қазаныңызға өтеді.' },
+  { t: 'Жалғыз құмалақ', me: [0, 0, 1, 0, 4, 0, 2, 0, 0], op: [2, 3, 1, 4, 1, 2, 3, 2, 1], expect: [2],
+    h: '3-ұяда бір ғана құмалақ тұр. Ұяда бір құмалақ болса, ол орнында қалмай, келесі ұяға көшеді. 3-ұяны басып көріңіз.',
+    ok: 'Тамаша! Жалғыз құмалақ 4-ұяға көшті, 3-ұя бос қалды.', no: 'Бұл сабақта 3-ұядағы жалғыз құмалақпен жүріңіз.' },
+  { t: 'Жұп санмен ұту', me: [0, 0, 2, 0, 0, 0, 4, 0, 0], op: [3, 2, 5, 1, 4, 2, 3, 1, 2], expect: [6],
+    h: 'Соңғы құмалақ қарсыластың ұясына түсіп, ондағы сан жұп болса — бәрін ұтасыз. Қай жүріс қарсыластың 1-ұясындағы 3 құмалақты 4-ке айналдырады? Ұяның үстіне апарсаңыз, соңғы құмалақтың қайда түсетіні белгіленеді.',
+    ok: 'Дәл таптыңыз! 7-ұядағы 4 құмалақ 7, 8, 9-ұяларға және қарсыластың 1-ұясына түсті: 3+1=4 — жұп, 4 құмалақ сіздің қазаныңызда.', no: 'Бұл жүрісте ұту болмады. Соңғы құмалағы қарсыластың 1-ұясына түсетін ұяны іздеңіз.' },
+  { t: 'Тұздық', me: [0, 1, 0, 0, 0, 0, 0, 3, 0], op: [2, 4, 1, 5, 2, 3, 1, 4, 2], expect: [7],
+    h: 'Соңғы құмалақ қарсылас ұясындағы санды дәл 3 етсе, ол ұя сіздің тұздығыңызға айналады. Қарсыластың 1-ұясында 2 құмалақ бар. Тұздық алыңыз!',
+    ok: 'Құттықтаймыз, бұл — тұздық! Алтын «Х» белгісі тұрған ұяға енді түскен әр құмалақ ойын соңына дейін сіздің қазаныңызға барады.', no: 'Тұздық болмады. Соңғы құмалағы қарсыластың 1-ұясына түсетін жүрісті табыңыз.' },
+  { t: 'Тұздық шектеулері', me: [0, 0, 0, 0, 0, 0, 7, 0, 1], op: [2, 5, 4, 2, 1, 3, 2, 4, 2], tuz: [-1, 3], expect: [8],
+    h: 'Қарсыластың тұздығы сіздің 4-ұяңызда (алтын «Х»). Ереже: бір ойыншыда бір ғана тұздық; қарсыластың 9-ұясы тұздық болмайды; қарсыластың тұздығымен бірдей нөмірлі ұя (мұнда 4-ұя) да тұздық болмайды. Екі жүрістің қайсысы тұздық береді? 7-ұя соңғы құмалақты қарсыластың 4-ұясына, ал 9-ұя — 1-ұясына түсіреді.',
+    ok: 'Дұрыс! Қарсыластың 1-ұясы 3 болып, тұздық алдыңыз. 7-ұядан жүрсеңіз, қарсыластың 4-ұясы да 3 болар еді, бірақ ол қарсыластың тұздығымен бірдей нөмірлі — тұздық болмайды.',
+    no: 'Көрдіңіз бе: қарсыластың 4-ұясы 3 болды, бірақ тұздық болмады — оның нөмірі қарсыластың тұздығымен бірдей. Қайта көріп, басқа жүрісті таңдаңыз.' },
+  { t: 'Жеңіс шарты', me: [0, 0, 3, 0, 0, 0, 0, 0, 2], op: [3, 2, 4, 6, 1, 2, 1, 4, 2], kz: [78, 64], expect: [8],
+    h: '82 құмалақ жинаған ойыншы жеңеді. Сізде 78 құмалақ бар — жеңіске 4 құмалақ жетпейді. Бір жүрісте ұтыңыз!',
+    ok: 'Жеңіс! 9-ұядағы 2 құмалақтың соңғысы қарсыластың 1-ұясын 4 етті: 78+4=82. Енді ботпен нағыз ойынға дайынсыз — «Ойын» бөліміне өтіңіз.', no: 'Бұл жүріс жеңіс әкелмеді. Қарсыластың 1-ұясында 3 құмалақ тұр — оны жұп ететін жүрісті табыңыз.' }
+];
+let L = { i: 0, s: null, state: 'wait', mark: null };
+function lessonState(x) {
+  return { pits: x.me.concat(x.op), kazan: (x.kz || [0, 0]).slice(), tuzdyk: (x.tuz || [-1, -1]).slice(), turn: 0, over: false, winner: null };
+}
+function openLesson(i) {
+  L = { i, s: lessonState(LESSONS[i]), state: 'wait', mark: null, anim: false };
+  store.lesson = i; save();
+  renderLesson();
+}
+function renderLesson() {
+  const x = LESSONS[L.i];
+  $('#lessons').innerHTML = LESSONS.map((l, k) => `<li class="${store.done.includes(k) ? 'done' : ''}"><button data-k="${k}" aria-current="${k === L.i}"><span class="no">${store.done.includes(k) ? '✓' : k + 1}</span>${l.t}</button></li>`).join('');
+  $('#lessons').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => openLesson(+b.dataset.k)));
+  $('#ltext').innerHTML = `<h2>${L.i + 1}. ${x.t}</h2><p>${x.h}</p>`;
+  renderBoard($('#lboard'), L.s, {
+    active: L.state === 'wait', mark: L.mark, anim: L.anim, topName: 'Қарсылас', topKazan: 'Қарсыластың қазаны',
+    onPick: lessonMove, onAim: (m) => setAim($('#lboard'), L.s, m)
+  });
+  L.anim = false;
+  const fb = $('#lfb');
+  if (L.state === 'wait') { fb.hidden = true; return; }
+  fb.hidden = false;
+  const ok = L.state === 'ok';
+  fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+  const next = L.i < LESSONS.length - 1 ? '<button class="btn pri" id="lnext">Келесі сабақ</button>' : '<button class="btn pri" id="lplay">Ботпен ойнау</button>';
+  fb.innerHTML = `<p style="margin:0 0 10px">${ok ? x.ok : x.no}</p><div class="bar" style="margin:0"><button class="btn" id="lagain">Қайта бастау</button>${ok ? next : ''}</div>`;
+  $('#lagain').addEventListener('click', () => openLesson(L.i));
+  if ($('#lnext')) $('#lnext').addEventListener('click', () => openLesson(L.i + 1));
+  if ($('#lplay')) $('#lplay').addEventListener('click', () => show('play'));
+}
+function lessonMove(m) {
+  const x = LESSONS[L.i];
+  const r = T.applyMove(L.s, m);
+  L.s = r.state; L.mark = { from: r.info.from, path: r.info.path }; L.anim = true;
+  L.state = x.expect === 'any' || x.expect.includes(m) ? 'ok' : 'bad';
+  if (L.state === 'ok' && !store.done.includes(L.i)) store.done.push(L.i);
+  save();
+  renderLesson();
+}
+
+// ---------- Нәтижелер ----------
+function renderStats() {
+  const g = store.games;
+  const w = g.filter((x) => x.res === 'win').length;
+  const accs = g.map((x) => x.acc).filter((x) => x !== null && x !== undefined);
+  const avg = accs.length ? Math.round(accs.reduce((a, b) => a + b, 0) / accs.length) : null;
+  $('#tiles').innerHTML = [
+    ['Ойын саны', g.length], ['Жеңіс', w], ['Жеңіс үлесі', g.length ? Math.round((100 * w) / g.length) + '%' : '—'],
+    ['Орташа дәлдік', avg === null ? '—' : avg + '%'], ['Өтілген сабақ', `${store.done.length} / ${LESSONS.length}`]
+  ].map(([k, v]) => `<div class="tile"><b>${v}</b>${k}</div>`).join('');
+  const rows = Object.values(LV).map((lv) => {
+    const a = g.filter((x) => x.level === lv.key);
+    const c = (r) => a.filter((x) => x.res === r).length;
+    return `<tr><td>${lv.name}</td><td class="num">${a.length}</td><td class="num">${c('win')}</td><td class="num">${c('draw')}</td><td class="num">${c('loss')}</td></tr>`;
+  }).join('');
+  $('#bylevel').innerHTML = `<thead><tr><th>Деңгей</th><th class="num">Ойын</th><th class="num">Жеңіс</th><th class="num">Тең</th><th class="num">Жеңіліс</th></tr></thead><tbody>${rows}</tbody>`;
+  const RES = { win: 'Жеңіс', loss: 'Жеңіліс', draw: 'Тең' };
+  $('#recent').innerHTML = `<thead><tr><th>Күні</th><th>Деңгей</th><th>Нәтиже</th><th class="num">Есеп</th><th class="num">Дәлдік</th><th class="num">Кеңес</th></tr></thead><tbody>${
+    g.slice(0, 15).map((x) => `<tr><td>${x.t}</td><td>${LV[x.level] ? LV[x.level].name : ''}</td><td>${RES[x.res]}</td><td class="num">${x.sc[0]} : ${x.sc[1]}</td><td class="num">${x.acc === null ? '—' : x.acc + '%'}</td><td class="num">${x.hints || 0}</td></tr>`).join('') ||
+    '<tr><td colspan="6" class="muted">Әзірге аяқталған ойын жоқ. Ботпен бір ойын ойнап көріңіз!</td></tr>'}</tbody>`;
+}
+$('#reset').addEventListener('click', (e) => {
+  if (e.target.dataset.sure) { store.games = []; save(); renderStats(); e.target.textContent = 'Нәтижелерді тазалау'; delete e.target.dataset.sure; }
+  else { e.target.dataset.sure = '1'; e.target.textContent = 'Растау: барлығын өшіру'; }
+});
+
+// ---------- Бөлімдер ----------
+function show(v) {
+  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+  document.querySelectorAll('.view').forEach((s) => { s.hidden = s.id !== 'v-' + v; });
+  if (v === 'learn') renderLesson();
+  if (v === 'stats') renderStats();
+  if (location.hash.slice(1) !== v) history.replaceState(null, '', v === 'play' ? location.pathname + location.search : '#' + v);
+}
+document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => show(b.dataset.v)));
+window.addEventListener('hashchange', () => show(['learn', 'rules', 'stats'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'play'));
+
+function start(data) {
+  const d = (data && data.games) ? data : load();
+  store = { games: d.games || [], lesson: d.lesson || 0, done: d.done || [] };
+  if (d.cur && d.cur.s && Array.isArray(d.cur.s.pits)) G = d.cur; else newGame(false);
+  L = { i: store.lesson, s: lessonState(LESSONS[store.lesson] || LESSONS[0]), state: 'wait', mark: null };
+  render();
+  maybeBot();
+  const h = location.hash.slice(1);
+  show(['learn', 'rules', 'stats'].includes(h) ? h : 'play');
+}
+if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
+  window.claude.hot.snapshot(() => ({ games: store.games, lesson: store.lesson, done: store.done, cur: G }));
+}
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
+else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+}
+</script>
+</body>
+</html>
