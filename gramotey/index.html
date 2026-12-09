@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Грамотей — тренажёр грамотности с голосовым помощником</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap">
+<style>
+:root{
+  --bg:#f6f3ff; --card:#fff; --ink:#221b3a; --soft:#655c85; --line:#e4defa;
+  --brand:#6c4cf5; --brand-d:#5235d6; --brand-t:#ece7ff;
+  --ok:#1fa760; --ok-t:#e2f7ec; --bad:#e04848; --bad-t:#fde9e9; --sun:#ffb938;
+  --r:20px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(246,243,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font-weight:900;font-size:22px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo b{background:var(--brand);color:#fff;border-radius:10px;padding:2px 9px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--soft);font-weight:700;padding:8px 12px;border-radius:10px}
+nav a:hover{background:var(--brand-t);color:var(--brand-d)}
+.hero{padding:72px 0 56px}
+.hero h1{font-size:clamp(34px,5.5vw,58px);line-height:1.08;margin:0 0 18px;font-weight:900;letter-spacing:-.02em}
+.hero h1 span{color:var(--brand)}
+.hero p{font-size:20px;color:var(--soft);max-width:620px;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:14px;padding:14px 22px;background:var(--brand);color:#fff;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--brand-d);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--brand-d);border:2px solid var(--line)}
+.btn.small{padding:9px 14px;font-size:15px;border-radius:11px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.stats div{font-weight:800;font-size:28px}
+.stats small{display:block;font-size:14px;color:var(--soft);font-weight:600}
+section{padding:56px 0;scroll-margin-top:70px}
+h2{font-size:34px;margin:0 0 8px;font-weight:900}
+.lead{color:var(--soft);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 6px 24px -14px rgba(60,40,140,.25)}
+.card h3{margin:0 0 6px;font-size:20px}
+.card .ex{background:var(--brand-t);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:15.5px}
+.card .ex b{color:var(--brand-d)}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:var(--brand-d);background:var(--brand-t);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+/* quiz */
+.quiz{max-width:680px}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--soft);margin-bottom:12px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+.qtext{font-size:24px;font-weight:800;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:inherit;font-weight:700;font-size:19px;padding:14px 18px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt.ok{border-color:var(--ok);background:var(--ok-t)}
+.opt.bad{border-color:var(--bad);background:var(--bad-t)}
+.why{margin-top:14px;color:var(--soft);min-height:1.5em}
+.result{text-align:center}
+.result .big{font-size:56px;font-weight:900;color:var(--brand)}
+/* dictionary */
+.search{width:100%;font:inherit;font-size:18px;padding:14px 18px;border-radius:14px;border:2px solid var(--line);margin-bottom:16px;outline:none}
+.search:focus{border-color:var(--brand)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.word{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.word b{font-size:18px}
+.word small{display:block;color:var(--soft)}
+.word s{color:var(--bad);text-decoration-thickness:2px}
+footer{padding:40px 0 120px;color:var(--soft);text-align:center;border-top:1px solid var(--line);margin-top:30px}
+@media (max-width:640px){nav{display:none}.hero{padding:44px 0 30px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><b>Г</b> Грамотей</a>
+  <nav>
+    <a href="#rules">Правила</a><a href="#quiz">Тренажёр</a><a href="#dict">Словарь</a><a href="#help">Помощник</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <section class="hero" data-assistant="Привет! Я Грамотей. Нажми на микрофон и спроси, как пишется слово."><div class="wrap">
+    <span class="tag">Русский язык без ошибок</span>
+    <h1>Пиши <span>грамотно</span> —<br>я помогу тебе в этом</h1>
+    <p>Короткие правила, тренажёр и словарь трудных слов. А голосовой помощник Грамотей всегда рядом: включи микрофон и спроси его голосом.</p>
+    <div class="row">
+      <button class="btn" type="button" onclick="Gramotey.start()">🎤 Включить помощника</button>
+      <a class="btn ghost" href="#quiz">Пройти тренажёр</a>
+    </div>
+    <div class="stats">
+      <div><span id="statRules">6</span><small>правил</small></div>
+      <div><span id="statQ">10</span><small>заданий</small></div>
+      <div><span id="statW">0</span><small>трудных слов</small></div>
+    </div>
+  </div></section>
+
+  <section id="rules" data-assistant="Здесь главные правила. Нажми «Озвучить», и я прочитаю правило."><div class="wrap">
+    <h2>Правила</h2>
+    <p class="lead">Самые частые ошибки и как их избежать.</p>
+    <div class="grid" id="rulesGrid"></div>
+  </div></section>
+
+  <section id="quiz" data-assistant="Это тренажёр. Скажи «начать тест», и поехали!"><div class="wrap">
+    <h2>Тренажёр</h2>
+    <p class="lead">Выбери правильное написание. 10 заданий.</p>
+    <div class="card quiz" id="quizBox"></div>
+  </div></section>
+
+  <section id="dict" data-assistant="Словарь трудных слов. Спроси меня: «как пишется» — и назови слово."><div class="wrap">
+    <h2>Словарь трудных слов</h2>
+    <p class="lead">Слова, в которых чаще всего ошибаются.</p>
+    <input class="search" id="dictSearch" type="search" placeholder="Найти слово…" autocomplete="off">
+    <div class="words" id="words"></div>
+  </div></section>
+
+  <section id="help" data-assistant="Вот что я умею. Попробуй сказать любую команду!"><div class="wrap">
+    <h2>Голосовой помощник</h2>
+    <p class="lead">Нажми на кнопку микрофона у Грамотея (справа внизу) и говори.</p>
+    <div class="grid">
+      <div class="card"><h3>🗣 «Как пишется <i>вообще</i>?»</h3><p>Скажу, как правильно, и объясню.</p></div>
+      <div class="card"><h3>📘 «Расскажи правило про <i>тся</i>»</h3><p>Прочитаю правило вслух. Ещё: жи-ши, не с глаголами, н и нн, запятая, о-ё.</p></div>
+      <div class="card"><h3>✅ «Начать тест»</h3><p>Открою тренажёр. Отвечай голосом: «первый», «второй», «третий».</p></div>
+      <div class="card"><h3>🧭 «Покажи словарь» / «наверх»</h3><p>Перейду к нужному разделу.</p></div>
+      <div class="card"><h3>❓ «Что ты умеешь?»</h3><p>Расскажу о себе.</p></div>
+      <div class="card"><h3>🔇 «Стоп» или «пока»</h3><p>Выключу микрофон.</p></div>
+    </div>
+  </div></section>
+</main>
+<footer>Грамотей · тренажёр грамотности · голос работает в Chrome, Edge и Safari</footer>
+
+<script>
+/* ---------- Data ---------- */
+const RULES = [
+  {id:"zhi",keys:["жи","ши","жиши","чаща","ча ща","чу щу"],tag:"Орфография",title:"ЖИ–ШИ, ЧА–ЩА, ЧУ–ЩУ",
+   text:"Жи и ши пиши с буквой и. Ча и ща пиши с буквой а. Чу и щу пиши с буквой у.",
+   ex:"<b>жи</b>раф, <b>ши</b>на, <b>ча</b>шка, <b>ща</b>вель, <b>чу</b>до, <b>щу</b>ка. Исключения: жюри, брошюра, парашют."},
+  {id:"tsya",keys:["тся","ться","тся ться","мягкий знак в глаголах"],tag:"Глагол",title:"-ТСЯ или -ТЬСЯ",
+   text:"Задай вопрос к глаголу. Если в вопросе есть мягкий знак — что делать? — пиши ться. Если нет — что делает? — пиши тся.",
+   ex:"(что <b>делать</b>?) учи<b>ться</b> · (что <b>делает</b>?) учи<b>тся</b>"},
+  {id:"ne",keys:["не с глаголами","не","частица не"],tag:"Глагол",title:"НЕ с глаголами",
+   text:"Не с глаголами пишется раздельно. Исключение — глаголы, которые без не не употребляются: ненавидеть, негодовать, нездоровиться.",
+   ex:"<b>не</b> знаю, <b>не</b> хочу · но: <b>не</b>навидеть, <b>не</b>годовать"},
+  {id:"nn",keys:["н и нн","нн","одна н","две н"],tag:"Прилагательное",title:"Н и НН в прилагательных",
+   text:"Суффиксы ан, ян, ин пишутся с одной н. Суффиксы онн и енн — с двумя. Исключения: стеклянный, оловянный, деревянный.",
+   ex:"кож<b>ан</b>ый, лебед<b>ин</b>ый · стан<b>ционн</b>ый, клюкв<b>енн</b>ый"},
+  {id:"comma",keys:["запятая","запятые","пунктуация","что","который"],tag:"Пунктуация",title:"Запятая перед ЧТО, КОТОРЫЙ, ПОТОМУ ЧТО",
+   text:"Перед союзами и союзными словами что, чтобы, который, потому что, если, когда в сложном предложении ставится запятая.",
+   ex:"Я знаю<b>,</b> что ты придёшь. Книга<b>,</b> которую я читаю<b>,</b> интересная."},
+  {id:"oyo",keys:["о ё","о и ё","после шипящих","о е"],tag:"Орфография",title:"О–Ё после шипящих в корне",
+   text:"В корне после шипящих под ударением пишется ё, если можно подобрать слово с е: жёлтый — желтеть. Если нельзя — пиши о: шорох, крыжовник.",
+   ex:"ж<b>ё</b>лтый (желтеть), ч<b>ё</b>рный (чернеть) · ш<b>о</b>рох, обж<b>о</b>ра"}
+];
+const QUIZ = [
+  {q:"Как правильно?",o:["вообщем","в общем","вобщем"],a:1,why:"«В общем» всегда пишется раздельно, без буквы щ в конце."},
+  {q:"Он хорошо учи…",o:["тся","ться"],a:0,why:"Что делает? — учится. В вопросе нет ь, значит, -тся."},
+  {q:"Выбери слово без ошибки",o:["жюри","жури","жыри"],a:0,why:"Жюри — словарное слово-исключение."},
+  {q:"Как правильно?",o:["ненавижу","не навижу"],a:0,why:"Без «не» глагол не употребляется — пишем слитно."},
+  {q:"Как правильно?",o:["кожанный","кожаный"],a:1,why:"Суффикс -ан- пишется с одной н."},
+  {q:"Как правильно?",o:["деревяный","деревянный"],a:1,why:"Деревянный — исключение, пишется с нн."},
+  {q:"Как правильно?",o:["щавель","щявель"],a:0,why:"Ща пиши с буквой а."},
+  {q:"Как правильно?",o:["чорный","чёрный"],a:1,why:"Чёрный — чернеть, значит, пишем ё."},
+  {q:"Как правильно?",o:["в течение дня","в течении дня"],a:0,why:"Предлог «в течение» (о времени) пишется с е на конце."},
+  {q:"Как правильно?",o:["Я знаю что ты прав.","Я знаю, что ты прав."],a:1,why:"Перед союзом «что» ставится запятая."}
+];
+const WORDS = [
+  ["вообще","вообщем",""],["в общем","вобщем","раздельно"],["вкратце","вкраце",""],["в течение","в течении","о времени"],
+  ["агентство","агенство",""],["будущее","будующее",""],["вперемешку","в перемешку",""],["двухтысячный","двухтысячей",""],
+  ["зря","взря",""],["иметь в виду","иметь ввиду","раздельно"],["инцидент","инциндент",""],["компания","кампания","фирма"],
+  ["конечно","конешно",""],["лестница","лесница",""],["надеть (на себя)","одеть шапку","надеть что-то, одеть кого-то"],
+  ["несмотря на","не смотря на","предлог — слитно"],["пожалуйста","пожалуста",""],["прийти","придти",""],
+  ["пять тысяч","пяти тысяч",""],["сейчас","щас",""],["симпатичный","симпотичный",""],["скучно","скушно",""],
+  ["сколько","сколко",""],["что-нибудь","что нибудь","через дефис"],["чувствовать","чуствовать",""],
+  ["здравствуйте","здраствуйте",""],["извините","извените",""],["интересно","интерестно",""],["класть","ложить",""],
+  ["ничего","ни чего",""],["потихоньку","по тихоньку",""],["заранее","зараннее",""],["девчонка","девчёнка",""],
+  ["жюри","жури","исключение"],["брошюра","брошура","исключение"],["парашют","парашут","исключение"],
+  ["стеклянный","стекляный","исключение"],["деревянный","деревяный","исключение"],["оловянный","оловяный","исключение"],
+  ["ветреный","ветренный",""],["оранжевый","оранживый",""],["дизайн","дезайн",""],["сверстник","сверсник",""],
+  ["праздник","празник",""],["солнце","сонце",""],["честный","чесный",""],["в общем-то","вобщемто",""],
+  ["по-русски","по русски","через дефис"],["по-казахски","по казахски","через дефис"]
+];
+
+/* ---------- Rules ---------- */
+document.getElementById("rulesGrid").innerHTML = RULES.map(r=>`
+  <div class="card" id="rule-${r.id}">
+    <span class="tag">${r.tag}</span>
+    <h3>${r.title}</h3>
+    <p>${r.text}</p>
+    <div class="ex">${r.ex}</div>
+    <button class="btn small ghost" type="button" onclick="Gramotey.say(RULES.find(x=>x.id==='${r.id}').text,{point:'#rule-${r.id}'})">🔊 Озвучить</button>
+  </div>`).join("");
+
+/* ---------- Dictionary ---------- */
+const wordsEl = document.getElementById("words");
+function renderWords(f=""){
+  f=f.trim().toLowerCase();
+  const list = WORDS.filter(w=>!f||w[0].includes(f)||w[1].includes(f));
+  wordsEl.innerHTML = list.map(w=>`<div class="word"><b>${w[0]}</b><small>не <s>${w[1]}</s>${w[2]?" · "+w[2]:""}</small></div>`).join("")
+    || `<p class="lead">Такого слова пока нет в словаре.</p>`;
+}
+document.getElementById("dictSearch").addEventListener("input",e=>renderWords(e.target.value));
+renderWords();
+document.getElementById("statW").textContent = WORDS.length;
+
+/* ---------- Quiz ---------- */
+const Quiz = {
+  i:0, score:0, locked:false, box:document.getElementById("quizBox"),
+  start(){ this.i=0; this.score=0; this.render(); },
+  render(){
+    if(this.i>=QUIZ.length) return this.finish();
+    const t=QUIZ[this.i]; this.locked=false;
+    this.box.innerHTML=`
+      <div class="qhead"><span>Задание ${this.i+1} из ${QUIZ.length}</span><span>Баллы: ${this.score}</span></div>
+      <div class="bar"><i style="width:${this.i/QUIZ.length*100}%"></i></div>
+      <p class="qtext">${t.q}</p>
+      <div class="opts">${t.o.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${k+1}. ${o}</button>`).join("")}</div>
+      <div class="why" id="why"></div>`;
+    this.box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>this.answer(+b.dataset.k));
+  },
+  readCurrent(){
+    const t=QUIZ[this.i]; if(!t) return;
+    Gramotey.say(`${t.q} ${t.o.map((o,k)=>`${["Первый","Второй","Третий"][k]}: ${o}.`).join(" ")}`,{point:"#quizBox"});
+  },
+  answer(k){
+    if(this.locked) return; this.locked=true;
+    const t=QUIZ[this.i], btns=this.box.querySelectorAll(".opt");
+    btns.forEach(b=>b.disabled=true);
+    btns[t.a].classList.add("ok");
+    const right=k===t.a;
+    if(right) this.score++; else btns[k]?.classList.add("bad");
+    document.getElementById("why").textContent=(right?"Верно! ":"Неверно. ")+t.why;
+    Gramotey.say((right?"Верно! ":"Не совсем. Правильно: "+t.o[t.a]+". ")+t.why,{mood:right?"happy":"think",point:"#quizBox"});
+    setTimeout(()=>{ this.i++; this.render(); if(Gramotey.listening && this.i<QUIZ.length) setTimeout(()=>this.readCurrent(),300); }, 2600);
+  },
+  finish(){
+    const p=Math.round(this.score/QUIZ.length*100);
+    this.box.innerHTML=`<div class="result"><div class="big">${this.score}/${QUIZ.length}</div>
+      <p>${p>=80?"Отлично! Ты настоящий грамотей! 🏆":p>=50?"Хорошо! Ещё немного практики.":"Повтори правила и попробуй снова."}</p>
+      <button class="btn" type="button" onclick="Quiz.start()">Пройти ещё раз</button></div>`;
+    Gramotey.say(`Тест окончен. У тебя ${this.score} из ${QUIZ.length}. ${p>=80?"Отлично, ты настоящий грамотей!":"Повтори правила, и всё получится!"}`,{mood:"happy",point:"#quizBox"});
+  }
+};
+Quiz.start();
+document.getElementById("statQ").textContent = QUIZ.length;
+document.getElementById("statRules").textContent = RULES.length;
+
+/* ---------- Voice commands for this site ---------- */
+const norm = s => s.toLowerCase().replace(/ё/g,"е").replace(/[.,!?;:«»"]/g," ").replace(/\s+/g," ").trim();
+function findWord(q){
+  q=norm(q).replace(/^(слово|слова)\s+/,"");
+  return WORDS.find(w=>norm(w[0])===q||norm(w[1])===q) ||
+         WORDS.find(w=>norm(w[0]).includes(q)||q.includes(norm(w[0]).split(" (")[0]));
+}
+window.GRAMOTEY_COMMANDS = [
+  {re:/(как|правильно)\s+(пишется|писать|написать)\s+(слово\s+)?(.+)|проверь\s+(слово\s+)?(.+)/, run(m){
+    const q=(m[4]||m[6]||"").trim();
+    const w=findWord(q);
+    if(!w) return `Слова «${q}» пока нет в моём словаре. Попробуй другое слово.`;
+    document.getElementById("dictSearch").value=w[0].split(" (")[0]; renderWords(w[0].split(" (")[0]);
+    return {text:`Правильно пишется: ${w[0]}. Не ${w[1]}.${w[2]?" "+w[2]+".":""}`,point:"#dict"};
+  }},
+  {re:/(правил|расскажи|объясни)/, run(m,t){
+    const n=" "+norm(t)+" ";
+    const r=RULES.find(r=>r.keys.some(k=>n.includes(" "+norm(k)+" ")));
+    if(r){ return {text:r.text,point:"#rule-"+r.id}; }
+    return {text:"Вот все правила. Скажи, например: расскажи правило про тся.",point:"#rules"};
+  }},
+  {re:/(тест|тренаж|задани|упражнен|проверь меня|начать|начни)/, run(){
+    Quiz.start(); setTimeout(()=>Quiz.readCurrent(),2200);
+    return {text:"Начинаем тест! Отвечай: первый, второй или третий.",point:"#quizBox"};
+  }},
+  {re:/^(перв|один|1)|^(втор|два|2)|^(трет|три|3)|(перв|втор|трет)(ый|ой|ий)/, run(m,t){
+    const n=norm(t); const k=/перв|один|^1/.test(n)?0:/втор|два|^2/.test(n)?1:2;
+    if(Quiz.i>=QUIZ.length) return "Тест уже окончен. Скажи «начать тест», чтобы пройти снова.";
+    Quiz.answer(k); return null;
+  }},
+  {re:/(повтори|ещ[её] раз)/, run(){ Quiz.readCurrent(); return null; }},
+  {re:/словар/, run(){ return {text:"Вот словарь трудных слов.",point:"#dict"}; }},
+  {re:/(наверх|главн|в начало)/, run(){ return {text:"Возвращаемся наверх.",point:"#top"}; }},
+  {re:/(что ты умеешь|помощь|помоги|команд)/, run(){
+    return {text:"Я умею подсказывать, как пишется слово, рассказывать правила, проводить тест и показывать словарь. Спроси, например: как пишется вообще.",point:"#help"};
+  }},
+  {re:/(кто ты|как тебя зовут)/, run(){ return "Я Грамотей — твой помощник по русскому языку. Помогу писать без ошибок!"; }},
+  {re:/(привет|здравствуй|салем|сәлем)/, run(){ return {text:"Привет! Я Грамотей, помогу тебе в этом!",mood:"happy"}; }},
+  {re:/(спасибо|рахмет)/, run(){ return {text:"Пожалуйста! Обращайся.",mood:"happy"}; }}
+];
+</script>
+<script src="assistant.js"></script>
+</body>
+</html>
