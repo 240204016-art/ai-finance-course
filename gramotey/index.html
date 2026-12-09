@@ -508,7 +508,11 @@ const Chat=(()=>{
     busy=true; add("me",text); input.value=""; grow();
     const typing=add("bot","Грамотей думает <i>.</i><i>.</i><i>.</i>"); typing.classList.add("typing"); typing.innerHTML="Грамотей думает <i>.</i><i>.</i><i>.</i>";
     let r;
-    try{ r=await Gramotey.respond(text); }catch(e){ r={text:"Ой, что-то пошло не так. Попробуй ещё раз!"}; }
+    try{
+      if(typeof Gramotey.respond==="function") r=await Gramotey.respond(text);
+      else if(window.GRAMOTEY_AI) r={text:await GRAMOTEY_AI(text)};
+      else throw new Error("old cached scripts");
+    }catch(e){ console.error(e); r={text:"Ой, что-то пошло не так. Обнови страницу (Ctrl+F5) и попробуй ещё раз!"}; }
     typing.remove(); busy=false;
     if(!r) return;
     add("bot",r.text||"Готово!", r.ai?"":"");
@@ -537,9 +541,9 @@ const Chat=(()=>{
 })();
 document.querySelectorAll(".chip").forEach(b=>{ const t=b.getAttribute("onclick").match(/handle\('(.+?)'\)/)[1]; b.removeAttribute("onclick"); b.onclick=()=>{ document.getElementById("chat").scrollIntoView({behavior:"smooth",block:"center"}); Chat.send(t); }; });
 </script>
-<script src="config.js"></script>
-<script src="ai.js"></script>
-<script src="assistant.js"></script>
+<script src="config.js?v=3"></script>
+<script src="ai.js?v=3"></script>
+<script src="assistant.js?v=3"></script>
 <script>{ const svg=document.querySelector(".gr-body"); if(svg){ const c=svg.cloneNode(true); c.removeAttribute("class"); c.setAttribute("viewBox","22 8 68 68"); document.querySelector(".chat-ava").appendChild(c); } }</script>
 </body>
 </html>
