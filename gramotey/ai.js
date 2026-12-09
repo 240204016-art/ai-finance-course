@@ -80,4 +80,5 @@
     return ans;
   };
   window.GRAMOTEY_AI.reset = () => { history.length = 0; };
+  window.GRAMOTEY_AI.load = msgs => { history.length = 0; (msgs || []).forEach(m => history.push({ role:m.role, text:m.text })); };
 })();
