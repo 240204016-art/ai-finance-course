@@ -11,7 +11,7 @@
     name: "Грамотей",
     greeting: "Привет! Я Грамотей, помогу тебе в этом! Не бойся ошибаться — вместе у нас всё получится.",
     lang: "ru-RU",
-    fallback: "Я пока не понял. Скажи, например: как пишется «вообще», или: что ты умеешь?"
+    fallback: "Сейчас я не могу связаться с ИИ, но кое-что знаю сам! Спроси, например: как пишется «вообще», расскажи правило про тся или начать тест."
   }, window.GRAMOTEY_CONFIG || {});
 
   /* ---------- styles ---------- */
@@ -198,7 +198,7 @@
       if (el){ el.scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(()=>walkToEl(el), 650); }
     }
     if (opts.mood === "happy"){ root.classList.remove("happy"); void root.offsetWidth; root.classList.add("happy"); setTimeout(()=>root.classList.remove("happy"), 1100); }
-    show(text, opts.heard);
+    show(opts.bubble || text, opts.bubble ? "" : opts.heard);
     return new Promise(resolve=>{
       const done = ()=>{ speaking = false; root.classList.remove("speaking");
         clearTimeout(hideT); hideT = setTimeout(()=>{ if(!speaking) bubble.classList.remove("show"); }, 6000);
@@ -260,22 +260,47 @@
 
   /* ---------- understanding ---------- */
   const norm = s => s.toLowerCase().replace(/ё/g,"е").replace(/[.,!?;:«»"]/g," ").replace(/\s+/g," ").trim();
+  /* Local commands first (actions), then AI (window.GRAMOTEY_AI), then soft local answers.
+     Resolves to {text, point, mood} or null (command already did its job). */
+  function matchLocal(text){
+    const t = norm(text);
+    for (const c of (window.GRAMOTEY_COMMANDS || [])){
+      const m = t.match(c.re);
+      if (!m) continue;
+      let r;
+      try { r = c.run(m, text); } catch(e){ console.error(e); continue; }
+      if (r == null) return {done:true};
+      if (typeof r === "string") r = {text:r};
+      if (c.soft) r.soft = true;
+      return r;
+    }
+    return null;
+  }
+  async function respond(text, onThinking){
+    const local = matchLocal(text);
+    if (local && local.done) return null;
+    if (local && !local.soft) return local;
+    if (window.GRAMOTEY_AI){
+      try {
+        if (onThinking) onThinking();
+        const a = await window.GRAMOTEY_AI(text);
+        if (a) return {text:a, ai:true};
+      } catch(e){ console.warn("AI:", e); }
+    }
+    return (local && local.text) ? local : {text:CFG.fallback};
+  }
+  const plain = s => String(s).replace(/\*+|__|`|#+\s/g, "").replace(/^\s*[-*•]\s+/gm, "");
+
   async function handle(text){
     const t = norm(text);
     if (/^(стоп|хватит|пока|выключи|замолчи|до свидания)/.test(t)){
       setListening(false); stopRec();
       return say("Хорошо, выключаю микрофон. Пока! Нажми на меня, если понадоблюсь.", {heard:text});
     }
-    for (const c of (window.GRAMOTEY_COMMANDS || [])){
-      const m = t.match(c.re);
-      if (!m) continue;
-      let r;
-      try { r = c.run(m, text); } catch(e){ console.error(e); continue; }
-      if (r == null){ if (listening) listenSoon(); return; }
-      if (typeof r === "string") r = {text:r};
-      return say(r.text, Object.assign({heard:text}, r));
-    }
-    return say(CFG.fallback, {heard:text});
+    stopRec();
+    const r = await respond(text, ()=>show("Думаю… 🤔", text));
+    if (!r){ if (listening) listenSoon(); return; }
+    return say(plain(r.text), Object.assign({heard:text}, r));
   }
 
   /* ---------- public API ---------- */
@@ -305,7 +330,7 @@
   $(".gr-kbd").addEventListener("click", ()=>{ typeForm.classList.toggle("show"); if (typeForm.classList.contains("show")) typeInput.focus(); });
   typeForm.addEventListener("submit", e=>{ e.preventDefault(); const v = typeInput.value.trim(); if (!v) return; typeInput.value = ""; handle(v); });
 
-  window.Gramotey = { start, stop, say, handle, walkTo:walkToEl, get listening(){ return listening; } };
+  window.Gramotey = { start, stop, say, handle, respond, plain, walkTo:walkToEl, get listening(){ return listening; } };
 
   window.addEventListener("load", ()=>{
     follow();

@@ -51,6 +51,28 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink)}
 .frame .inner.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
 .frame .inner.photo blockquote{font-size:16px;margin-top:10px}.frame .inner.photo cite{display:inline;margin:0;font-size:inherit}
 .yat-corner{position:absolute;right:-10px;top:-34px;font-family:var(--serif);font-size:64px;color:var(--gold);transform:rotate(-3deg)}
+.card.chat{max-width:820px;margin:0 auto 26px;padding:0;display:flex;flex-direction:column;height:min(620px,78vh);overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(135deg,#7f1d29,#4d0e17);color:#f4e2bd}
+.chat-head b{font-family:var(--serif);font-size:22px;display:block;line-height:1.1}
+.chat-head small{color:#e3c88f;font-size:13.5px}
+.chat-ava{width:44px;height:44px;border-radius:50%;background:#f6cfa8 center/cover;flex:none;border:2px solid var(--gold);overflow:hidden;display:grid;place-items:center}
+.chat-ava svg{width:44px;height:44px}
+.chat-tool{margin-left:auto;background:rgba(255,255,255,.1);border:1px solid rgba(195,154,69,.5);color:#fff;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:15px}
+.chat-tool+.chat-tool{margin-left:6px}.chat-tool[aria-pressed="false"]{opacity:.45}
+.chat-log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word;font-size:16.5px;line-height:1.5}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--wine);color:#fbecd0;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.bot b{color:var(--wine)}
+.msg small{display:block;margin-top:4px;font-size:12px;color:var(--soft)}
+.msg.typing{color:var(--soft);font-style:italic}
+.msg.typing i{display:inline-block;animation:dot 1s infinite}.msg.typing i:nth-child(2){animation-delay:.2s}.msg.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,100%{opacity:.2}50%{opacity:1}}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card);align-items:flex-end}
+.chat-form textarea{flex:1;min-height:46px;max-height:140px;padding:11px 14px;font-size:16.5px;border-radius:12px;resize:none}
+.chat-mic{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#fff;cursor:pointer;font-size:19px;flex:none}
+.chat-mic.on{background:var(--gold);animation:gr-pulse 1.4s infinite}
+.chat-send{width:46px;height:46px;padding:0;justify-content:center;border-radius:50%;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 30px}
 .chip{font:inherit;font-size:15.5px;cursor:pointer;padding:9px 16px;border-radius:99px;border:1px solid var(--gold);background:var(--card);color:var(--wine)}
 .chip:hover{background:var(--paper-2)}
@@ -192,6 +214,20 @@ footer .copy{text-align:center;margin-top:36px;font-size:14px;opacity:.8}
   <section id="help" data-assistant="Я твой наставник. Нажми на микрофон и скажи любую команду!"><div class="wrap">
     <div class="center"><span class="eyebrow">Дверь четвёртая</span><h2>ИИ-помощник</h2><div class="orn c">◆ ❦ ◆</div>
     <p class="lead">Грамотей всегда рядом — справа на экране. Он объяснит правило и поддержит, если трудно. Нажмите 🎤 и говорите.</p></div>
+    <div class="chat card" id="chat">
+      <div class="chat-head">
+        <span class="chat-ava" aria-hidden="true"></span>
+        <div><b>Грамотей</b><small id="chatStatus">ИИ-наставник · отвечает на любые вопросы о русском языке</small></div>
+        <button class="chat-tool" type="button" id="chatSound" title="Озвучивать ответы" aria-pressed="true">🔊</button>
+        <button class="chat-tool" type="button" id="chatClear" title="Очистить чат">🗑</button>
+      </div>
+      <div class="chat-log" id="chatLog" aria-live="polite"></div>
+      <form class="chat-form" id="chatForm">
+        <textarea id="chatInput" rows="1" placeholder="Напиши свой вопрос… Например: когда пишется «не» слитно?" aria-label="Сообщение"></textarea>
+        <button class="chat-mic" type="button" id="chatMic" title="Сказать голосом">🎤</button>
+        <button class="btn chat-send" type="submit" title="Отправить">➤</button>
+      </form>
+    </div>
     <div class="chips">
       <button class="chip" type="button" onclick="Gramotey.handle('Я устал')">😮‍💨 Я устал</button>
       <button class="chip" type="button" onclick="Gramotey.handle('У меня не получается')">😕 Не получается</button>
@@ -387,7 +423,7 @@ window.GRAMOTEY_COMMANDS = [
   {re:/(как|правильно)\s+(пишется|писать|написать)\s+(слово\s+)?(.+)|проверь\s+(слово\s+)?(.+)/, run(m){
     const q=(m[4]||m[6]||"").trim();
     const w=findWord(q);
-    if(!w) return `Слова «${q}» пока нет в моём словаре. Попробуй другое слово.`;
+    if(!w) return {text:`Слова «${q}» пока нет в моём словаре. Попробуй другое слово.`,soft:true};
     document.getElementById("dictSearch").value=w[0].split(" (")[0]; renderWords(w[0].split(" (")[0]);
     return {text:`Правильно пишется: ${w[0]}. Не ${w[1]}.${w[2]?" "+w[2]+".":""}`,point:"#dict"};
   }},
@@ -395,11 +431,11 @@ window.GRAMOTEY_COMMANDS = [
     const n=" "+norm(t)+" ";
     const r=RULES.find(r=>r.keys.some(k=>n.includes(" "+norm(k)+" ")));
     if(r){ return {text:r.text,point:"#rule-"+r.id}; }
-    return {text:"Вот все правила. Скажи, например: расскажи правило про тся.",point:"#rules"};
+    return {text:"Вот все правила. Скажи, например: расскажи правило про тся.",point:"#rules",soft:true};
   }},
   {re:/(тест|тренаж|задани|упражнен|проверь меня|начать|начни)/, run(){
     Quiz.start(); setTimeout(()=>Quiz.readCurrent(),2200);
-    return {text:"Начинаем тест! Отвечай: первый, второй или третий.",point:"#quizBox"};
+    return {text:"Начинаем тест! Отвечай: первый, второй или третий.",point:"#quizBox",go:true};
   }},
   {re:/^(перв|один|1)|^(втор|два|2)|^(трет|три|3)|(перв|втор|трет)(ый|ой|ий)/, run(m,t){
     const n=norm(t); const k=/перв|один|^1/.test(n)?0:/втор|два|^2/.test(n)?1:2;
@@ -407,14 +443,14 @@ window.GRAMOTEY_COMMANDS = [
     Quiz.answer(k); return null;
   }},
   {re:/(повтори|ещ[её] раз)/, run(){ Quiz.readCurrent(); return null; }},
-  {re:/словар/, run(){ return {text:"Вот словарь трудных слов.",point:"#dict"}; }},
-  {re:/(наверх|главн|в начало)/, run(){ return {text:"Возвращаемся наверх.",point:"#top"}; }},
-  {re:/(что ты умеешь|помощь|помоги|команд)/, run(){
+  {re:/словар/, run(){ return {text:"Вот словарь трудных слов.",point:"#dict",go:true}; }},
+  {re:/(наверх|главн|в начало)/, run(){ return {text:"Возвращаемся наверх.",point:"#top",go:true}; }},
+  {soft:true, re:/(что ты умеешь|помощь|помоги|команд)/, run(){
     return {text:"Я умею подсказывать, как пишется слово, рассказывать правила, проводить тест и проверять текст. А ещё я могу поддержать тебя, если ты устал или волнуешься. Спроси, например: как пишется вообще.",point:"#help"};
   }},
-  {re:/(кто ты|как тебя зовут)/, run(){ return "Я Грамотей — твой помощник по русскому языку. Помогу писать без ошибок!"; }},
-  {re:/(привет|здравствуй|салем|сәлем)/, run(){ return {text:"Привет! Я Грамотей, помогу тебе в этом!",mood:"happy"}; }},
-  {re:/(спасибо|рахмет)/, run(){ return {text:"Пожалуйста! Обращайся.",mood:"happy"}; }}
+  {soft:true, re:/(кто ты|как тебя зовут)/, run(){ return "Я Грамотей — твой помощник по русскому языку. Помогу писать без ошибок!"; }},
+  {soft:true, re:/(привет|здравствуй|салем|сәлем)/, run(){ return {text:"Привет! Я Грамотей, помогу тебе в этом!",mood:"happy"}; }},
+  {soft:true, re:/(спасибо|рахмет)/, run(){ return {text:"Пожалуйста! Обращайся.",mood:"happy"}; }}
 ];
 
 /* ---------- Alphabet band ---------- */
@@ -444,13 +480,66 @@ document.getElementById("chkBtn").onclick=()=>{
   const f=checkText();
   Gramotey.say(f.length?`Нашёл ошибок: ${f.length}. `+f.slice(0,4).map(w=>w[1]?`Не ${w[1]}, а ${w[0]}.`:"Не забудь запятую перед что или который.").join(" ")+" Ничего страшного, теперь ты знаешь, как правильно. Молодец!":"Ошибок не нашёл. Молодец, ты пишешь грамотно!",{point:"#chkOut",mood:f.length?"think":"happy"});
 };
-GRAMOTEY_COMMANDS.unshift({re:/проверь (мой )?текст|проверка текста/, run(){
+GRAMOTEY_COMMANDS.unshift({re:/проверь (мой )?текст|проверка текста/, run(m,raw){
+  if(raw.replace(/.*?(текст[а-я]*)[\s:,—-]*/i,"").trim().length>12) return {text:"",soft:true};
   const f=checkText();
   return {text:f.length?`Нашёл ошибок: ${f.length}. `+f.slice(0,4).map(w=>w[1]?`Не ${w[1]}, а ${w[0]}.`:"Не забудь запятую.").join(" ")+" Ничего страшного, ты молодец!":"Ошибок не нашёл. Молодец!",point:"#check"};
 }});
-FEELINGS.slice().reverse().forEach(f=>GRAMOTEY_COMMANDS.unshift({re:f.re, run(){ return {text:pick(f.a),mood:"happy"}; }}));
-GRAMOTEY_COMMANDS.push({re:/(буква е|букву е|кто придумал|дашков)/, run(){ return {text:"Букву ё предложила княгиня Екатерина Дашкова в 1783 году.",point:"#about"}; }});
+FEELINGS.slice().reverse().forEach(f=>GRAMOTEY_COMMANDS.unshift({soft:true, re:f.re, run(){ return {text:pick(f.a),mood:"happy"}; }}));
+GRAMOTEY_COMMANDS.push({soft:true, re:/(буква е|букву е|кто придумал|дашков)/, run(){ return {text:"Букву ё предложила княгиня Екатерина Дашкова в 1783 году.",point:"#about"}; }});
+
+/* ---------- Chat ---------- */
+const Chat=(()=>{
+  const log=document.getElementById("chatLog"), form=document.getElementById("chatForm"), input=document.getElementById("chatInput");
+  const soundBtn=document.getElementById("chatSound"), micBtn=document.getElementById("chatMic");
+  let sound=localStorage.getItem("gramotey.sound")!=="off", busy=false;
+  const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<i>$2</i>").replace(/^\s*[-*]\s+/gm,"• ");
+  function add(who,text,note){
+    const d=document.createElement("div"); d.className="msg "+who;
+    d.innerHTML=fmt(text)+(note?`<small>${note}</small>`:"");
+    log.appendChild(d); log.scrollTop=log.scrollHeight; return d;
+  }
+  function welcome(){
+    log.innerHTML="";
+    add("bot","Привет! Я Грамотей, помогу тебе в этом! 😊\nНапиши любой вопрос о русском языке: как пишется слово, почему ставится запятая, что значит выражение. А ещё можешь вставить свой текст — я проверю его. И не бойся ошибаться: вместе у нас всё получится!");
+  }
+  async function send(text){
+    text=text.trim(); if(!text||busy) return;
+    busy=true; add("me",text); input.value=""; grow();
+    const typing=add("bot","Грамотей думает <i>.</i><i>.</i><i>.</i>"); typing.classList.add("typing"); typing.innerHTML="Грамотей думает <i>.</i><i>.</i><i>.</i>";
+    let r;
+    try{ r=await Gramotey.respond(text); }catch(e){ r={text:"Ой, что-то пошло не так. Попробуй ещё раз!"}; }
+    typing.remove(); busy=false;
+    if(!r) return;
+    add("bot",r.text||"Готово!", r.ai?"":"");
+    if(sound||r.go) Gramotey.say(Gramotey.plain(r.text||""),{point:r.go?r.point:null,mood:r.mood,bubble:r.go?null:"💬 Ответил тебе в чате"});
+  }
+  function grow(){ input.style.height="auto"; input.style.height=Math.min(140,input.scrollHeight)+"px"; }
+  form.addEventListener("submit",e=>{e.preventDefault();send(input.value);});
+  input.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send(input.value);} });
+  input.addEventListener("input",grow);
+  function setSound(v){ sound=v; soundBtn.setAttribute("aria-pressed",v); soundBtn.textContent=v?"🔊":"🔇"; localStorage.setItem("gramotey.sound",v?"on":"off"); if(!v&&window.speechSynthesis) speechSynthesis.cancel(); }
+  soundBtn.onclick=()=>setSound(!sound); setSound(sound);
+  document.getElementById("chatClear").onclick=()=>{ window.GRAMOTEY_AI&&GRAMOTEY_AI.reset&&GRAMOTEY_AI.reset(); welcome(); };
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR) micBtn.style.display="none";
+  micBtn.onclick=()=>{
+    if(micBtn.classList.contains("on")) return;
+    if(window.speechSynthesis) speechSynthesis.cancel();
+    const rec=new SR(); rec.lang="ru-RU"; rec.interimResults=true;
+    micBtn.classList.add("on");
+    rec.onresult=e=>{ input.value=[...e.results].map(r=>r[0].transcript).join(""); grow(); if(e.results[e.results.length-1].isFinal) send(input.value); };
+    rec.onend=rec.onerror=()=>micBtn.classList.remove("on");
+    try{rec.start();}catch(e){micBtn.classList.remove("on");}
+  };
+  welcome();
+  return {send};
+})();
+document.querySelectorAll(".chip").forEach(b=>{ const t=b.getAttribute("onclick").match(/handle\('(.+?)'\)/)[1]; b.removeAttribute("onclick"); b.onclick=()=>{ document.getElementById("chat").scrollIntoView({behavior:"smooth",block:"center"}); Chat.send(t); }; });
 </script>
+<script src="config.js"></script>
+<script src="ai.js"></script>
 <script src="assistant.js"></script>
+<script>{ const svg=document.querySelector(".gr-body"); if(svg){ const c=svg.cloneNode(true); c.removeAttribute("class"); c.setAttribute("viewBox","22 8 68 68"); document.querySelector(".chat-ava").appendChild(c); } }</script>
 </body>
 </html>
