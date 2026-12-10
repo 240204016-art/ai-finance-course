@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Методист ИИ — открытый урок русского языка и литературы</title>
+<meta name="description" content="ИИ-помощник учителя русского языка и литературы в казахской школе: концепции открытого урока, КСП, задания с дескрипторами, сценарий, презентация, визуал и экспорт в Word.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Golos+Text:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=202612081800">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button class="icon only-m" id="navToggle" aria-label="Оглавление">☰</button>
+    <a class="brand" href="./" aria-label="Методист ИИ — на главную" title="На главную">
+      <span class="mono-mark">М</span>
+      <span class="bt"><b>Методист<i>·ИИ</i></b><small>кабинет открытого урока</small></span>
+    </a>
+    <div class="doc">
+      <span class="doc-k">урок:</span> <span id="docTitle">—</span>
+      <span id="demoBadge" class="badge" hidden>демо</span>
+    </div>
+    <nav class="actions">
+      <button class="btn ghost" id="btnProjects">Мои уроки</button>
+      <button class="icon" id="btnSettings" aria-label="Настройки Gemini">⚙</button>
+      <button class="btn primary only-m" id="chatToggle">✎ Чат</button>
+    </nav>
+  </header>
+
+  <aside class="toc" id="toc">
+    <p class="toc-h">Оглавление</p>
+    <div id="chapters"></div>
+    <p class="disclaimer">Материалы создаёт ИИ (Google Gemini). Учитель обязательно проверяет факты, цитаты и коды целей перед уроком. Не вводите имена и личные данные учеников.</p>
+  </aside>
+
+  <main class="main" id="main"><div id="view" class="view"></div></main>
+
+  <aside class="margin" id="chat">
+    <header class="m-head"><h2>На полях</h2><small>чат с ИИ-методистом: правки и вопросы</small><button class="icon only-m" id="chatClose" aria-label="Закрыть">✕</button></header>
+    <div class="log" id="chatLog" aria-live="polite"></div>
+    <div class="quick" id="quick"></div>
+    <form id="chatForm" class="cform">
+      <textarea id="chatInput" rows="3" placeholder="Например: «сократи первый этап до 3 минут и добавь приём „Светофор“»"></textarea>
+      <button class="btn primary" id="chatSend" type="submit">Отправить</button>
+    </form>
+  </aside>
+</div>
+
+<dialog id="settings" class="dlg">
+  <form method="dialog">
+    <h2>Настройки ИИ</h2>
+    <p class="muted">Ключ хранится только в этом браузере и отправляется только в Google. Получить бесплатный ключ: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio → Get API key</a>.</p>
+    <p id="proxyInfo" class="okbox" hidden>✓ Сайт подключён к общему ключу — вводить свой ключ не нужно. Просто пользуйтесь.</p>
+    <label id="keyLabel">API-ключ Gemini<input id="setKey" type="password" autocomplete="off" placeholder="AIza…"></label>
+    <button type="button" class="btn ghost sm" id="btnCheck">Проверить ключ и загрузить список моделей</button>
+    <p id="setStatus" class="status-line"></p>
+    <details class="altai"><summary>Резервный ИИ, если Gemini перегружен</summary>
+      <p class="muted">Если Gemini не отвечает или исчерпан дневной лимит, сайт сам переключается на бесплатные модели OpenRouter, а картинки рисует Pollinations.ai. <span id="altInfo"></span></p>
+      <label>Свой ключ OpenRouter (необязательно)<input id="setOr" type="password" autocomplete="off" placeholder="sk-or-…"></label>
+    </details>
+    <label id="codeWrap" hidden>Код доступа к сайту (если выдан)<input id="setCode" autocomplete="off"></label>
+    <datalist id="modelList"></datalist>
+    <label>Модель для текста<input id="setText" list="modelList" placeholder="gemini-3.5-flash-lite"></label>
+    <label>Модель для изображений<input id="setImage" list="modelList" placeholder="gemini-2.5-flash-image"></label>
+    <div class="dlg-foot"><button type="button" class="btn ghost" data-close>Отмена</button><button class="btn primary" id="setSave">Сохранить</button></div>
+  </form>
+</dialog>
+
+<dialog id="projects" class="dlg">
+  <h2>Мои уроки</h2>
+  <p class="muted">Уроки сохраняются автоматически в этом браузере.</p>
+  <ul id="projList" class="plist"></ul>
+  <div class="dlg-foot"><button class="btn ghost" id="btnDemo">Открыть демо-урок</button><button class="btn primary" id="btnNew">+ Новый урок</button><button class="btn ghost" data-close>Закрыть</button></div>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="vendor/docx.iife.js?v=202612081800"></script>
+<script src="config.js?v=202612081800"></script>
+<script src="js/gemini.js?v=202612081800"></script>
+<script src="js/prompts.js?v=202612081800"></script>
+<script src="js/store.js?v=202612081800"></script>
+<script src="js/sample.js?v=202612081800"></script>
+<script src="vendor/pptxgen.bundle.js?v=202612081800"></script>
+<script src="js/pptx-export.js?v=202612081800"></script>
+<script src="js/docx-export.js?v=202612081800"></script>
+<script src="js/app.js?v=202612081800"></script>
+</body>
+</html>

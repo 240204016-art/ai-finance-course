@@ -690,7 +690,12 @@
     let p = null;
     try { if (last) p = await Store.get(last); } catch (e) { /* IndexedDB жоқ */ }
     project = p || blank();
+    // Басты беттен: app.html#demo — демо-сабақ, app.html#new — жаңа сабақ
+    const h = location.hash; if (h) history.replaceState(null, '', location.pathname);
+    if (h === '#demo') { project = Object.assign(blank(), SAMPLE_PROJECT()); current = 'ksp'; save(); }
+    else if (h === '#new') { project = blank(); current = 'passport'; save(); }
     render(); updateKeyBadge();
+    if (h === '#demo') toast('Открыт демо-урок');
     if (!Gemini.mode()) setTimeout(() => toast('Чтобы ИИ заработал, вставьте ключ Gemini в «Настройках» (значок ⚙). Посмотреть пример — «Уроки» → «Демо-урок».'), 600);
   }
 
