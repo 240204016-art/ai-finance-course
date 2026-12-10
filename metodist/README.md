@@ -39,6 +39,9 @@ Gemini тәуліктік лимиті біткен соң, бір сағат б
 
 ## Архитектура
 
+- `index.html` + `home.css` — басты бет (жоба туралы, «Создать урок» → `app.html#new`, «Демо» → `app.html#demo`).
+- `app.html` — көмекшінің өзі.
+
 Сервері жоқ статикалық бет, GitHub Pages-та тұрады.
 
 - `js/gemini.js` — Gemini API-ге браузерден сұраныс жібереді (`generateContent`). Мәтін JSON түрінде, суреттер `responseModalities: IMAGE` арқылы келеді.
