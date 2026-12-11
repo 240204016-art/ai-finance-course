@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ULY DALA AI</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
 <meta name="claude:search" content="ULY DALA AI — қазақтың 10 ұлттық ойынын (тоғызқұмалақ, асық ату, көкпар, ләңгі, қыз қуу, теңге ілу, жамбы ату, арқан тартыс, соқыр теке, бестас) үйрететін және ЖИ-қарсыласпен жарыстыратын веб-сайт. Басты бетте ойындардың фотосуреттері мен сипаттамасы, әр ойында тарихы мен ережесі бар, ЖИ-Тәлімгер чат-боты ережені түсіндіріп, кеңес береді. Қою көк фондағы неон мен алтын ою-өрнекті «кибер-этно» стилі.">
 <style>
 /* VOICE  occasion: a festive arcade for young people, rooted in steppe tradition
@@ -283,7 +284,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 .top{padding-inline:max(3vw,14px)}
 .top .wrap{padding-block:8px 6px;gap:8px 14px}
 .logo b{font-size:20px}
-.logo svg{width:34px;height:34px}
+.logo svg,.logo .lmark{width:38px;height:38px;border-radius:50%;filter:drop-shadow(0 0 6px rgba(6,182,212,.45))}
 .tabs{gap:4px;padding-bottom:2px}
 .tab{padding:5px 11px;min-height:34px;font-size:14px}
 .rating,.top .btn,.top .icon{min-height:38px}
@@ -355,7 +356,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="ULY DALA AI басты бет">
-      <svg width="40" height="40" viewBox="0 0 48 48" style="color:var(--gold);filter:drop-shadow(0 0 6px rgba(245,158,11,.7))"><use href="#horn"/></svg>
+      <img class="lmark" src="img/logo-mark.png" width="40" height="40" alt="">
       <b><span>ULY</span> DALA <i>AI</i></b>
     </a>
     <nav class="tabs" role="tablist" aria-label="Ойындар">
@@ -392,7 +393,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
         <p>Тоғызқұмалақ пен асықтан бастап көкпар мен қыз қууға дейін. Әр ойында ЖИ-қарсылас бар, ал ЖИ-Тәлімгер ережені түсіндіріп, тарихын айтып, ойын барысында нақты кеңес береді. Тіркелу мен орнату қажет емес.</p>
         <div class="acts"><button class="btn gold" id="homePlay">Ойынды таңдау</button><button class="btn cyan" id="homeAsk">ЖИ-Тәлімгерге сұрақ қою</button></div>
       </div>
-      <div class="collage"><figure><img src="img/kokpar.jpg" alt="Көкпар тартып жатқан шабандоздар" width="800" height="600"><figcaption>Көкпар</figcaption></figure><figure><img src="img/kyzkuu.jpg" alt="Қыз қуу ойыны" width="900" height="681"><figcaption>Қыз қуу</figcaption></figure><figure><img src="img/togyz.jpg" alt="Мұхтар Әуезовтің тоғызқұмалақ тақтасы, XX ғасыр басы" width="900" height="446"><figcaption>Тоғызқұмалақ</figcaption></figure></div>
+      <div class="collage"><figure><img src="img/kokpar.jpg" alt="Даладағы көкпар" width="1000" height="562"><figcaption>Көкпар</figcaption></figure><figure><img src="img/kyzkuu.jpg" alt="Қыз қуу: қыз бен жігіт ат үстінде" width="1000" height="562"><figcaption>Қыз қуу</figcaption></figure><figure><img src="img/togyz.jpg" alt="Киіз үйде тоғызқұмалақ ойнап отырған екі ер адам" width="1000" height="750"><figcaption>Тоғызқұмалақ</figcaption></figure></div>
     </div>
     <div class="stats">
       <div class="stat"><b>10</b><span>ұлттық ойын</span></div>
@@ -407,7 +408,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
           <span class="bd"><span class="cat">Зияткерлік ойын</span><b>Тоғызқұмалақ</b><span class="sd">Логикалық спарринг: Minimax алгоритмімен ойлайтын бот</span><span class="mt"><span>2 ойыншы</span><span class="go">Ойнау →</span></span></span>
         </button>
         <button class="gc" data-game="asyk" data-cat="Ептілік ойыны">
-          <span class="pic"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5"><circle cx="30" cy="24" r="15" stroke="#06B6D4" stroke-dasharray="4 4"/><ellipse cx="30" cy="20" rx="5" ry="3.5" fill="#10B981"/><ellipse cx="33" cy="29" rx="5" ry="3.5" fill="#EC4899"/><ellipse cx="9" cy="24" rx="6.5" ry="4.5" fill="#F59E0B"/><path d="M16 24h6" stroke="#F59E0B" stroke-dasharray="2 3"/></svg></span>
+          <span class="pic"><img src="img/asyk.jpg" alt="" loading="lazy"></span>
           <span class="bd"><span class="cat">Ептілік ойыны</span><b>Асық ату</b><span class="sd">Физикалық симулятор: тартып ат, көмбеден шығар</span><span class="mt"><span>2 және одан көп</span><span class="go">Ойнау →</span></span></span>
         </button>
         <button class="gc" data-game="kokpar" data-cat="Ат үстіндегі ойын">
@@ -415,7 +416,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
           <span class="bd"><span class="cat">Ат үстіндегі ойын</span><b>Көкпар</b><span class="sd">Командалық аркада: 3×3 шабандоз, 90 секунд</span><span class="mt"><span>2 команда</span><span class="go">Ойнау →</span></span></span>
         </button>
         <button class="gc" data-game="lengi" data-cat="Ептілік ойыны">
-          <span class="pic"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5" stroke-linecap="round"><g stroke="#fde68a"><path d="M24 26 L24 8"/><path d="M24 26 L16 10"/><path d="M24 26 L32 10"/><path d="M24 26 L11 15"/><path d="M24 26 L37 15"/></g><ellipse cx="24" cy="28" rx="7" ry="3.5" fill="#94a3b8"/><path d="M10 44 C16 38 22 38 26 42" stroke="#06B6D4"/></svg></span>
+          <span class="pic"><img src="img/lengi.jpg" alt="" loading="lazy"></span>
           <span class="bd"><span class="cat">Ептілік ойыны</span><b>Ләңгі</b><span class="sd">Ләңгіні жерге түсірмей тебу: болжайтын ЖИ-қарсылас</span><span class="mt"><span>1 және одан көп</span><span class="go">Ойнау →</span></span></span>
         </button>
         <button class="gc" data-game="kyzkuu" data-cat="Ат үстіндегі ойын">
@@ -423,7 +424,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
           <span class="bd"><span class="cat">Ат үстіндегі ойын</span><b>Қыз қуу</b><span class="sd">Ат жарысы: аттың күшін бөлетін ЖИ шабандоз</span><span class="mt"><span>Жігіт пен қыз</span><span class="go">Ойнау →</span></span></span>
         </button>
         <button class="gc" data-game="tenge" data-cat="Ат үстіндегі ойын">
-          <span class="pic"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M4 38 H44" stroke="#10B981"/><ellipse cx="30" cy="35" rx="6" ry="3.5" fill="#dc2626"/><circle cx="30" cy="33" r="1.6" fill="#fde68a"/><path d="M12 12 C16 20 22 28 28 32" stroke="#06B6D4"/><circle cx="12" cy="10" r="4" fill="#06B6D4"/></svg></span>
+          <span class="pic"><img src="img/tenge.jpg" alt="" loading="lazy"></span>
           <span class="bd"><span class="cat">Ат үстіндегі ойын</span><b>Теңге ілу</b><span class="sd">Шауып келе жатып жерден теңге алу: уақытты сезіну</span><span class="mt"><span>Жеке шабандоздар</span><span class="go">Ойнау →</span></span></span>
         </button>
         <button class="gc" data-game="jamby" data-cat="Мергендік ойыны">
@@ -431,15 +432,15 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
           <span class="bd"><span class="cat">Мергендік ойыны</span><b>Жамбы ату</b><span class="sd">Садақ ату: желді ескеретін модельдеу ЖИ</span><span class="mt"><span>Жеке мергендер</span><span class="go">Ойнау →</span></span></span>
         </button>
         <button class="gc" data-game="arkan" data-cat="Күш ойыны">
-          <span class="pic"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M4 26 H44" stroke="#d6b07a" stroke-width="3"/><path d="M24 26 L21 32 H27 Z" fill="#e11d48" stroke="none"/><circle cx="9" cy="16" r="4" fill="#06B6D4"/><circle cx="39" cy="16" r="4" fill="#F59E0B"/><path d="M24 8 V44" stroke="#E6EDF7" stroke-dasharray="2 3"/></svg></span>
+          <span class="pic"><img src="img/arkan.jpg" alt="" loading="lazy"></span>
           <span class="bd"><span class="cat">Күш ойыны</span><b>Арқан тартыс</b><span class="sd">Командалық күш пен ырғақ: бейімделетін ЖИ-команда</span><span class="mt"><span>2 команда</span><span class="go">Ойнау →</span></span></span>
         </button>
         <button class="gc" data-game="soqyr" data-cat="Балалар ойыны">
-          <span class="pic"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5"><circle cx="24" cy="24" r="18" stroke="#F59E0B" stroke-dasharray="3 4"/><circle cx="24" cy="24" r="7" fill="#06B6D4"/><rect x="16" y="21" width="16" height="4" fill="#e11d48"/><circle cx="9" cy="14" r="3" fill="#EC4899"/><circle cx="39" cy="34" r="3" fill="#10B981"/></svg></span>
+          <span class="pic"><img src="img/soqyr.jpg" alt="" loading="lazy"></span>
           <span class="bd"><span class="cat">Балалар ойыны</span><b>Соқыр теке</b><span class="sd">Көзді байлап, дыбыспен іздеу: есту арқылы ойлайтын ЖИ</span><span class="mt"><span>5 және одан көп</span><span class="go">Ойнау →</span></span></span>
         </button>
         <button class="gc" data-game="bestas" data-cat="Ептілік ойыны">
-          <span class="pic"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5"><ellipse cx="24" cy="10" rx="4.5" ry="3.5" fill="#F59E0B"/><path d="M24 15 V22" stroke="#F59E0B" stroke-dasharray="2 2"/><g fill="#cbd5e1"><ellipse cx="10" cy="34" rx="4.5" ry="3.5"/><ellipse cx="20" cy="38" rx="4.5" ry="3.5"/><ellipse cx="30" cy="33" rx="4.5" ry="3.5"/><ellipse cx="39" cy="38" rx="4.5" ry="3.5"/></g></svg></span>
+          <span class="pic"><img src="img/bestas.jpg" alt="" loading="lazy"></span>
           <span class="bd"><span class="cat">Ептілік ойыны</span><b>Бестас</b><span class="sd">Тас лақтырып, тас теру: шапшаңдық сайысы</span><span class="mt"><span>2 және одан көп</span><span class="go">Ойнау →</span></span></span>
         </button>
     </div>
@@ -469,7 +470,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     <div class="legend"><span><b style="color:var(--em)">Т</b> — тұздық</span><span>82 құмалақ жинаған жеңеді</span><span>Жұп сан — ұту, 3 құмалақ — тұздық</span></div>
 
     <article class="about" aria-label="Тоғызқұмалақ туралы">
-      <figure class="aphoto"><img src="img/togyz.jpg" alt="Мұхтар Әуезовтің тоғызқұмалақ тақтасы, XX ғасыр басы" loading="lazy" width="900" height="446"><figcaption>Мұхтар Әуезовтің тоғызқұмалақ тақтасы, XX ғасыр басы. Фото: <a href="https://commons.wikimedia.org/wiki/File:%D0%98%D0%B3%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B4%D0%BE%D1%81%D0%BA%D0%B0_%D0%B4%D0%BB%D1%8F_%D1%82%D0%BE%D0%B3%D1%8B%D0%B7%D0%BA%D1%83%D0%BC%D0%B0%D0%BB%D0%B0%D0%BA%D0%B0_%D0%9C%D1%83%D1%85%D1%82%D0%B0%D1%80%D0%B0_%D0%90%D1%83%D0%B5%D0%B7%D0%B0._%D0%9D%D0%B0%D1%87%D0%B0%D0%BB%D0%BE_XX_%D0%B2%D0%B5%D0%BA%D0%B0.jpg" target="_blank" rel="noopener">Bekbal, Wikimedia Commons, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="aphoto"><img src="img/togyz.jpg" alt="Киіз үйде тоғызқұмалақ ойнап отырған екі ер адам" loading="lazy" width="1000" height="750"><figcaption>Киіз үйде тоғызқұмалақ ойнап отырған екі ер адам. Сурет ЖИ көмегімен жасалды.</figcaption></figure>
       <div class="atext">
         <h3>Тоғызқұмалақ туралы <span class="cat">Зияткерлік ойын</span></h3>
         <p>Тоғызқұмалақ — қазақ, қырғыз сияқты түркі халықтарына ортақ ежелгі логикалық ойын. Атауы тақтаның құрылысынан шыққан: әр ойыншыда 9 отау, әрқайсысында басында 9 құмалақтан. Көшпелілер оны тақтасыз да ойнаған: жерге шұңқыр қазып, құмалақ орнына тас немесе қой құмалағын пайдаланған. Бүгінде тоғызқұмалақ — ресми спорт түрі, республикалық және халықаралық жарыстары өтеді.</p>
@@ -510,7 +511,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     <div class="legend"><span>Тарту ұзындығы = күш</span><span>Пунктир — бағыт пен шамамен жететін жер</span><span>Алшы — ×2, Тәйкі — +1 бонус, Бүк/Шік — қалыпты</span></div>
 
     <article class="about" aria-label="Асық ату туралы">
-      <figure class="aphoto illus"><div class="ill"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5"><circle cx="30" cy="24" r="15" stroke="#06B6D4" stroke-dasharray="4 4"/><ellipse cx="30" cy="20" rx="5" ry="3.5" fill="#10B981"/><ellipse cx="33" cy="29" rx="5" ry="3.5" fill="#EC4899"/><ellipse cx="9" cy="24" rx="6.5" ry="4.5" fill="#F59E0B"/><path d="M16 24h6" stroke="#F59E0B" stroke-dasharray="2 3"/></svg></div><figcaption>Асық ату: сайттағы иллюстрация</figcaption></figure>
+      <figure class="aphoto"><img src="img/asyk.jpg" alt="Ауыл балалары асық атып жатыр" loading="lazy" width="1000" height="562"><figcaption>Ауыл балалары асық атып жатыр. Сурет ЖИ көмегімен жасалды.</figcaption></figure>
       <div class="atext">
         <h3>Асық ату туралы <span class="cat">Ептілік ойыны</span></h3>
         <p>Асық — қойдың тобық сүйегі. Асық ату қазақ балаларының ең көп тараған ойындарының бірі болған. Әр бала өз сақасын (ату асығын) ерекше күтіп, кейде ішіне қорғасын құйып ауырлатқан. Асықтың төрт жағының өз атауы бар: алшы, тәйкі, бүк, шік. «Алшысынан түсті» деген сөз тіркесі осы ойыннан шыққан.</p>
@@ -552,7 +553,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     <div class="legend"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> — жүру</span><span><kbd>Space</kbd> — серкені тарту</span><span>Сіздің мақсат — оң жақтағы көк қазандық</span></div>
 
     <article class="about" aria-label="Көкпар туралы">
-      <figure class="aphoto"><img src="img/kokpar.jpg" alt="Көкпар тартып жатқан шабандоздар" loading="lazy" width="800" height="600"><figcaption>Көкпар тартып жатқан шабандоздар. Фото: <a href="https://commons.wikimedia.org/wiki/File:Kokpar2.jpg" target="_blank" rel="noopener">McKay Johnson, Wikimedia Commons (қоғамдық игілік)</a></figcaption></figure>
+      <figure class="aphoto"><img src="img/kokpar.jpg" alt="Даладағы көкпар" loading="lazy" width="1000" height="562"><figcaption>Даладағы көкпар. Сурет ЖИ көмегімен жасалды.</figcaption></figure>
       <div class="atext">
         <h3>Көкпар туралы <span class="cat">Ат үстіндегі ойын</span></h3>
         <p>Көкпар (көкбөрі, ұлақ тартыс) — Орталық Азия көшпелілерінің ежелгі ат спорты. Шабандоздар серкені (ешкі ұшасын) бір-бірінен тартып алып, қазандыққа жеткізуге тырысады. Ойын ер жігіттің батылдығын, күшін, ат үстіндегі шеберлігі мен командалық бірлігін сынаған. Бүгінде көкпар ресми ұлттық спорт түрі, Дүниежүзілік көшпенділер ойындарының бағдарламасына кіреді.</p>
@@ -594,7 +595,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     <div class="legend"><span><kbd>Space</kbd> / басу — тебу</span><span><kbd>←</kbd><kbd>→</kbd> немесе тышқан — аяқты жылжыту</span><span>Жасыл жолақ — тебуге ең жақсы биіктік</span></div>
 
     <article class="about" aria-label="Ләңгі туралы">
-      <figure class="aphoto illus"><div class="ill"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5" stroke-linecap="round"><g stroke="#fde68a"><path d="M24 26 L24 8"/><path d="M24 26 L16 10"/><path d="M24 26 L32 10"/><path d="M24 26 L11 15"/><path d="M24 26 L37 15"/></g><ellipse cx="24" cy="28" rx="7" ry="3.5" fill="#94a3b8"/><path d="M10 44 C16 38 22 38 26 42" stroke="#06B6D4"/></svg></div><figcaption>Ләңгі: сайттағы иллюстрация</figcaption></figure>
+      <figure class="aphoto"><img src="img/lengi.jpg" alt="Бала ләңгі теуіп жатыр" loading="lazy" width="1000" height="562"><figcaption>Бала ләңгі теуіп жатыр. Сурет ЖИ көмегімен жасалды.</figcaption></figure>
       <div class="atext">
         <h3>Ләңгі туралы <span class="cat">Ептілік ойыны</span></h3>
         <p>Ләңгі — түбіне жалпақ қорғасын (немесе ауыр зат) тігілген жүн не тері шашақ. Оны аяқтың ішкі жағымен жерге түсірмей тебеді, кім көп тепсе — сол жеңеді. Ләңгі көбіне ұл балалардың ойыны болған, оны қыста да, жазда да ойнаған. Жүн шашақ ауада баяу түседі, сондықтан ләңгіні тебу ырғақ пен дәлдікті талап етеді.</p>
@@ -636,7 +637,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     <div class="legend"><span><kbd>Space</kbd> — қамшы</span><span><kbd>↑</kbd> — секіру</span><span>Телефонда: экранның жоғарғы жағы — секіру, төменгі жағы — қамшы</span></div>
 
     <article class="about" aria-label="Қыз қуу туралы">
-      <figure class="aphoto"><img src="img/kyzkuu.jpg" alt="Қыз қуу ойыны" loading="lazy" width="900" height="681"><figcaption>Қыз қуу ойыны. Фото: <a href="https://commons.wikimedia.org/wiki/File:Catchthegirl.JPG" target="_blank" rel="noopener">SSGT Jeremy T. Lock, USAF, Wikimedia Commons (қоғамдық игілік)</a></figcaption></figure>
+      <figure class="aphoto"><img src="img/kyzkuu.jpg" alt="Қыз қуу: қыз бен жігіт ат үстінде" loading="lazy" width="1000" height="562"><figcaption>Қыз қуу: қыз бен жігіт ат үстінде. Сурет ЖИ көмегімен жасалды.</figcaption></figure>
       <div class="atext">
         <h3>Қыз қуу туралы <span class="cat">Ат үстіндегі ойын</span></h3>
         <p>Қыз қуу — той-мерекеде ойналатын көңілді ат ойыны. Қыз біраз алға шығып шабады, жігіт оны мәреге дейін қуып жетуі керек. Қуып жетсе, жігіт жеңіске жетеді. Қайтарда рөл ауысады: енді қыз жігітті қуып, қолындағы қамшымен «жазалайды». Ойын жастардың ат үстіндегі шеберлігін, батылдығы мен әзілін көрсеткен. Қыз қуу бүгінде Дүниежүзілік көшпенділер ойындарында да өтеді.</p>
@@ -678,7 +679,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     <div class="legend"><span><kbd>Space</kbd> / басып тұру — еңкею</span><span>Сары белгі — еңкейетін сәт</span><span>Ұзақ еңкейсеңіз, құлайсыз</span></div>
 
     <article class="about" aria-label="Теңге ілу туралы">
-      <figure class="aphoto illus"><div class="ill"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M4 38 H44" stroke="#10B981"/><ellipse cx="30" cy="35" rx="6" ry="3.5" fill="#dc2626"/><circle cx="30" cy="33" r="1.6" fill="#fde68a"/><path d="M12 12 C16 20 22 28 28 32" stroke="#06B6D4"/><circle cx="12" cy="10" r="4" fill="#06B6D4"/></svg></div><figcaption>Теңге ілу: сайттағы иллюстрация</figcaption></figure>
+      <figure class="aphoto"><img src="img/tenge.jpg" alt="Шабандоз аттан еңкейіп теңге іліп жатыр" loading="lazy" width="1000" height="562"><figcaption>Шабандоз аттан еңкейіп теңге іліп жатыр. Сурет ЖИ көмегімен жасалды.</figcaption></figure>
       <div class="atext">
         <h3>Теңге ілу туралы <span class="cat">Ат үстіндегі ойын</span></h3>
         <p>Теңге ілу (теңге алу) — шабандоздың ептілігін сынайтын ат ойыны. Жерге бірнеше теңге не орамалға түйілген ақша қойылады. Шабандоз атын шаптырып келе жатып, ат үстінен еңкейіп, теңгені жерден іліп алуы керек. Кім көп теңге алса, сол жеңеді. Ойын ат үстінде тепе-теңдік сақтауды және дәл сәтті таңдауды үйреткен.</p>
@@ -720,7 +721,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     <div class="legend"><span>Тышқан — көздеу</span><span>Басып тұру — күш</span><span>Жел жебені бұрады</span></div>
 
     <article class="about" aria-label="Жамбы ату туралы">
-      <figure class="aphoto"><img src="img/jamby.jpg" alt="Ұлттық киімдегі садақшы қыздар" loading="lazy" width="900" height="506"><figcaption>Ұлттық киімдегі садақшы қыздар. Фото: <a href="https://commons.wikimedia.org/wiki/File:Kazakh_archer_girls.jpg" target="_blank" rel="noopener">Қазақстан Премьер-Министрінің сайты, Wikimedia Commons, CC BY 4.0</a></figcaption></figure>
+      <figure class="aphoto"><img src="img/jamby.jpg" alt="Ат үстінен жамбы атып келе жатқан мерген" loading="lazy" width="1000" height="562"><figcaption>Ат үстінен жамбы атып келе жатқан мерген. Сурет ЖИ көмегімен жасалды.</figcaption></figure>
       <div class="atext">
         <h3>Жамбы ату туралы <span class="cat">Мергендік ойыны</span></h3>
         <p>Жамбы — күмістен құйылған құйма, ертеде ақша қызметін атқарған. Жамбы ату — мергендер сайысы: биік ағашқа жіппен жамбы ілінеді, шабандоздар шауып келе жатып садақпен атады. Жіпті үзіп, жамбыны түсірген мерген сыйлықты алған. Бұл ойын жауынгерлердің ат үстінде садақ ату шеберлігін шыңдаған.</p>
@@ -762,7 +763,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     <div class="legend"><span><kbd>Space</kbd> / басу — тарту</span><span>Жасыл шеңбер — дәл ырғақ</span><span>Сары жолақ — күшіңіз</span></div>
 
     <article class="about" aria-label="Арқан тартыс туралы">
-      <figure class="aphoto illus"><div class="ill"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M4 26 H44" stroke="#d6b07a" stroke-width="3"/><path d="M24 26 L21 32 H27 Z" fill="#e11d48" stroke="none"/><circle cx="9" cy="16" r="4" fill="#06B6D4"/><circle cx="39" cy="16" r="4" fill="#F59E0B"/><path d="M24 8 V44" stroke="#E6EDF7" stroke-dasharray="2 3"/></svg></div><figcaption>Арқан тартыс: сайттағы иллюстрация</figcaption></figure>
+      <figure class="aphoto"><img src="img/arkan.jpg" alt="Наурыздағы арқан тартыс" loading="lazy" width="1000" height="562"><figcaption>Наурыздағы арқан тартыс. Сурет ЖИ көмегімен жасалды.</figcaption></figure>
       <div class="atext">
         <h3>Арқан тартыс туралы <span class="cat">Күш ойыны</span></h3>
         <p>Арқан тартыс — екі команда арқанның екі ұшынан ұстап, бір-бірін өз жағына тартатын ойын. Арқанның ортасына белгі байланады, ал жерге шекара сызылады. Белгіні өз жағына өткізген команда жеңеді. Мереке-тойларда, Наурызда жиі ойналады. Мұнда жеке күштен бөлек, команданың бірге, бір ырғақпен тартуы шешеді.</p>
@@ -804,7 +805,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     <div class="legend"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / басып тұру — жүру</span><span>Сары толқын — «Теке!» деген дауыс</span><span>Құлаққапта дыбыс бағыты естіледі</span></div>
 
     <article class="about" aria-label="Соқыр теке туралы">
-      <figure class="aphoto illus"><div class="ill"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5"><circle cx="24" cy="24" r="18" stroke="#F59E0B" stroke-dasharray="3 4"/><circle cx="24" cy="24" r="7" fill="#06B6D4"/><rect x="16" y="21" width="16" height="4" fill="#e11d48"/><circle cx="9" cy="14" r="3" fill="#EC4899"/><circle cx="39" cy="34" r="3" fill="#10B981"/></svg></div><figcaption>Соқыр теке: сайттағы иллюстрация</figcaption></figure>
+      <figure class="aphoto"><img src="img/soqyr.jpg" alt="Көзі байланған бала соқыр теке ойнап жүр" loading="lazy" width="1000" height="562"><figcaption>Көзі байланған бала соқыр теке ойнап жүр. Сурет ЖИ көмегімен жасалды.</figcaption></figure>
       <div class="atext">
         <h3>Соқыр теке туралы <span class="cat">Балалар ойыны</span></h3>
         <p>Соқыр теке — балалардың қозғалмалы ойыны. Бір ойыншының көзін орамалмен байлайды, ол «соқыр теке» болады. Қалғандары шеңбер ішінде жүріп, дауыстап, оны мазақтайды. Теке дыбысқа қарап біреуді ұстауы керек, кейде ұстаған адамының кім екенін сипап табуы керек. Ұсталған ойыншы келесі теке болады.</p>
@@ -846,7 +847,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     <div class="legend"><span><kbd>Space</kbd> / басу — лақтыру және қағып алу</span><span>Жердегі тасты басу — теру</span><span>Жасыл шеңбер — қағып алатын сәт</span></div>
 
     <article class="about" aria-label="Бестас туралы">
-      <figure class="aphoto illus"><div class="ill"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.5"><ellipse cx="24" cy="10" rx="4.5" ry="3.5" fill="#F59E0B"/><path d="M24 15 V22" stroke="#F59E0B" stroke-dasharray="2 2"/><g fill="#cbd5e1"><ellipse cx="10" cy="34" rx="4.5" ry="3.5"/><ellipse cx="20" cy="38" rx="4.5" ry="3.5"/><ellipse cx="30" cy="33" rx="4.5" ry="3.5"/><ellipse cx="39" cy="38" rx="4.5" ry="3.5"/></g></svg></div><figcaption>Бестас: сайттағы иллюстрация</figcaption></figure>
+      <figure class="aphoto"><img src="img/bestas.jpg" alt="Киіз үйде бестас ойнап отырған қыздар" loading="lazy" width="1000" height="750"><figcaption>Киіз үйде бестас ойнап отырған қыздар. Сурет ЖИ көмегімен жасалды.</figcaption></figure>
       <div class="atext">
         <h3>Бестас туралы <span class="cat">Ептілік ойыны</span></h3>
         <p>Бестас — бес кішкентай дөңгелек таспен ойналатын ойын, көбіне қыз балалар ойнаған. Бір тасты жоғары лақтырып, ол түскенше жердегі тастарды теріп, лақтырған тасты қағып алу керек. Ойын бірнеше кезеңнен тұрады: тастарды біреуден, екеуден, үшеуден, сосын бәрін бірден теру. Бестас қол мен көздің үйлесімін, шапшаңдықты дамытады.</p>
@@ -859,7 +860,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   </div>
 </section>
 </main>
-<footer class="band foot"><div class="wrap">ULY DALA AI: ұлттық ойындарды ЖИ көмегімен цифрландыру жобасы. Барлық ойын мен ЖИ браузерде жұмыс істейді, деректер тек осы құрылғыда сақталады.<br>Фотосуреттер Wikimedia Commons-тан, ашық лицензиямен: Көкпар: <a href="https://commons.wikimedia.org/wiki/File:Kokpar2.jpg" target="_blank" rel="noopener">McKay Johnson, Wikimedia Commons (қоғамдық игілік)</a> · Қыз қуу: <a href="https://commons.wikimedia.org/wiki/File:Catchthegirl.JPG" target="_blank" rel="noopener">SSGT Jeremy T. Lock, USAF, Wikimedia Commons (қоғамдық игілік)</a> · Тоғызқұмалақ: <a href="https://commons.wikimedia.org/wiki/File:%D0%98%D0%B3%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B4%D0%BE%D1%81%D0%BA%D0%B0_%D0%B4%D0%BB%D1%8F_%D1%82%D0%BE%D0%B3%D1%8B%D0%B7%D0%BA%D1%83%D0%BC%D0%B0%D0%BB%D0%B0%D0%BA%D0%B0_%D0%9C%D1%83%D1%85%D1%82%D0%B0%D1%80%D0%B0_%D0%90%D1%83%D0%B5%D0%B7%D0%B0._%D0%9D%D0%B0%D1%87%D0%B0%D0%BB%D0%BE_XX_%D0%B2%D0%B5%D0%BA%D0%B0.jpg" target="_blank" rel="noopener">Bekbal, Wikimedia Commons, CC BY-SA 4.0</a> · Жамбы ату: <a href="https://commons.wikimedia.org/wiki/File:Kazakh_archer_girls.jpg" target="_blank" rel="noopener">Қазақстан Премьер-Министрінің сайты, Wikimedia Commons, CC BY 4.0</a>.</div></footer>
+<footer class="band foot"><div class="wrap">ULY DALA AI: ұлттық ойындарды ЖИ көмегімен цифрландыру жобасы. Барлық ойын мен ЖИ браузерде жұмыс істейді, деректер тек осы құрылғыда сақталады. Ойын суреттері мен логотип ЖИ көмегімен жасалды.</div></footer>
 </div>
 
 <!-- ================= ЖИ-ТӘЛІМГЕР ================= -->
@@ -3500,16 +3501,16 @@ const Chat = {
     const img = new Image();
     img.alt = GAME_NAMES[g] + ': ЖИ салған сурет';
     let done = false;
-    const fail = () => { if (done) return; done = true; box.className = 'ph'; box.innerHTML = this.illus(g); cap.textContent = 'ЖИ-сурет сервисі қазір жауап бермеді (интернет керек). Орнына сайттағы иллюстрация.'; };
+    const fail = () => { if (done) return; done = true; box.className = 'ph'; box.innerHTML = this.illus(g); cap.textContent = 'ЖИ-сурет сервисі қазір жауап бермеді (интернет керек). Орнына сайттағы сурет.'; };
     const timer = setTimeout(fail, 60000);
     img.onload = () => { if (done) return; done = true; clearTimeout(timer); box.className = 'ph'; box.innerHTML = ''; box.appendChild(img); cap.textContent = 'ЖИ салған сурет (' + a.style + ', Pollinations.ai). Нақты фото емес: бөлшектері дәл болмауы мүмкін.'; this.scroll(); };
     img.onerror = () => { clearTimeout(timer); fail(); };
     img.src = a.url;
   },
-  illus(g) { const s = document.querySelector('#game-' + g + ' .aphoto .ill'); return s ? s.innerHTML : ''; },
+  illus(g) { const s = document.querySelector('#game-' + g + ' .aphoto .ill'); if (s) return s.innerHTML; const i = document.querySelector('#game-' + g + ' .aphoto img'); return i ? '<img src="' + esc(i.getAttribute('src')) + '" alt="">' : ''; },
   gallery(g) {
     const ph = document.querySelector('#game-' + g + ' .aphoto img');
-    const real = ph ? `<figure><div class="ph"><img src="${esc(ph.getAttribute('src'))}" alt="${esc(ph.alt)}"></div><figcaption>Нақты фото: ${esc(ph.alt)}</figcaption></figure>`
+    const real = ph ? `<figure><div class="ph"><img src="${esc(ph.getAttribute('src'))}" alt="${esc(ph.alt)}"></div><figcaption>Сайттағы сурет: ${esc(ph.alt)}</figcaption></figure>`
       : `<figure><div class="ph">${this.illus(g)}</div><figcaption>${esc(GAME_NAMES[g])}: сайттағы иллюстрация</figcaption></figure>`;
     const d = this.add('bot gal', `<div class="gw">${real}<figure class="ai"><div class="ph load"></div><figcaption></figcaption></figure></div><div class="gb"><button type="button" data-a="more">↻ Басқа ЖИ-сурет</button><button type="button" data-a="open">${esc(GAME_NAMES[g])} ойынын ашу</button></div>`, 'Суреттер · ' + GAME_NAMES[g]);
     const fig = d.querySelector('figure.ai');
