@@ -278,6 +278,64 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   .chat{right:12px;bottom:80px}
 }
 @media(prefers-reduced-motion:reduce){.otau.hit{animation:none}.typing i{animation:none}.page{transition:none}}
+/* ---------- Жинақы дизайн ---------- */
+.wrap{max-width:1180px}
+.top{padding-inline:max(3vw,14px)}
+.top .wrap{padding-block:8px 6px;gap:8px 14px}
+.logo b{font-size:20px}
+.logo svg{width:34px;height:34px}
+.tabs{gap:4px;padding-bottom:2px}
+.tab{padding:5px 11px;min-height:34px;font-size:14px}
+.rating,.top .btn,.top .icon{min-height:38px}
+.top .btn{padding:6px 14px;border-radius:10px}
+.rating{padding:4px 12px}
+.ghead .btn{min-height:38px;padding:6px 14px}
+.stat b{flex:none;margin-right:2px}
+.band{padding-inline:max(3vw,14px)}
+.home{padding-block:8px 28px}
+.hhero{gap:22px;padding-block:6px 14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hhero h1{font-size:clamp(26px,3.1vw,40px)}
+.hhero p{font-size:16px;margin:10px 0 14px}
+.collage{aspect-ratio:16/10;gap:8px}
+.collage figure{border-radius:14px}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin:4px 0 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--panel),var(--panel2));overflow:hidden}
+.stat{flex:1 1 200px;display:flex;align-items:center;gap:10px;border:0;border-radius:0;padding:10px 14px;background:none;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:inline;font-size:24px}
+.stat span{font-size:13px;line-height:1.3}
+.ggrid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.gc{border-radius:14px}
+.gc .pic{aspect-ratio:16/9}
+.gc .pic svg{width:30%}
+.gc .bd{padding:9px 12px 11px;gap:2px}
+.gc b{font-size:17px}
+.gc .sd{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gc .mt{font-size:12px;padding-top:6px}
+.why{margin-top:18px;gap:10px}
+.why div{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.why h3{font-size:16px;margin-bottom:4px}
+.why p{font-size:14px}
+.game{padding-block:10px 36px}
+.otau{min-height:clamp(86px,8.6vw,116px)}
+.kazan{margin:6px 0;padding:5px 14px}
+.board{border-radius:18px}
+.game:has(.stage) .wrap{max-width:min(1180px,calc((100svh - 190px) * 1.73 + 40px))}
+.ghead{margin-bottom:8px;gap:8px 14px;align-items:center}
+.ghead h2{font-size:clamp(22px,2.4vw,28px)}
+.ghead h2 small{font-size:13.5px;margin-top:2px}
+.ghead .hud{margin:0;gap:12px;flex-wrap:nowrap}
+.ghead .hud .timer{font-size:18px;padding:3px 10px}
+.ghead .hud .score{font-size:clamp(18px,2vw,24px)}
+.stage{max-width:100%;border-radius:16px}
+.status{margin-top:8px;font-size:16px;min-height:24px}
+.legend{margin-top:6px;font-size:13px}
+.about{grid-template-columns:minmax(0,.62fr) minmax(0,1.5fr);gap:16px;margin-top:16px;padding:12px;border-radius:16px}
+.about img,.about .illus .ill{aspect-ratio:4/3;border-radius:12px}
+.about h3{font-size:19px;margin-bottom:6px}
+.about p,.about ul{font-size:14.5px}
+.about h4{font-size:14px;margin:8px 0 2px}
+@media(max-width:900px){.ghead .hud{order:3;flex:1 1 100%;justify-content:space-between}.about{grid-template-columns:minmax(0,1fr)}.about img,.about .illus .ill{aspect-ratio:16/9}}
+@media(max-width:600px){.stat{flex:1 1 45%;border-right:0;border-bottom:1px solid var(--line);padding:8px 10px}.stat b{font-size:20px}.hhero{gap:12px}}
 </style>
 </head>
 <body>
@@ -295,7 +353,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 
 <div class="page">
 <header class="top">
-  <div class="wrap band" style="padding-inline:max(4vw,16px)">
+  <div class="wrap">
     <a class="logo" href="#home" aria-label="ULY DALA AI басты бет">
       <svg width="40" height="40" viewBox="0 0 48 48" style="color:var(--gold);filter:drop-shadow(0 0 6px rgba(245,158,11,.7))"><use href="#horn"/></svg>
       <b><span>ULY</span> DALA <i>AI</i></b>
@@ -470,13 +528,13 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Көкпар<small>Сіз — көк команданың ақ шеңберлі шабандозысыз. Серкені іліп алып, оң жақтағы қазандыққа жеткізіңіз.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Көк</small><span class="c" id="kpS0">0</span><span>:</span><span class="g" id="kpS1">0</span><small>Алтын</small></div>
+      <div class="timer" id="kpTime">1:30</div>
+    </div>
       <div class="controls">
         <button class="btn gold" id="kpStartBtn">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Көк</small><span class="c" id="kpS0">0</span><span>:</span><span class="g" id="kpS1">0</span><small>Алтын</small></div>
-      <div class="timer" id="kpTime">1:30</div>
     </div>
     <div class="stage" id="kpStage">
       <canvas id="kpCanvas" width="900" height="520" aria-label="Көкпар алаңы"></canvas>
@@ -512,14 +570,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Ләңгі<small>Аяқ тышқан/саусақтың соңынан ереді. Басу немесе Space — тебу. Ләңгіні жерге түсірмеңіз!</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="lgP">0</span><span>:</span><span class="g" id="lgA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="lgInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="lgHint">Кеңес</button>
         <button class="btn gold" id="lgReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="lgP">0</span><span>:</span><span class="g" id="lgA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="lgInfo">Басталмады</div>
     </div>
     <div class="stage" id="lgStage">
       <canvas id="lgCanvas" width="900" height="520" aria-label="Ләңгі алаңы"></canvas>
@@ -554,14 +612,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Қыз қуу<small>1-кезеңде қызды қуып жетіңіз, 2-кезеңде қыз сізді қуады. Аттың күшін үнемдеңіз!</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="kqP">0</span><span>:</span><span class="g" id="kqA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="kqInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="kqHint">Кеңес</button>
         <button class="btn gold" id="kqReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="kqP">0</span><span>:</span><span class="g" id="kqA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="kqInfo">Басталмады</div>
     </div>
     <div class="stage" id="kqStage">
       <canvas id="kqCanvas" width="900" height="520" aria-label="Қыз қуу алаңы"></canvas>
@@ -596,14 +654,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Теңге ілу<small>Шауып келе жатып, еңкейіп, жердегі теңгені іліп алыңыз. Басып тұру — еңкею.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="tnP">0</span><span>:</span><span class="g" id="tnA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="tnInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="tnHint">Кеңес</button>
         <button class="btn gold" id="tnReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="tnP">0</span><span>:</span><span class="g" id="tnA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="tnInfo">Басталмады</div>
     </div>
     <div class="stage" id="tnStage">
       <canvas id="tnCanvas" width="900" height="520" aria-label="Теңге ілу алаңы"></canvas>
@@ -638,14 +696,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Жамбы ату<small>Тышқанмен көздеп, басып тұрыңыз (күш жиналады), жіберіңіз — жебе ұшады. Жіпті үзу — 3 ұпай.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="jmP">0</span><span>:</span><span class="g" id="jmA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="jmInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="jmHint">Кеңес</button>
         <button class="btn gold" id="jmReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="jmP">0</span><span>:</span><span class="g" id="jmA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="jmInfo">Басталмады</div>
     </div>
     <div class="stage" id="jmStage">
       <canvas id="jmCanvas" width="900" height="520" aria-label="Жамбы ату алаңы"></canvas>
@@ -680,14 +738,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Арқан тартыс<small>Ырғақ шеңбері толған сәтте тартыңыз. 3 тартыстың 2-ін ұтыңыз.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="arP">0</span><span>:</span><span class="g" id="arA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="arInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="arHint">Кеңес</button>
         <button class="btn gold" id="arReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="arP">0</span><span>:</span><span class="g" id="arA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="arInfo">Басталмады</div>
     </div>
     <div class="stage" id="arStage">
       <canvas id="arCanvas" width="900" height="520" aria-label="Арқан тартыс алаңы"></canvas>
@@ -722,14 +780,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Соқыр теке<small>Көзіңіз байланған: дыбыс толқындарына қарап ойыншыларды ұстаңыз. Құлаққаппен ойнаған жақсы.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="stP">0</span><span>:</span><span class="g" id="stA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="stInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="stHint">Кеңес</button>
         <button class="btn gold" id="stReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="stP">0</span><span>:</span><span class="g" id="stA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="stInfo">Басталмады</div>
     </div>
     <div class="stage" id="stStage">
       <canvas id="stCanvas" width="900" height="520" aria-label="Соқыр теке алаңы"></canvas>
@@ -764,14 +822,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Бестас<small>Тасты лақтырыңыз, ауада тұрғанда жердегі тастарды басып теріңіз, сосын тасты қағып алыңыз.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="btP">0</span><span>:</span><span class="g" id="btA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="btInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="btHint">Кеңес</button>
         <button class="btn gold" id="btReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="btP">0</span><span>:</span><span class="g" id="btA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="btInfo">Басталмады</div>
     </div>
     <div class="stage" id="btStage">
       <canvas id="btCanvas" width="900" height="520" aria-label="Бестас алаңы"></canvas>
