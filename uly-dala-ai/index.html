@@ -212,6 +212,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .msg .tag{display:block;font-size:11px;font-weight:800;color:var(--em);margin-bottom:3px}
 .msg.bot .tag.ai{color:var(--gold)}
 .msg b{color:var(--gold)}
+.msg.gal{max-width:96%;width:96%}
+.gal .gw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.gal figure{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0}
+.gal .ph{position:relative;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:#0b1626;border:1px solid rgba(6,182,212,.25)}
+.gal .ph img,.gal .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.gal .ph.load::after{content:'ЖИ сурет салып жатыр…';position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--cyan);background:linear-gradient(100deg,#0b1626 30%,#16304d 50%,#0b1626 70%);background-size:200% 100%;animation:shim 1.4s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.gal figcaption{font-size:11.5px;line-height:1.35;color:var(--muted)}
+.gal .gb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.gal .gb button{font:inherit;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid rgba(6,182,212,.45);background:transparent;color:var(--cyan);cursor:pointer}
+.gal .gb button:hover{background:rgba(6,182,212,.12)}
+@media(max-width:600px){.gal .gw{grid-template-columns:1fr}}
 .msg.user b{color:#000}
 .typing{display:inline-flex;gap:4px}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:blink 1s infinite}
@@ -266,6 +278,64 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   .chat{right:12px;bottom:80px}
 }
 @media(prefers-reduced-motion:reduce){.otau.hit{animation:none}.typing i{animation:none}.page{transition:none}}
+/* ---------- Жинақы дизайн ---------- */
+.wrap{max-width:1180px}
+.top{padding-inline:max(3vw,14px)}
+.top .wrap{padding-block:8px 6px;gap:8px 14px}
+.logo b{font-size:20px}
+.logo svg{width:34px;height:34px}
+.tabs{gap:4px;padding-bottom:2px}
+.tab{padding:5px 11px;min-height:34px;font-size:14px}
+.rating,.top .btn,.top .icon{min-height:38px}
+.top .btn{padding:6px 14px;border-radius:10px}
+.rating{padding:4px 12px}
+.ghead .btn{min-height:38px;padding:6px 14px}
+.stat b{flex:none;margin-right:2px}
+.band{padding-inline:max(3vw,14px)}
+.home{padding-block:8px 28px}
+.hhero{gap:22px;padding-block:6px 14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hhero h1{font-size:clamp(26px,3.1vw,40px)}
+.hhero p{font-size:16px;margin:10px 0 14px}
+.collage{aspect-ratio:16/10;gap:8px}
+.collage figure{border-radius:14px}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin:4px 0 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--panel),var(--panel2));overflow:hidden}
+.stat{flex:1 1 200px;display:flex;align-items:center;gap:10px;border:0;border-radius:0;padding:10px 14px;background:none;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:inline;font-size:24px}
+.stat span{font-size:13px;line-height:1.3}
+.ggrid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.gc{border-radius:14px}
+.gc .pic{aspect-ratio:16/9}
+.gc .pic svg{width:30%}
+.gc .bd{padding:9px 12px 11px;gap:2px}
+.gc b{font-size:17px}
+.gc .sd{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gc .mt{font-size:12px;padding-top:6px}
+.why{margin-top:18px;gap:10px}
+.why div{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.why h3{font-size:16px;margin-bottom:4px}
+.why p{font-size:14px}
+.game{padding-block:10px 36px}
+.otau{min-height:clamp(86px,8.6vw,116px)}
+.kazan{margin:6px 0;padding:5px 14px}
+.board{border-radius:18px}
+.game:has(.stage) .wrap{max-width:min(1180px,calc((100svh - 190px) * 1.73 + 40px))}
+.ghead{margin-bottom:8px;gap:8px 14px;align-items:center}
+.ghead h2{font-size:clamp(22px,2.4vw,28px)}
+.ghead h2 small{font-size:13.5px;margin-top:2px}
+.ghead .hud{margin:0;gap:12px;flex-wrap:nowrap}
+.ghead .hud .timer{font-size:18px;padding:3px 10px}
+.ghead .hud .score{font-size:clamp(18px,2vw,24px)}
+.stage{max-width:100%;border-radius:16px}
+.status{margin-top:8px;font-size:16px;min-height:24px}
+.legend{margin-top:6px;font-size:13px}
+.about{grid-template-columns:minmax(0,.62fr) minmax(0,1.5fr);gap:16px;margin-top:16px;padding:12px;border-radius:16px}
+.about img,.about .illus .ill{aspect-ratio:4/3;border-radius:12px}
+.about h3{font-size:19px;margin-bottom:6px}
+.about p,.about ul{font-size:14.5px}
+.about h4{font-size:14px;margin:8px 0 2px}
+@media(max-width:900px){.ghead .hud{order:3;flex:1 1 100%;justify-content:space-between}.about{grid-template-columns:minmax(0,1fr)}.about img,.about .illus .ill{aspect-ratio:16/9}}
+@media(max-width:600px){.stat{flex:1 1 45%;border-right:0;border-bottom:1px solid var(--line);padding:8px 10px}.stat b{font-size:20px}.hhero{gap:12px}}
 </style>
 </head>
 <body>
@@ -283,7 +353,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 
 <div class="page">
 <header class="top">
-  <div class="wrap band" style="padding-inline:max(4vw,16px)">
+  <div class="wrap">
     <a class="logo" href="#home" aria-label="ULY DALA AI басты бет">
       <svg width="40" height="40" viewBox="0 0 48 48" style="color:var(--gold);filter:drop-shadow(0 0 6px rgba(245,158,11,.7))"><use href="#horn"/></svg>
       <b><span>ULY</span> DALA <i>AI</i></b>
@@ -458,13 +528,13 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Көкпар<small>Сіз — көк команданың ақ шеңберлі шабандозысыз. Серкені іліп алып, оң жақтағы қазандыққа жеткізіңіз.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Көк</small><span class="c" id="kpS0">0</span><span>:</span><span class="g" id="kpS1">0</span><small>Алтын</small></div>
+      <div class="timer" id="kpTime">1:30</div>
+    </div>
       <div class="controls">
         <button class="btn gold" id="kpStartBtn">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Көк</small><span class="c" id="kpS0">0</span><span>:</span><span class="g" id="kpS1">0</span><small>Алтын</small></div>
-      <div class="timer" id="kpTime">1:30</div>
     </div>
     <div class="stage" id="kpStage">
       <canvas id="kpCanvas" width="900" height="520" aria-label="Көкпар алаңы"></canvas>
@@ -500,14 +570,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Ләңгі<small>Аяқ тышқан/саусақтың соңынан ереді. Басу немесе Space — тебу. Ләңгіні жерге түсірмеңіз!</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="lgP">0</span><span>:</span><span class="g" id="lgA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="lgInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="lgHint">Кеңес</button>
         <button class="btn gold" id="lgReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="lgP">0</span><span>:</span><span class="g" id="lgA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="lgInfo">Басталмады</div>
     </div>
     <div class="stage" id="lgStage">
       <canvas id="lgCanvas" width="900" height="520" aria-label="Ләңгі алаңы"></canvas>
@@ -542,14 +612,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Қыз қуу<small>1-кезеңде қызды қуып жетіңіз, 2-кезеңде қыз сізді қуады. Аттың күшін үнемдеңіз!</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="kqP">0</span><span>:</span><span class="g" id="kqA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="kqInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="kqHint">Кеңес</button>
         <button class="btn gold" id="kqReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="kqP">0</span><span>:</span><span class="g" id="kqA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="kqInfo">Басталмады</div>
     </div>
     <div class="stage" id="kqStage">
       <canvas id="kqCanvas" width="900" height="520" aria-label="Қыз қуу алаңы"></canvas>
@@ -584,14 +654,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Теңге ілу<small>Шауып келе жатып, еңкейіп, жердегі теңгені іліп алыңыз. Басып тұру — еңкею.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="tnP">0</span><span>:</span><span class="g" id="tnA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="tnInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="tnHint">Кеңес</button>
         <button class="btn gold" id="tnReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="tnP">0</span><span>:</span><span class="g" id="tnA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="tnInfo">Басталмады</div>
     </div>
     <div class="stage" id="tnStage">
       <canvas id="tnCanvas" width="900" height="520" aria-label="Теңге ілу алаңы"></canvas>
@@ -626,14 +696,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Жамбы ату<small>Тышқанмен көздеп, басып тұрыңыз (күш жиналады), жіберіңіз — жебе ұшады. Жіпті үзу — 3 ұпай.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="jmP">0</span><span>:</span><span class="g" id="jmA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="jmInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="jmHint">Кеңес</button>
         <button class="btn gold" id="jmReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="jmP">0</span><span>:</span><span class="g" id="jmA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="jmInfo">Басталмады</div>
     </div>
     <div class="stage" id="jmStage">
       <canvas id="jmCanvas" width="900" height="520" aria-label="Жамбы ату алаңы"></canvas>
@@ -668,14 +738,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Арқан тартыс<small>Ырғақ шеңбері толған сәтте тартыңыз. 3 тартыстың 2-ін ұтыңыз.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="arP">0</span><span>:</span><span class="g" id="arA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="arInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="arHint">Кеңес</button>
         <button class="btn gold" id="arReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="arP">0</span><span>:</span><span class="g" id="arA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="arInfo">Басталмады</div>
     </div>
     <div class="stage" id="arStage">
       <canvas id="arCanvas" width="900" height="520" aria-label="Арқан тартыс алаңы"></canvas>
@@ -710,14 +780,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Соқыр теке<small>Көзіңіз байланған: дыбыс толқындарына қарап ойыншыларды ұстаңыз. Құлаққаппен ойнаған жақсы.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="stP">0</span><span>:</span><span class="g" id="stA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="stInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="stHint">Кеңес</button>
         <button class="btn gold" id="stReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="stP">0</span><span>:</span><span class="g" id="stA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="stInfo">Басталмады</div>
     </div>
     <div class="stage" id="stStage">
       <canvas id="stCanvas" width="900" height="520" aria-label="Соқыр теке алаңы"></canvas>
@@ -752,14 +822,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap">
     <div class="ghead">
       <h2>Бестас<small>Тасты лақтырыңыз, ауада тұрғанда жердегі тастарды басып теріңіз, сосын тасты қағып алыңыз.</small></h2>
+      <div class="hud">
+      <div class="score"><small>Сіз</small><span class="c" id="btP">0</span><span>:</span><span class="g" id="btA">0</span><small>ЖИ</small></div>
+      <div class="timer" id="btInfo">Басталмады</div>
+    </div>
       <div class="controls">
         <button class="btn" id="btHint">Кеңес</button>
         <button class="btn gold" id="btReset">Жаңа ойын</button>
       </div>
-    </div>
-    <div class="hud">
-      <div class="score"><small>Сіз</small><span class="c" id="btP">0</span><span>:</span><span class="g" id="btA">0</span><small>ЖИ</small></div>
-      <div class="timer" id="btInfo">Басталмады</div>
     </div>
     <div class="stage" id="btStage">
       <canvas id="btCanvas" width="900" height="520" aria-label="Бестас алаңы"></canvas>
@@ -825,6 +895,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     <button class="chip" data-q="Тарихы қандай?">Тарихы қандай?</button>
     <button class="chip" data-q="ЖИ қалай ойлайды?">ЖИ қалай ойлайды?</button>
     <button class="chip" data-q="Қандай ұлттық ойындар бар?">Қандай ұлттық ойындар бар?</button>
+    <button class="chip" data-q="Асық ату суретін көрсет">Асық ату суретін көрсет</button>
   </div>
   <form class="chatform" id="chatForm">
     <input id="chatIn" autocomplete="off" placeholder="Сұрағыңызды жазыңыз…" aria-label="Хабарлама">
@@ -3404,12 +3475,55 @@ const Chat = {
     if (/қысқаша|ереже/.test(t) && (!best || !/_rules$/.test(best.id) && best.game !== null && !this.isTerm(best))) best = g ? KB.find((e) => e.id === g + '_rules') : KB.find((e) => e.id === 'games_list');
     if (!g && best && best.game && /_(rules|win|history)$/.test(best.id) && !dg) best = KB.find((e) => e.id === 'games_list');
     if (!best && dg) best = KB.find((e) => e.id === dg + '_history');
+    if (/сурет|фото|бейне/.test(t) && dg) return { html: `${GAME_NAMES[dg]} суреттері төменде: біреуі нақты фото не иллюстрация, екіншісін ЖИ дәл қазір салып жатыр. «↻ Басқа ЖИ-сурет» батырмасы әр басқанда жаңа сурет салады.`, tag: GAME_NAMES[dg] };
     if (!best) return { wiki: true, g };
     if (best) return { html: best.a, tag: best.game ? GAME_NAMES[best.game] : 'Тәлімгер' };
   },
   notFound(g) {
     g = g || 'togyz';
     return { html: `Бұл сұрақты толық түсінбедім. ${GAME_NAMES[g]} бойынша былай сұрап көріңіз:<br>• «Ережені қысқаша түсіндір»<br>• «Қалай жеңуге болады?»<br>• «Қазір қандай жүріс тиімді?»<br>• «${GAME_NAMES[g]} тарихы қандай?»<br>Еркін сөйлесу үшін баптаулардан OpenAI немесе Gemini кілтін қосуға болады.`, tag: 'Тәлімгер' };
+  },
+  SCENES: {"togyz":["two Kazakh elders in traditional chapan playing togyz kumalak on a carved wooden board with 18 pits and small round stones, inside a felt yurt","young Kazakh students playing togyz kumalak mancala board game at a tournament table, wooden board with nine pits on each side, stones in pits","close-up of a hand dropping small stones into the pits of an ornate wooden togyz kumalak board with Kazakh ornament"],"asyk":["Kazakh children playing asyk atu on the steppe, a row of sheep knucklebones standing on the ground, a boy throwing a large painted knucklebone","close-up of colorful painted sheep knucklebones (asyk) lined up on dusty ground, a hand aiming a heavy knucklebone","Kazakh boys in a village yard kneeling and shooting knucklebones (asyk) at a line of bones, yurt in background"],"kokpar":["kokpar horse game on the Kazakh steppe, riders in fur hats fighting for a goat carcass, dust and galloping horses","dramatic kokpar match, many horsemen crowding together, one rider pulling the goat on his saddle, mountains in background","kokpar rider galloping with a goat carcass toward a round earthen goal, spectators and yurts behind"],"lengi":["Kazakh boy kicking a lengi (a small fur tassel with a flat lead weight) up in the air with the inside of his foot, steppe village","group of Kazakh children in a circle counting as one keeps a fluffy fur shuttlecock (lengi) in the air with his foot","close-up of a fur and leather shuttlecock lengi flying above a foot, playful motion blur, traditional Kazakh clothing"],"kyzkuu":["kyz kuu horse game, a Kazakh girl in a red embroidered dress galloping with a whip, a young man chasing her on horseback across the steppe","Kazakh horseman chasing a girl on a white horse at a festival, colorful traditional costumes, wide steppe and sky","kyz kuu return ride, girl on horseback swinging a whip playfully at a fleeing young rider, yurts and crowd"],"tenge":["Kazakh rider leaning down from a galloping horse to pick up a silver coin from the ground (tenge ilu game), steppe festival","tenge ilu horse game, horseman hanging from the saddle reaching toward a small cloth bundle on the grass, dust trail","skilled young Kazakh rider in traditional hat bending sideways from horse at full gallop to grab a coin"],"jamby":["Kazakh mounted archer shooting an arrow at a silver ingot (jamby) hanging on a thread from a tall pole, steppe festival","traditional Kazakh archers in national costume drawing recurve bows on a grassy field, target hanging on a high post","horseback archer galloping and aiming upward at a hanging silver jamby, eagle and mountains in background"],"arkan":["Kazakh tug of war (arkan tartys), two teams of young men in national clothes pulling a thick rope on a grassy steppe festival","arkan tartys contest at Nauryz celebration, crowd cheering, rope taut between two straining teams","two Kazakh strongmen pulling a rope against each other, muscles tense, yurts and flags behind"],"soqyr":["Kazakh children playing soqyr teke (blind man buff), a blindfolded boy with arms outstretched trying to catch laughing kids around a yurt","blindfolded child in traditional Kazakh clothes listening for footsteps while other children tiptoe around him on the steppe at sunset","playful scene of soqyr teke game in an aul, one child with a scarf over his eyes, others clapping to tease him"],"bestas":["Kazakh girls playing bestas, a game with five small stones, one stone tossed in the air while a hand picks up others from the ground","close-up of a child hand catching a small pebble in the air above four smooth stones on a felt rug with Kazakh ornament","two Kazakh girls in embroidered vests sitting on a felt rug playing five stones game (bestas) inside a yurt"]},
+  STYLES: ["photorealistic, cinematic golden hour light","watercolor painting, soft colors","detailed digital illustration in a Kazakh ornament style","documentary photo, natural light, 35mm","oil painting, warm colors","colorful children book illustration"],
+  // ЖИ-суреттің мекенжайы: Pollinations.ai (ашық, кілтсіз сервис). Сұрауға тек дайын ағылшынша сипаттама кетеді, пайдаланушының мәтіні жіберілмейді.
+  aiUrl(g) {
+    const sc = this.SCENES[g], i = Math.floor(Math.random() * sc.length), s = Math.floor(Math.random() * this.STYLES.length);
+    const seed = Math.floor(Math.random() * 1e9);
+    const prompt = sc[i] + ', ' + this.STYLES[s] + ', authentic Kazakh culture, no text';
+    return { url: 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + '?width=768&height=512&nologo=true&model=flux&seed=' + seed, style: ['фотошынайы', 'акварель', 'ою-өрнек стилі', 'деректі фото стилі', 'майлы бояу', 'балалар кітабы'][s] };
+  },
+  loadAi(fig, g) {
+    const box = fig.querySelector('.ph'), cap = fig.querySelector('figcaption');
+    const a = this.aiUrl(g);
+    box.className = 'ph load'; box.innerHTML = '';
+    cap.textContent = 'ЖИ генерациялап жатыр…';
+    const img = new Image();
+    img.alt = GAME_NAMES[g] + ': ЖИ салған сурет';
+    let done = false;
+    const fail = () => { if (done) return; done = true; box.className = 'ph'; box.innerHTML = this.illus(g); cap.textContent = 'ЖИ-сурет сервисі қазір жауап бермеді (интернет керек). Орнына сайттағы иллюстрация.'; };
+    const timer = setTimeout(fail, 60000);
+    img.onload = () => { if (done) return; done = true; clearTimeout(timer); box.className = 'ph'; box.innerHTML = ''; box.appendChild(img); cap.textContent = 'ЖИ салған сурет (' + a.style + ', Pollinations.ai). Нақты фото емес: бөлшектері дәл болмауы мүмкін.'; this.scroll(); };
+    img.onerror = () => { clearTimeout(timer); fail(); };
+    img.src = a.url;
+  },
+  illus(g) { const s = document.querySelector('#game-' + g + ' .aphoto .ill'); return s ? s.innerHTML : ''; },
+  gallery(g) {
+    const ph = document.querySelector('#game-' + g + ' .aphoto img');
+    const real = ph ? `<figure><div class="ph"><img src="${esc(ph.getAttribute('src'))}" alt="${esc(ph.alt)}"></div><figcaption>Нақты фото: ${esc(ph.alt)}</figcaption></figure>`
+      : `<figure><div class="ph">${this.illus(g)}</div><figcaption>${esc(GAME_NAMES[g])}: сайттағы иллюстрация</figcaption></figure>`;
+    const d = this.add('bot gal', `<div class="gw">${real}<figure class="ai"><div class="ph load"></div><figcaption></figcaption></figure></div><div class="gb"><button type="button" data-a="more">↻ Басқа ЖИ-сурет</button><button type="button" data-a="open">${esc(GAME_NAMES[g])} ойынын ашу</button></div>`, 'Суреттер · ' + GAME_NAMES[g]);
+    const fig = d.querySelector('figure.ai');
+    d.querySelector('[data-a="more"]').addEventListener('click', () => this.loadAi(fig, g));
+    d.querySelector('[data-a="open"]').addEventListener('click', () => { showGame(g); if (window.innerWidth < 1100) this.close(); });
+    this.loadAi(fig, g);
+  },
+  // Жауаптан кейін сурет көрсету керек пе: сұрақта ойын аталса немесе сурет сұралса
+  galleryFor(q) {
+    const t = this.norm(q);
+    if (/қазір|тиімді жүріс|қандай жүріс|не істе|қайда ат|кеңес бер|келесі жүріс/.test(t)) return null;
+    const pic = /сурет|фото|көрсет|бейне/.test(t);
+    const g = this.detectGame(t) || (pic && currentGame !== 'home' ? currentGame : null);
+    return g;
   },
   isTerm(e) { return !/_(rules|win|history)$/.test(e.id); },
   advice(g) {
@@ -3459,6 +3573,7 @@ const Chat = {
         typing.remove();
         this.history.push({ role: 'user', text: q });
         this.bot(r.html, r.tag, true);
+        const gg = this.galleryFor(q); if (gg) this.gallery(gg);
         Sound.ping();
         this.busy = false;
       }, 350);
@@ -3474,6 +3589,7 @@ const Chat = {
       typing.remove();
       this.history.push({ role: 'user', text: q });
       this.bot(this.format(text), 'Нейрожелі', true);
+      const gg = this.galleryFor(q); if (gg) this.gallery(gg);
       Sound.ping();
     } catch (err) {
       typing.remove();
