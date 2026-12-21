@@ -32,7 +32,7 @@ nav a{text-decoration:none;color:var(--soft);padding:8px 11px;font-size:15.5px;b
 nav a:hover,nav a.active{color:var(--wine);border-bottom-color:var(--gold)}
 .eyebrow{font-variant:small-caps;letter-spacing:.14em;color:var(--wine);font-size:15px}
 h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink)}
-.hero{padding:70px 0 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero{padding:70px 24px 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(44px,6vw,76px);line-height:1.02;margin:10px 0 18px}
 .hero h1 i{color:var(--wine)} .hero h1 .g{color:var(--gold)}
 .orn{display:flex;align-items:center;gap:10px;color:var(--gold);margin:8px 0 20px}
@@ -158,8 +158,56 @@ footer h4{font-variant:small-caps;letter-spacing:.16em;color:var(--gold);font-we
 footer a{color:#ecd6ad;text-decoration:none;display:block;margin:4px 0}
 footer .logo{background:var(--card);padding:10px 16px;display:inline-flex}
 footer .copy{text-align:center;margin-top:36px;font-size:14px;opacity:.8}
-@media (max-width:900px){.hero,.facts{grid-template-columns:1fr}.doors{grid-template-columns:1fr 1fr}.facts .grid3{grid-template-columns:1fr}nav{display:none}footer .cols{grid-template-columns:1fr}.quote{padding:44px 26px}}
-@media (max-width:560px){.doors{grid-template-columns:1fr}}
+/* views: каждый раздел — отдельная страница */
+.view[hidden]{display:none!important}
+#home .quote{margin-bottom:72px}
+.page-top{padding-top:48px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border:1px solid var(--gold);background:var(--card);color:var(--wine);font-size:22px;cursor:pointer;border-radius:3px}
+/* разбор текста */
+.chk-loading{margin-top:22px;color:var(--soft);font-style:italic;text-align:center}
+.an{margin-top:34px}
+.an-head{text-align:center;margin-bottom:22px}
+.an-head h2{font-size:clamp(30px,3.6vw,42px)}
+.an-head p{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--soft);max-width:720px;margin:10px auto 0}
+.an-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.an-stat{background:var(--card);border:1px solid var(--line);text-align:center;padding:14px 10px 12px;box-shadow:0 10px 24px -18px rgba(60,30,10,.5)}
+.an-stat::before{content:"";display:block;width:46px;height:4px;border-radius:4px;margin:0 auto 8px;background:var(--c)}
+.an-stat b{display:block;font-family:var(--serif);font-size:34px;line-height:1}
+.an-stat span{color:var(--soft);font-size:15px}
+.an-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.an-two .card{margin:0}
+.an-two .tag{display:block;margin-bottom:8px}
+.an-draft{font-size:18px;line-height:1.9}
+.an-draft mark{background:var(--t);color:inherit;text-decoration:underline wavy var(--c);text-underline-offset:4px;padding:1px 3px;border-radius:3px}
+.an-draft sup{color:var(--c);font-weight:700;font-size:11px;margin-left:1px}
+.an-clean{font-size:18px;line-height:1.8;white-space:pre-wrap}
+.an-errs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.an-err{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);padding:20px 22px;box-shadow:0 10px 24px -18px rgba(60,30,10,.5)}
+.an-err .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.an-err .kind{background:var(--c);color:#fff;font-size:14px;padding:2px 10px;border-radius:3px}
+.an-err .n{font-family:var(--serif);font-weight:700;color:var(--gold);font-size:20px}
+.an-err .lbl{display:block;font-variant:small-caps;letter-spacing:.14em;color:var(--soft);font-size:13px;margin-top:10px}
+.an-err .wrong{font-family:var(--serif);font-size:22px;color:var(--bad);text-decoration:line-through}
+.an-err .right{font-family:var(--serif);font-size:24px;color:var(--ok);font-weight:600}
+.an-err p{margin:2px 0 0;font-size:16px}
+.an-err .rule{background:var(--paper-2);border-left:3px solid var(--gold);padding:8px 12px;margin-top:12px;font-size:15.5px}
+.an-err .rule .lbl{margin-top:0}
+.an-err .exm{font-style:italic}
+.an-note{color:var(--soft);font-size:14px;text-align:center;margin-top:14px;font-style:italic}
+.k-orth{--c:#a3212f;--t:#f7e1e1}.k-punct{--c:#24598a;--t:#dfeaf5}.k-gram{--c:#2f7a4a;--t:#e5f1e6}.k-style{--c:#9c6a1a;--t:#f5ead3}
+/* о проекте */
+.about-hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:40px}
+.about-hero img{width:100%;height:auto;align-self:center;display:block;aspect-ratio:4/3;object-fit:cover;border:12px solid var(--card);box-shadow:0 20px 40px -24px rgba(60,20,10,.6)}
+.about-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px}
+.about-cards .card h3{font-size:24px}.about-cards .card p{color:var(--soft);font-size:15.5px;margin:0}
+.about-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:40px}
+.about-two .card p{margin:6px 0 0;color:var(--soft);font-size:16px}
+@media (max-width:900px){.hero,.facts,.about-hero,.about-two,.an-two{grid-template-columns:1fr}.doors,.about-cards,.an-stats{grid-template-columns:1fr 1fr}.facts .grid3{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr}.quote{padding:44px 26px}
+  .burger{display:block}
+  nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--card);border-bottom:2px solid var(--gold);flex-direction:column;padding:8px 16px;box-shadow:0 20px 30px -20px rgba(0,0,0,.4)}
+  nav.open{display:flex}
+  nav a{padding:12px 6px;font-size:18px;border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.hero h1{font-size:40px}.doors{grid-template-columns:1fr}.an-errs{grid-template-columns:1fr}.about-cards{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
 <script>window.GRAMOTEY_CONFIG={name:"Грамотей",greeting:"Привет! Я Грамотей, помогу тебе в этом! Не бойся ошибаться — вместе у нас всё получится."};</script>
@@ -170,9 +218,11 @@ footer .copy{text-align:center;margin-top:36px;font-size:14px;opacity:.8}
   <nav>
     <a href="#top" class="active">Главная</a><a href="#check">Проверка текста</a><a href="#rules">Правила русского языка</a><a href="#quiz">Обучение</a><a href="#help">ИИ-помощник</a><a href="#about">О проекте</a>
   </nav>
+  <button class="burger" type="button" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
 </div></header>
 
-<main id="top">
+<main>
+ <div id="top" class="view">
   <div class="wrap hero" data-assistant="Здравствуй! Я Грамотей. Нажми на микрофон — и спроси меня, как пишется слово.">
     <div>
       <span class="eyebrow">Кабинет русской словесности</span>
@@ -201,29 +251,30 @@ footer .copy{text-align:center;margin-top:36px;font-size:14px;opacity:.8}
       <div class="card door"><div class="num">IV</div><div class="ico">🦉</div><h3>Наставник</h3><p>Голосовой помощник Грамотей: спроси — и он ответит вслух.</p><a href="#help">Открыть →</a></div>
     </div>
   </div></section>
-
-  <section id="check" data-assistant="Вставь текст и нажми «Проверить» — я найду ошибки. Или скажи: проверь текст."><div class="wrap">
-    <div class="center"><span class="eyebrow">Дверь первая</span><h2>Проверка текста</h2><div class="orn c">◆ ❦ ◆</div>
-    <p class="lead">Вставьте текст — Грамотей подчеркнёт частые ошибки и подскажет верное написание.</p></div>
-    <div class="card">
-      <textarea id="chkText" placeholder="Например: Вообщем, я щас приду и одену куртку, извените что опаздываю.">Вообщем, я щас приду и извените что опаздываю.</textarea>
-      <div class="row" style="margin-top:14px"><button class="btn" type="button" id="chkBtn">✒ Проверить</button></div>
-      <div class="chk-out" id="chkOut"></div>
-    </div>
-  </div></section>
-
   <div class="wrap"><div class="quote">
     <p>Во дни сомнений, во дни тягостных раздумий о судьбах моей родины, — ты один мне поддержка и опора, о великий, могучий, правдивый и свободный русский язык!</p>
     <small>И. С. Тургенев · «Русский язык», 1882</small>
   </div></div>
+ </div>
 
-  <section id="rules" data-assistant="Библиотека правил. Нажми «Озвучить», и я прочитаю правило вслух."><div class="wrap">
+  <section id="check" class="view page-top" data-assistant="Вставь текст и нажми «Проверить» — я найду ошибки. Или скажи: проверь текст."><div class="wrap">
+    <div class="center"><span class="eyebrow">Дверь первая</span><h2>Проверка текста</h2><div class="orn c">◆ ❦ ◆</div>
+    <p class="lead">Вставьте текст — Грамотей разберёт ошибки по видам, покажет исправленный вариант и объяснит правило к каждой ошибке.</p></div>
+    <div class="card">
+      <textarea id="chkText" placeholder="Например: Вообщем, я щас приду и одену куртку, извените что опаздываю.">Вообщем, я щас приду и извените что опаздываю.</textarea>
+      <div class="row" style="margin-top:14px;align-items:center"><button class="btn" type="button" id="chkBtn">✒ Проверить</button><button class="btn ghost" type="button" id="chkExample">Вставить пример</button><span id="chkCount" style="margin-left:auto;color:var(--soft);font-size:14px"></span></div>
+    </div>
+    <div class="chk-out" id="chkOut"></div>
+  </div></section>
+
+
+  <section id="rules" class="view page-top" data-assistant="Библиотека правил. Нажми «Озвучить», и я прочитаю правило вслух."><div class="wrap">
     <div class="center"><span class="eyebrow">Дверь вторая</span><h2>Правила русского языка</h2><div class="orn c">◆ ❦ ◆</div>
     <p class="lead">Самые частые ошибки и как их избежать.</p></div>
     <div class="grid" id="rulesGrid"></div>
   </div></section>
 
-  <section id="quiz" data-assistant="Это обучение. Скажи «начать тест» — и отвечай голосом: первый, второй, третий."><div class="wrap">
+  <section id="quiz" class="view page-top" data-assistant="Это обучение. Скажи «начать тест» — и отвечай голосом: первый, второй, третий."><div class="wrap">
     <div class="center"><span class="eyebrow">Дверь третья</span><h2>Обучение</h2><div class="orn c">◆ ❦ ◆</div>
     <p class="lead">Выберите правильное написание. После каждого ответа — разбор.</p></div>
     <div class="card quiz" id="quizBox"></div>
@@ -231,7 +282,7 @@ footer .copy{text-align:center;margin-top:36px;font-size:14px;opacity:.8}
     <div id="dict"><input class="search" id="dictSearch" type="search" placeholder="Найти слово…" autocomplete="off"><div class="words" id="words"></div></div>
   </div></section>
 
-  <section id="help" data-assistant="Я твой наставник. Нажми на микрофон и скажи любую команду!"><div class="wrap">
+  <section id="help" class="view page-top" data-assistant="Я твой наставник. Нажми на микрофон и скажи любую команду!"><div class="wrap">
     <div class="center"><span class="eyebrow">Дверь четвёртая</span><h2>ИИ-помощник</h2><div class="orn c">◆ ❦ ◆</div>
     <p class="lead">Грамотей всегда рядом — справа на экране. Он объяснит правило и поддержит, если трудно. Нажмите 🎤 и говорите.</p></div>
     <div class="chat card" id="chat">
@@ -274,7 +325,28 @@ footer .copy{text-align:center;margin-top:36px;font-size:14px;opacity:.8}
     </div>
   </div></section>
 
-  <section id="about" data-assistant="А знаешь ли ты, кто предложил букву ё? Спроси меня!"><div class="wrap facts">
+  <section id="about" class="view page-top" data-assistant="Это страница о нашем проекте. А знаешь ли ты, кто предложил букву ё? Спроси меня!"><div class="wrap">
+    <div class="center"><span class="eyebrow">О проекте</span><h2>Где старинная книга встречает искусственный интеллект</h2><div class="orn c">◆ ❦ ◆</div></div>
+    <div class="about-hero">
+      <img src="img/hero-book.jpg" alt="Раскрытая старинная книга, гусиное перо и чернильница" width="1200" height="900">
+      <div>
+        <p class="dropcap">Мы хотели сделать не очередной справочник, а уютный кабинет русской словесности для школьников, студентов, учителей и всех, кому дорого русское слово: здесь можно проверить сочинение, вспомнить забытое правило, подготовиться к экзамену или просто поговорить о трудных случаях грамматики.</p>
+        <p style="color:var(--soft)">А ещё Грамотей — добрый наставник и помощник-психолог: он хвалит за старание, поддерживает, если трудно или страшно перед экзаменом, и напоминает, что ошибаться — нормально.</p>
+        <div class="row"><a class="btn" href="#check">✒ Проверить текст</a><a class="btn ghost" href="#help">🦉 Задать вопрос ИИ</a></div>
+      </div>
+    </div>
+    <div class="about-cards">
+      <div class="card"><span class="tag">I</span><h3>Проверка</h3><p>ИИ читает текст как внимательный корректор: находит ошибки четырёх видов и объясняет правило к каждой.</p></div>
+      <div class="card"><span class="tag">II</span><h3>Правила</h3><p>Главные правила орфографии и пунктуации — простыми словами, с примерами и исключениями.</p></div>
+      <div class="card"><span class="tag">III</span><h3>Практика</h3><p>Тест и словарь трудных слов с разбором после каждого ответа.</p></div>
+      <div class="card"><span class="tag">IV</span><h3>Наставник-психолог</h3><p>ИИ-помощник объяснит правило, ответит голосом и поддержит, если ученик устал или волнуется.</p></div>
+    </div>
+    <div class="about-two">
+      <div class="card"><h3>Для учителей</h3><p>Сайт можно открыть на уроке: разобрать ошибки на экране, дать ученикам тест для самостоятельной работы или вместе задать вопрос наставнику.</p></div>
+      <div class="card"><h3>Бережно к вашим текстам</h3><p>История чатов хранится только в вашем браузере. Запросы к ИИ идут через защищённый сервер, ключи доступа не хранятся в коде страницы. ИИ может ошибаться — в спорных случаях сверяйтесь со словарями и правилами.</p></div>
+    </div>
+  </div>
+  <div class="wrap facts">
     <div><span class="eyebrow">Из истории языка</span><h2>Знаете ли вы?</h2><div class="orn">◆ ❦ ◆</div>
       <p class="dropcap">Русская письменность прошла долгий путь — от кириллицы Кирилла и Мефодия до современной орфографии. Каждое правило хранит память о живом языке.</p></div>
     <div class="grid3">
@@ -485,33 +557,140 @@ window.GRAMOTEY_COMMANDS = [
 const AZ=["Аз","Буки","Веди","Глаголь","Добро","Есть","Живете","Зело","Земля","Иже","Како","Люди","Мыслете","Наш","Он","Покой","Рцы","Слово","Твердо"];
 document.getElementById("band").innerHTML=(AZ.map(a=>`<span>${a}</span><i>◆</i>`).join("")).repeat(2);
 
-/* ---------- Text checker ---------- */
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-function checkText(){
-  const src=document.getElementById("chkText").value;
-  const found=[]; let html=esc(src);
-  WORDS.forEach(w=>{
-    const wrong=w[1]; if(wrong.includes(" ")&&!/^[а-яё -]+$/i.test(wrong)) return;
-    const re=new RegExp("(^|[^а-яё])("+wrong.replace(/[-]/g,"\\-")+")(?=[^а-яё]|$)","gi");
-    if(re.test(src)){ found.push(w); html=html.replace(re,(m,a,b)=>a+"<mark>"+b+"</mark>"); }
-  });
-  if(/(^|[^,\s])\s+(что|чтобы|который|которая|которое|которые|потому что)\s/i.test(src.replace(/^\s*\S+\s+(что)/i,""))){
-    found.push(["запятая","","перед «что», «чтобы», «который» обычно ставится запятая"]);
+/* ---------- Router: каждый раздел — отдельная страница ---------- */
+const Router=(()=>{
+  const views=[...document.querySelectorAll(".view")], nav=document.querySelector("header nav"), burger=document.getElementById("burger");
+  let cur=null;
+  function show(v){
+    if(!v||v===cur) return false;
+    views.forEach(x=>x.hidden=x!==v); cur=v;
+    nav.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+v.id));
+    window.scrollTo(0,0); setTimeout(()=>window.dispatchEvent(new Event("scroll")),60);
+    return true;
   }
-  const out=document.getElementById("chkOut");
-  out.innerHTML = found.length
-    ? `<div class="card" style="background:#fff">${html.replace(/\n/g,"<br>")}</div><ul class="chk-list">${found.map(w=>w[1]?`<li><s>${w[1]}</s> → <b>${w[0]}</b>${w[2]?" · "+w[2]:""}</li>`:`<li><b>Запятая:</b> ${w[2]}</li>`).join("")}</ul>`
-    : `<p><b style="color:var(--ok)">Ошибок из моего словаря не найдено.</b> Молодец!</p>`;
-  return found;
-}
-document.getElementById("chkBtn").onclick=()=>{
-  const f=checkText();
-  Gramotey.say(f.length?`Нашёл ошибок: ${f.length}. `+f.slice(0,4).map(w=>w[1]?`Не ${w[1]}, а ${w[0]}.`:"Не забудь запятую перед что или который.").join(" ")+" Ничего страшного, теперь ты знаешь, как правильно. Молодец!":"Ошибок не нашёл. Молодец, ты пишешь грамотно!",{point:"#chkOut",mood:f.length?"think":"happy"});
+  function reveal(el){ const v=el&&(el.classList&&el.classList.contains("view")?el:el.closest(".view")); return show(v); }
+  function route(){
+    const id=decodeURIComponent(location.hash.slice(1))||"top";
+    const el=document.getElementById(id);
+    if(!el){ show(views[0]); return; }
+    const changed=reveal(el);
+    if(!el.classList.contains("view")) setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),changed?80:0);
+  }
+  burger.onclick=()=>{ const o=nav.classList.toggle("open"); burger.setAttribute("aria-expanded",o); };
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a) return;
+    nav.classList.remove("open"); burger.setAttribute("aria-expanded","false");
+    if(a.getAttribute("href")===location.hash){ e.preventDefault(); route(); }
+  });
+  window.addEventListener("hashchange",route);
+  window.GRAMOTEY_REVEAL=reveal;
+  route();
+  return {show,reveal,route};
+})();
+
+/* ---------- Text checker: «Разбор текста» ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KINDS={orth:["Орфография","k-orth"],punct:["Пунктуация","k-punct"],gram:["Грамматика","k-gram"],style:["Речь и стиль","k-style"]};
+const STYLE_WORDS=["щас","ложить","конешно","скушно","симпотичный"];
+const LOCAL_RULES={
+  "вообщем":["Слова «вообщем» нет в русском языке. Есть наречие «вообще» и сочетание «в общем» (раздельно).","«Вообще» пишется слитно, «в общем» — раздельно: это предлог с прилагательным.","Вообще-то я согласен. В общем, всё хорошо."],
+  "вобщем":["Сочетание «в общем» пишется раздельно.","Предлог «в» со словом «общем» пишется раздельно.","В общем, поездка удалась."],
+  "щас":["«Щас» — разговорное сокращение, в письменной речи нужно полное слово.","В письменной речи используем литературные формы слов, без просторечных сокращений.","Я сейчас приду."],
+  "извените":["В слове «извините» после «з» и после «в» пишется буква «и».","Словарное слово: его написание нужно запомнить (извинить, извинение).","Извините, что опоздал."],
+  "одеть шапку":["Надеть — что-то на себя, одеть — кого-то.","Надеть (одежду на себя) — одеть (кого-то): надеть пальто, одеть ребёнка.","Надень шапку, на улице холодно."],
+  "ложить":["Глагола «ложить» без приставки в литературном языке нет.","Без приставки — «класть», с приставкой — «положить», «уложить».","Я кладу книгу на стол."],
+  "придти":["Современная норма — «прийти» (как «уйти», «войти»).","Глагол «прийти» пишется с буквой «й».","Я приду завтра. Мне нужно прийти пораньше."]
 };
+function findIn(src,frag){
+  if(!frag) return -1;
+  let i=src.indexOf(frag); if(i>=0) return i;
+  return src.toLowerCase().indexOf(frag.toLowerCase());
+}
+function localCheck(src){
+  const errors=[]; let corrected=src;
+  WORDS.forEach(w=>{
+    const wrong=w[1]; if(!wrong||(wrong.includes(" ")&&!/^[а-яё -]+$/i.test(wrong))) return;
+    const re=new RegExp("(^|[^а-яё])("+wrong.replace(/[-]/g,"\\-")+")(?=[^а-яё]|$)","gi");
+    let m; while((m=re.exec(src))){
+      const fact=m[2], cap=fact[0]===fact[0].toUpperCase();
+      const right=(wrong==='вообщем'&&src[m.index+m[0].length]===',')?'в общем':w[0].split(" (")[0];
+      const r2=cap?right[0].toUpperCase()+right.slice(1):right, lr=LOCAL_RULES[wrong.toLowerCase()];
+      errors.push({type:STYLE_WORDS.includes(wrong)?"style":"orth",wrong:fact,right:r2,
+        explanation:lr?lr[0]:`Правильно пишется «${right}»${w[2]?" ("+w[2]+")":""}.`,
+        rule:lr?lr[1]:(w[2]==="исключение"?"Слово-исключение: его написание нужно запомнить.":w[2]==="через дефис"?"Слова с частицами -то, -либо, -нибудь и наречия с по- на -ски пишутся через дефис.":"Словарное слово: его написание проверяют по орфографическому словарю и запоминают."),
+        example:lr?lr[2]:""});
+      corrected=corrected.replace(fact,r2);
+    }
+  });
+  const cm=/([а-яё]+)\s+(что|чтобы|который|которая|которое|которые|потому что)(?=[\s.,!?]|$)/gi;
+  let m; while((m=cm.exec(src))){
+    if(m.index===0||/^(то|не|и|а|но|вот|так|чем|ведь|это|из-за|о|в|на|про)$/i.test(m[1])) continue;
+    const frag=m[0]; errors.push({type:"punct",wrong:frag,right:m[1]+", "+m[2],explanation:`Перед «${m[2]}» здесь начинается придаточная часть — её отделяют запятой.`,rule:"В сложноподчинённом предложении придаточная часть отделяется запятой: перед союзами «что», «чтобы», «потому что» и союзным словом «который».",example:"Я знаю, что ты придёшь."});
+    corrected=corrected.replace(frag,m[1]+", "+m[2]);
+  }
+  return {local:true,errors,corrected,summary:errors.length?"Грамотей нашёл ошибки из своего словаря. Подробный разбор с ИИ сейчас недоступен — проверьте текст ещё раз чуть позже.":"Ошибок из словаря Грамотея не найдено."};
+}
+function renderAnalysis(src,d){
+  const errs=(d.errors||[]).filter(e=>e&&e.wrong).map(e=>Object.assign({},e,{type:KINDS[e.type]?e.type:"orth"}));
+  const cnt={orth:0,punct:0,gram:0,style:0}; errs.forEach(e=>cnt[e.type]++);
+  // черновик с пометками
+  const spans=[]; errs.forEach((e,i)=>{ const at=findIn(src,e.wrong); if(at<0) return;
+    if(spans.some(s=>at<s.end&&at+e.wrong.length>s.at)) return; spans.push({at,end:at+e.wrong.length,i,e}); });
+  spans.sort((a,b)=>a.at-b.at);
+  let html="",pos=0; spans.forEach(s=>{ html+=esc(src.slice(pos,s.at))+`<mark class="${KINDS[s.e.type][1]}" title="${esc(s.e.right||"")}">${esc(src.slice(s.at,s.end))}<sup>${s.i+1}</sup></mark>`; pos=s.end; });
+  html+=esc(src.slice(pos));
+  const clean=d.corrected||src;
+  const out=document.getElementById("chkOut");
+  out.innerHTML=`<div class="an">
+    <div class="an-head"><div class="orn c">◆ ❦ ◆</div><h2>Разбор текста</h2><p>${esc(d.summary||(errs.length?"Найдены ошибки — смотрите разбор ниже.":"Ошибок не найдено. Молодец!"))}</p></div>
+    <div class="an-stats">${Object.keys(KINDS).map(k=>`<div class="an-stat ${KINDS[k][1]}"><b>${cnt[k]}</b><span>${KINDS[k][0]}</span></div>`).join("")}</div>
+    <div class="an-two">
+      <div class="card"><span class="tag">Черновик с пометками</span><div class="an-draft">${html.replace(/\n/g,"<br>")}</div></div>
+      <div class="card"><span class="tag" style="color:var(--green)">Чистовик</span><div class="an-clean" id="chkClean">${esc(clean)}</div>
+        <div class="row" style="margin-top:14px"><button class="btn small ghost" type="button" id="chkCopy">📋 Копировать</button><button class="btn small" type="button" id="chkAgain" style="background:var(--green);border-color:var(--green)">↻ Проверить повторно</button></div></div>
+    </div>
+    ${errs.length?`<div class="an-errs">${errs.map((e,i)=>`<div class="an-err ${KINDS[e.type][1]}">
+      <div class="top"><span class="kind">${KINDS[e.type][0]}</span><span class="n">${i+1}</span></div>
+      <span class="lbl">Ошибка</span><div class="wrong">${esc(e.wrong)}</div>
+      <span class="lbl">Правильный вариант</span><div class="right">${esc(e.right||"")}</div>
+      ${e.explanation?`<span class="lbl">Объяснение</span><p>${esc(e.explanation)}</p>`:""}
+      ${e.rule?`<div class="rule"><span class="lbl">Правило</span>${esc(e.rule)}</div>`:""}
+      ${e.example?`<span class="lbl">Пример</span><p class="exm">${esc(e.example)}</p>`:""}
+    </div>`).join("")}</div>`:""}
+    ${d.local?`<p class="an-note">Проверка по словарю Грамотея (ИИ сейчас недоступен).</p>`:`<p class="an-note">Разбор подготовил ИИ. В спорных случаях сверяйтесь со словарём и правилами.</p>`}
+  </div>`;
+  document.getElementById("chkCopy").onclick=e=>{ navigator.clipboard&&navigator.clipboard.writeText(clean); e.target.textContent="✓ Скопировано"; };
+  document.getElementById("chkAgain").onclick=()=>{ document.getElementById("chkText").value=clean; updCount(); runCheck(); window.scrollTo({top:document.getElementById("check").offsetTop,behavior:"smooth"}); };
+  return errs;
+}
+let checking=false;
+async function runCheck(opts){
+  opts=opts||{};
+  const src=document.getElementById("chkText").value.trim(), out=document.getElementById("chkOut"), btn=document.getElementById("chkBtn");
+  if(!src){ out.innerHTML=`<p class="chk-loading">Сначала вставьте текст.</p>`; return []; }
+  if(checking) return []; checking=true; btn.disabled=true;
+  out.innerHTML=`<p class="chk-loading">✒ Грамотей внимательно читает текст… Это займёт несколько секунд.</p>`;
+  let d;
+  try{ if(!window.GRAMOTEY_CHECK) throw new Error("no AI"); d=await window.GRAMOTEY_CHECK(src); }
+  catch(e){ console.warn("check:",e); d=localCheck(src); }
+  checking=false; btn.disabled=false;
+  const errs=renderAnalysis(src,d);
+  if(!opts.silent){
+    const n=errs.length;
+    Gramotey.say(n?`Нашёл ошибок: ${n}. `+errs.slice(0,3).map(e=>`Не ${e.wrong}, а ${e.right}.`).join(" ")+" Ниже — правило к каждой ошибке. Ничего страшного, ты молодец!":"Ошибок не нашёл. Молодец, ты пишешь грамотно!",{point:"#chkOut",mood:n?"think":"happy"});
+  }
+  return errs;
+}
+const EXAMPLES=["Вообщем, я щас приду и извените что опаздываю.","Я знаю что ты придёшь. Мы одели куртки и пошли гулять, было очень скушно.","Книга которую я читаю очень интерестно написана, конешно мне она нравиться."];
+const chkText=document.getElementById("chkText"), chkCount=document.getElementById("chkCount");
+function updCount(){ chkCount.textContent=chkText.value.length+" / 8000"; }
+chkText.maxLength=8000; chkText.addEventListener("input",updCount); updCount();
+document.getElementById("chkExample").onclick=()=>{ chkText.value=pick(EXAMPLES); updCount(); };
+document.getElementById("chkBtn").onclick=()=>runCheck();
 GRAMOTEY_COMMANDS.unshift({re:/проверь (мой )?текст|проверка текста/, run(m,raw){
   if(raw.replace(/.*?(текст[а-я]*)[\s:,—-]*/i,"").trim().length>12) return {text:"",soft:true};
-  const f=checkText();
-  return {text:f.length?`Нашёл ошибок: ${f.length}. `+f.slice(0,4).map(w=>w[1]?`Не ${w[1]}, а ${w[0]}.`:"Не забудь запятую.").join(" ")+" Ничего страшного, ты молодец!":"Ошибок не нашёл. Молодец!",point:"#check"};
+  Router.reveal(document.getElementById("check")); runCheck();
+  return null;
 }});
 FEELINGS.slice().reverse().forEach(f=>GRAMOTEY_COMMANDS.unshift({soft:true, re:f.re, run(){ return {text:pick(f.a),mood:"happy"}; }}));
 GRAMOTEY_COMMANDS.push({soft:true, re:/(буква е|букву е|кто придумал|дашков)/, run(){ return {text:"Букву ё предложила княгиня Екатерина Дашкова в 1783 году.",point:"#about"}; }});
@@ -604,9 +783,9 @@ const Chat=(()=>{
 })();
 document.querySelectorAll(".chip").forEach(b=>{ const t=b.getAttribute("onclick").match(/handle\('(.+?)'\)/)[1]; b.removeAttribute("onclick"); b.onclick=()=>{ document.getElementById("chat").scrollIntoView({behavior:"smooth",block:"center"}); Chat.send(t); }; });
 </script>
-<script src="config.js?v=4"></script>
-<script src="ai.js?v=4"></script>
-<script src="assistant.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="ai.js?v=5"></script>
+<script src="assistant.js?v=5"></script>
 <script>{ const svg=document.querySelector(".gr-body"); if(svg){ const c=svg.cloneNode(true); c.removeAttribute("class"); c.setAttribute("viewBox","22 8 68 68"); document.querySelector(".chat-ava").appendChild(c); } }</script>
 </body>
 </html>

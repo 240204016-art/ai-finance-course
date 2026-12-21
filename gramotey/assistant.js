@@ -195,6 +195,7 @@
     opts = opts || {}; lastSay = Date.now();
     if (opts.point){
       const el = typeof opts.point === "string" ? document.querySelector(opts.point) : opts.point;
+      if (el && window.GRAMOTEY_REVEAL) window.GRAMOTEY_REVEAL(el);
       if (el){ el.scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(()=>walkToEl(el), 650); }
     }
     if (opts.mood === "happy"){ root.classList.remove("happy"); void root.offsetWidth; root.classList.add("happy"); setTimeout(()=>root.classList.remove("happy"), 1100); }

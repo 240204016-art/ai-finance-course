@@ -35,12 +35,13 @@
     return { status: r.status, text: await r.text() };
   }
 
-  async function gemini(contents){
+  async function gemini(contents, o){
+    o = o || {};
     const s = settings(), key = (s.apiKey || '').trim();
     if (!key && !CFG.proxyUrl) throw new Error('no AI configured');
-    const body = { systemInstruction:{ parts:[{ text:SYSTEM }] }, contents,
-      generationConfig:{ temperature:0.7, maxOutputTokens:900 } };
-    const models = [...new Set([s.textModel, ...(CFG.models || [])].filter(m => m && !/image/.test(m)))];
+    const body = { systemInstruction:{ parts:[{ text:o.system || SYSTEM }] }, contents,
+      generationConfig:Object.assign({ temperature:o.temperature != null ? o.temperature : 0.7, maxOutputTokens:o.maxTokens || 900 }, o.json ? { responseMimeType:'application/json' } : {}) };
+    const models = [...new Set([...(o.models || []), s.textModel, ...(CFG.models || [])].filter(m => m && !/image/.test(m)))];
     let last = '';
     for (const m of models){
       let r;
@@ -58,10 +59,11 @@
     throw new Error('Gemini: ' + last);
   }
 
-  async function openrouter(contents){
+  async function openrouter(contents, o){
+    o = o || {};
     if (!CFG.proxyUrl) throw new Error('no proxy');
-    const messages = [{ role:'system', content:SYSTEM }].concat(contents.map(c => ({ role: c.role === 'model' ? 'assistant' : 'user', content: c.parts[0].text })));
-    const r = await proxy({ action:'openrouter', body:{ model:'openrouter/free', messages, temperature:0.7 } }, 60000);
+    const messages = [{ role:'system', content:o.system || SYSTEM }].concat(contents.map(c => ({ role: c.role === 'model' ? 'assistant' : 'user', content: c.parts[0].text })));
+    const r = await proxy({ action:'openrouter', body:{ model:'openrouter/free', messages, temperature:o.temperature != null ? o.temperature : 0.7 } }, 60000);
     if (r.status !== 200) throw new Error('OpenRouter: ' + r.status);
     const d = JSON.parse(r.text), m = d.choices && d.choices[0] && d.choices[0].message;
     const out = m && String(m.content || '').trim();
@@ -78,6 +80,32 @@
     catch(e){ console.warn(e); ans = await openrouter(contents).catch(err => { history.pop(); throw err; }); }
     history.push({ role:'model', text:ans });
     return ans;
+  };
+  /* Разбор текста: ИИ возвращает JSON с ошибками, исправленным текстом и правилами. */
+  const CHECK_SYSTEM = [
+    'Ты — опытный корректор и учитель русского языка. Проверь текст ученика на орфографию, пунктуацию, грамматику, речь и стиль.',
+    'Ответь ТОЛЬКО валидным JSON без пояснений вокруг, строго по схеме:',
+    '{"summary":"1–2 предложения: общий вывод о тексте","corrected":"полностью исправленный текст, смысл и тон сохранить",',
+    '"errors":[{"type":"orth|punct|gram|style","wrong":"фрагмент ТОЧНО как в исходном тексте (1–3 слова)","right":"правильный вариант этого фрагмента",',
+    '"explanation":"почему это ошибка, 1–2 простых предложения","rule":"формулировка правила русского языка","example":"короткий верный пример"}]}',
+    'type: orth — орфография, punct — пунктуация (пропущенная или лишняя запятая и т. п.; в wrong укажи слова вокруг места ошибки, в right — с верными знаками), gram — грамматика, style — речь и стиль (просторечие, повтор, неуместное слово).',
+    'Не выдумывай проверочные слова: если слово словарное (не проверяется ударением), так и скажи — «словарное слово, его нужно запомнить». '+
+    'Каждая ошибка — отдельный элемент. Не выдумывай ошибок: если текст верный, errors — пустой массив. Пиши по-русски, просто и доброжелательно — для школьников.'
+  ].join('\n');
+  function parseJSON(t){
+    t = String(t).replace(/^```(?:json)?\s*|\s*```$/g, '').trim();
+    const a = t.indexOf('{'), b = t.lastIndexOf('}');
+    return JSON.parse(a >= 0 ? t.slice(a, b + 1) : t);
+  }
+  window.GRAMOTEY_CHECK = async function(text){
+    const contents = [{ role:'user', parts:[{ text:'Текст ученика:\n«' + text + '»' }] }];
+    const o = { system:CHECK_SYSTEM, temperature:0.2, maxTokens:4000, json:true, models:CFG.checkModels || [] };
+    let raw;
+    try { raw = await gemini(contents, o); }
+    catch(e){ console.warn(e); raw = await openrouter(contents, o); }
+    const d = parseJSON(raw);
+    if (!d || !Array.isArray(d.errors)) throw new Error('bad check JSON');
+    return d;
   };
   window.GRAMOTEY_AI.reset = () => { history.length = 0; };
   window.GRAMOTEY_AI.load = msgs => { history.length = 0; (msgs || []).forEach(m => history.push({ role:m.role, text:m.text })); };
