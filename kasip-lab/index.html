@@ -305,6 +305,52 @@ footer{position:relative}footer::before{content:"";position:absolute;left:0;righ
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.bd{position:fixed;right:18px;bottom:16px;z-index:60;width:130px;display:flex;flex-direction:column;align-items:center;pointer-events:none;font-family:Inter,system-ui,sans-serif;transition:bottom .8s cubic-bezier(.45,.05,.3,1)}
+.bd *{box-sizing:border-box}
+.bd-body{width:104px;height:122px;pointer-events:auto;cursor:pointer;animation:bd-hover 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 16px rgba(20,30,70,.35))}
+.bd.speaking .bd-body{animation:bd-hover 1.2s ease-in-out infinite}
+.bd.happy .bd-body{animation:bd-jump .55s ease 2}
+.bd-arm-l{transform-origin:24px 78px}.bd-arm-r{transform-origin:96px 78px}
+.bd.speaking .bd-arm-r,.bd.wave .bd-arm-r{animation:bd-wave .5s ease-in-out infinite}
+.bd-ant{transform-origin:60px 18px;animation:bd-ant 2.4s ease-in-out infinite}
+.bd-led{animation:bd-led 1.6s ease-in-out infinite}
+.bd.thinking .bd-led{animation:bd-led .35s ease-in-out infinite}
+.bd-eye{transform-box:fill-box;transform-origin:center;animation:bd-blink 4.6s infinite}
+.bd-mouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.25);transition:transform .1s}
+.bd.speaking .bd-mouth{animation:bd-talk .2s ease-in-out infinite alternate}
+.bd-jet{transform-box:fill-box;transform-origin:center top;animation:bd-jet .35s ease-in-out infinite alternate}
+@keyframes bd-hover{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-2deg)}}
+@keyframes bd-jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-24px) scale(1.05) rotate(4deg)}}
+@keyframes bd-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg)}}
+@keyframes bd-ant{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes bd-led{50%{opacity:.35}}
+@keyframes bd-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes bd-talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes bd-jet{from{transform:scaleY(.7);opacity:.6}to{transform:scaleY(1.15);opacity:1}}
+.bd-bubble{pointer-events:auto;position:absolute;right:118px;bottom:84px;width:max-content;max-width:min(330px,calc(100vw - 160px));max-height:50vh;overflow:auto;background:#fff;color:#16213f;border:1.5px solid #dde3f0;border-radius:18px 18px 4px 18px;padding:12px 15px;font-size:15px;line-height:1.45;box-shadow:0 18px 40px -16px rgba(36,59,115,.55);opacity:0;transform:translateX(12px) scale(.95);transform-origin:right bottom;transition:opacity .25s,transform .25s;white-space:pre-line}
+.bd-bubble.show{opacity:1;transform:none}
+.bd-bubble .bd-heard{display:block;color:#1E9C7C;font-size:13px;font-weight:700;margin-bottom:4px}.bd-bubble .bd-heard:empty{display:none}
+.bd-bubble .bd-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bd-bubble .bd-acts:empty{display:none}
+.bd-bubble .bd-acts a{font-size:13px;font-weight:700;text-decoration:none;color:#243B73;background:#FFC857;border-radius:99px;padding:4px 11px}
+.bd-x{position:absolute;top:4px;right:6px;border:0;background:none;color:#8a94b3;cursor:pointer;font-size:14px;line-height:1;padding:4px}
+.bd-ctl{pointer-events:auto;display:flex;gap:6px;margin-top:-2px}
+.bd-ctl button{border:0;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:#243B73;color:#fff;box-shadow:0 6px 16px -6px rgba(36,59,115,.8);transition:transform .15s,background .2s}
+.bd-ctl button:hover{transform:scale(1.1)}
+.bd-ctl .bd-mic{background:#54C6A9;color:#0f2a24;width:44px;height:44px;font-size:18px}
+.bd-ctl .bd-mic.on{background:#FFC857;animation:bd-pulse 1.3s infinite}
+@keyframes bd-pulse{0%{box-shadow:0 0 0 0 rgba(255,200,87,.6)}100%{box-shadow:0 0 0 16px rgba(255,200,87,0)}}
+.bd-name{pointer-events:none;font-size:12px;font-weight:800;color:#243B73;background:#fff;border:1.5px solid #dde3f0;border-radius:99px;padding:1px 10px;margin-top:5px}
+.bd-type{pointer-events:auto;display:none;position:absolute;right:118px;bottom:16px;width:min(300px,calc(100vw - 160px))}
+.bd-type.show{display:flex}
+.bd-type input{flex:1;font-size:15px;padding:10px 12px;border-radius:14px 0 0 14px;border:1.5px solid #dde3f0;border-right:0;background:#fff;color:#16213f}
+.bd-type button{border:0;border-radius:0 14px 14px 0;background:#243B73;color:#fff;padding:0 14px;cursor:pointer;font-size:16px}
+.bd-hl{animation:bd-hl 1.6s ease 2}
+@keyframes bd-hl{50%{box-shadow:0 0 0 6px rgba(255,200,87,.7)}}
+@media(max-width:640px){.bd{right:4px;bottom:8px;width:108px}.bd-body{width:74px;height:88px}.bd-ctl{gap:4px}.bd-ctl button{width:31px;height:31px;font-size:13px}.bd-ctl .bd-mic{width:36px;height:36px}
+ .bd-bubble{right:100px;bottom:64px;font-size:14px;max-width:calc(100vw - 112px)}.bd-type{right:100px;bottom:10px;width:calc(100vw - 112px)}}
+body.on-ai .bd{display:none}
+</style>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -862,7 +908,118 @@ function start(d){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x
  addEventListener('hashchange',route);route();setAIState();load3D();
  window.claude?.use?.('sample').then(s=>{sample=s;setAIState()}).catch(()=>{})}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+/* ---------- Бағдар бот ---------- */
+
+(function(){
+const NAME='Бағдар';
+const svg=`<svg class="bd-body" viewBox="0 0 120 140" aria-hidden="true">
+ <defs><linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7f7"/></linearGradient>
+ <linearGradient id="bdj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC857"/><stop offset="1" stop-color="#FFC857" stop-opacity="0"/></linearGradient></defs>
+ <ellipse class="bd-jet" cx="60" cy="126" rx="10" ry="12" fill="url(#bdj)"/>
+ <g class="bd-ant"><line x1="60" y1="18" x2="60" y2="6" stroke="#243B73" stroke-width="3" stroke-linecap="round"/><circle class="bd-led" cx="60" cy="6" r="5" fill="#FFC857"/></g>
+ <g class="bd-arm-l"><rect x="14" y="76" width="12" height="28" rx="6" fill="#54C6A9"/><circle cx="20" cy="106" r="6" fill="#243B73"/></g>
+ <g class="bd-arm-r"><rect x="94" y="76" width="12" height="28" rx="6" fill="#54C6A9"/><circle cx="100" cy="106" r="6" fill="#243B73"/></g>
+ <path d="M30 78 Q30 70 40 70 H80 Q90 70 90 78 V108 Q90 118 80 118 H40 Q30 118 30 108z" fill="url(#bdg)" stroke="#c9d3ea" stroke-width="1.5"/>
+ <polygon points="60,82 70,88 70,100 60,106 50,100 50,88" fill="#FFC857"/><circle cx="60" cy="94" r="4" fill="#243B73"/>
+ <rect x="18" y="16" width="84" height="58" rx="22" fill="#243B73"/>
+ <rect x="26" y="24" width="68" height="42" rx="16" fill="#0f1a3d"/>
+ <circle cx="16" cy="44" r="6" fill="#54C6A9"/><circle cx="104" cy="44" r="6" fill="#54C6A9"/>
+ <g class="bd-eyes"><ellipse class="bd-eye bd-pupil" cx="46" cy="42" rx="7" ry="8" fill="#7fe0c6"/><ellipse class="bd-eye bd-pupil" cx="74" cy="42" rx="7" ry="8" fill="#7fe0c6"/></g>
+ <ellipse cx="36" cy="54" rx="5" ry="2.6" fill="#ff8fa3" opacity=".55"/><ellipse cx="84" cy="54" rx="5" ry="2.6" fill="#ff8fa3" opacity=".55"/>
+ <rect class="bd-mouth" x="52" y="53" width="16" height="7" rx="3.5" fill="#FFC857"/>
+</svg>`;
+const root=document.createElement('div');root.className='bd';
+root.innerHTML=`<div class="bd-bubble" role="status" aria-live="polite"><button class="bd-x" type="button" aria-label="Жабу">✕</button><span class="bd-heard"></span><span class="bd-text"></span><div class="bd-acts"></div></div>${svg}
+<div class="bd-ctl"><button class="bd-mic" type="button" aria-label="Дауыспен сұрау"><i class="fa-solid fa-microphone"></i></button><button class="bd-kbd" type="button" aria-label="Жазып сұрау"><i class="fa-solid fa-keyboard"></i></button><button class="bd-snd" type="button" aria-label="Дыбысты өшіру"><i class="fa-solid fa-volume-high"></i></button></div>
+<span class="bd-name">${NAME}</span>
+<form class="bd-type"><input type="text" placeholder="Сұрағыңды жаз..." aria-label="Бағдарға сұрақ"><button type="submit" aria-label="Жіберу"><i class="fa-solid fa-paper-plane"></i></button></form>`;
+document.body.appendChild(root);
+const q=s=>root.querySelector(s),bub=q('.bd-bubble'),tx=q('.bd-text'),hd=q('.bd-heard'),acts=q('.bd-acts'),mic=q('.bd-mic'),form=q('.bd-type'),inp=form.querySelector('input'),snd=q('.bd-snd');
+let hideT,lastSay=0,muted=localStorage.getItem('bd-mute')==='1',user=false;
+function setSnd(){snd.innerHTML=`<i class="fa-solid fa-volume-${muted?'xmark':'high'}"></i>`;snd.setAttribute('aria-label',muted?'Дыбысты қосу':'Дыбысты өшіру')}setSnd();
+function show(t,heard,links,ms){tx.textContent=t;hd.textContent=heard?'«'+heard+'»':'';acts.innerHTML=(links||[]).map(([h,l])=>`<a href="${h}">${l}</a>`).join('');bub.classList.add('show');clearTimeout(hideT);if(ms)hideT=setTimeout(()=>bub.classList.remove('show'),ms)}
+q('.bd-x').onclick=()=>{bub.classList.remove('show');synth&&synth.cancel()};
+acts.addEventListener('click',()=>setTimeout(()=>bub.classList.remove('show'),300));
+function mood(c){root.classList.remove(c);void root.offsetWidth;root.classList.add(c);setTimeout(()=>root.classList.remove(c),1200)}
+/* eyes follow cursor */
+const pupils=root.querySelectorAll('.bd-pupil');
+addEventListener('pointermove',e=>{const r=root.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+40),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/150)*3.5;pupils.forEach((p,i)=>{p.setAttribute('cx',(i?74:46)+dx/d*k);p.setAttribute('cy',42+dy/d*k)})},{passive:true});
+/* voice */
+const synth=window.speechSynthesis;let voice=null,kk=false;
+function pick(){if(!synth)return;const vs=synth.getVoices();voice=vs.find(v=>/^kk/i.test(v.lang))||null;kk=!!voice;if(!voice)voice=vs.find(v=>/^ru/i.test(v.lang)&&/google|natural|online|milena/i.test(v.name))||vs.find(v=>/^ru/i.test(v.lang))||null}
+if(synth){pick();synth.onvoiceschanged=pick}
+function speak(t){return new Promise(res=>{const done=()=>{root.classList.remove('speaking');clearTimeout(hideT);hideT=setTimeout(()=>bub.classList.remove('show'),9000);res()};
+ if(muted||!synth||!voice){root.classList.add('speaking');setTimeout(done,Math.min(6000,800+t.length*35));return}
+ synth.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[*#_`]/g,'').slice(0,600));u.lang=voice.lang;u.voice=voice;u.rate=1;u.pitch=1.2;u.onend=done;u.onerror=done;root.classList.add('speaking');synth.speak(u);
+ setTimeout(()=>{if(!synth.speaking)done()},1500+t.length*95)})}
+function say(t,o){o=o||{};lastSay=Date.now();if(o.mood)mood(o.mood);
+ if(o.point){const el=typeof o.point==='string'?document.querySelector(o.point):o.point;if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('bd-hl');void el.offsetWidth;el.classList.add('bd-hl')}}
+ show(t,o.heard,o.links);return speak(t)}
+/* advice by page + progress */
+const qn=()=>Object.keys(S.ans).length,done=()=>qn()>=Q.length,played=()=>Object.keys(S.g1).length+(S.g3?1:0)+(S.g2?1:0);
+function tip(v){
+ if(v==='home'){if(!qn())return['Сәлем! Мен Бағдармын, саған мамандық табуға көмектесемін. Неден бастаймыз? Алдымен 15 сұрақтық сауалнамадан өтуге кеңес беремін, бар-жоғы 5–7 минут.',[['#test','Сауалнаманы бастау']]];
+  if(!done())return[`Қайта келгеніңе қуаныштымын! Сауалнамада ${qn()}/${Q.length} сұраққа жауап бердің. Жалғастырайық па?`,[['#test','Жалғастыру']]];
+  if(!played())return[`Сенің Холланд кодың: ${hcode()}. Енді мамандықты ойын арқылы сынап көр, ол қабілетіңді көрсетеді.`,[['#games','Ойындарға өту']]];
+  return[`Сенің кодың: ${hcode()}. Болашақ картаңды ашып, саған сәйкес мамандықтарды қара!`,[['#map','Болашақ картам']]]}
+ if(v==='test')return[done()?'Сауалнама аяқталды, жарайсың! Енді ойындарды ойнап, қабілетіңді тексер.':'Ойланып қалма: бірінші ойыңа келген жауапты таңда. Ешбір нұсқа ұнамаса, «өз жауабымды жазамын» батырмасын бас.',done()?[['#games','Ойындар']]:[]];
+ if(v==='games')return['Үш ойын бар. «Бір күнге маман бол» ойынында клиенттің ризашылығы мен жұмыс сапасына назар аудар. «Уақытпен жарыс» ойынында қатарынан дұрыс жауап берсең, ұпай еселенеді!',[]];
+ if(v==='map')return[qn()?`Бұл сенің болашақ картаң. Пайыздар ұнатуың мен қабілетіңнің қаншалықты сәйкес келетінін көрсетеді, бұл үкім емес. ҰБТ пәндерін міндетті түрде тексер.`:'Картаң әлі бос. Алдымен сауалнамадан өт, сонда мұнда саған сәйкес мамандықтар шығады.',qn()?[['#ai','AI-дан толық сұрау']]:[['#test','Сауалнама']]];
+ if(v==='catalog')return['Мұнда 28 мамандық бар. Түр бойынша сүзгіні қолдан немесе атын ізде. Карточканы ашсаң, ҰБТ пәндері мен жалақыны көресің. Маған да мамандық атын жазып сұрай аласың!',[]];
+ if(v==='market')return['Бұл ресми дерек: stat.gov.kz, 2026 жылғы III тоқсан. Жалақы тек бір көрсеткіш. Өзіңе ұнайтын жұмыста табысқа жету әлдеқайда оңай.',[]];
+ if(v==='parents')return['Ата-анаңа осы бетті көрсет. Мұнда сенімен мамандық туралы қалай сөйлесу керегі жазылған.',[]];
+ return null}
+let lastV=null;
+function onRoute(){const v=(location.hash.slice(1)||'home');document.body.classList.toggle('on-ai',v==='ai');if(v===lastV)return;lastV=v;const t=tip(v);if(!t)return;
+ setTimeout(()=>{if(Date.now()-lastSay<2500&&user)return;show(t[0],'',t[1],user?12000:14000);mood('wave')},700)}
+addEventListener('hashchange',onRoute);
+/* understanding */
+const NAV=[[/сауалнама|тест|сұрақ/,'#test','Сауалнамаға апарамын!'],[/ойын/,'#games','Ойындарға өтейік!'],[/карта|нәтиже|қорытынды/,'#map','Болашақ картаңды ашамын.'],[/жалақы|нарық|табыс/,'#market','Еңбек нарығы бетін ашамын.'],[/ата-ана|ата ана|мұғалім/,'#parents','Ата-ана мен мұғалім бетін ашамын.'],[/барлық мамандық|мамандықтар тізім|каталог/,'#catalog','Мамандықтар әлемін ашамын.']];
+function local(t){const l=t.toLowerCase();
+ if(/^(сәлем|салем|привет|сәлеметсің)/.test(l))return{text:'Сәлем! Мен Бағдармын. Мамандық, ҰБТ пәндері, университет немесе кез келген басқа сұрағың болса, қоя бер!',mood:'happy'};
+ if(/(аш|апар|өт|көрсет|бар)/.test(l))for(const [re,h,txt] of NAV)if(re.test(l)){location.hash=h;return{text:txt}}
+ const p=P.find(p=>l.includes(p.n.toLowerCase().slice(0,Math.max(5,p.n.length-2))));
+ if(p&&/(пән|ұбт|ент|қандай|туралы|жалақы|қайда)/.test(l))return{text:`${p.n} (${p.code}). ҰБТ бейіндік пәндері: ${p.ent}. Сала жалақысы: ${W[p.w][1].toLocaleString('ru-RU')} ₸ (stat.gov.kz). Оқу орындары (мысал): ${p.uni.slice(0,3).join(', ')}.`,links:[['#catalog','Толығырақ']]};
+ return null}
+const hist=[];
+async function ai(t){const brief='\n\nМАҢЫЗДЫ: сен сайттағы «Бағдар» атты көмекші ботсың. Жауабың қысқа болсын: 2–4 сөйлем, тізімсіз, markdown-сыз, достық үнмен.';
+ hist.push({role:'user',content:t});while(hist.length>6)hist.shift();let h=hist.slice();while(h.length&&h[0].role!=='user')h.shift();
+ if(sample){h=h.map((x,k)=>k===0?{role:'user',content:ctx()+brief+'\n\n---\nОқушы: '+x.content}:x);const r=await sample(h,{modelTier:'quick',cache:false});return r.text}
+ if(AI_URL){const res=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({context:dataCtx()+brief,messages:h})});const j=await res.json().catch(()=>({}));if(res.ok&&j.text)return j.text;
+  if(j.error==='rate_limited')return'Сұрақтар тым жиі келіп жатыр. Бір минуттан кейін қайта сұра.';if(j.error==='daily_limit')return'Бүгінгі тегін AI лимиті бітті, ертең қайта сұра. Әзірге «AI кеңесші» бетіндегі офлайн кеңесті қолдана аласың.';throw new Error('ai')}
+ throw new Error('offline')}
+async function handle(t){t=t.trim();if(!t)return;user=true;
+ const l=local(t);if(l)return say(l.text,Object.assign({heard:t},l));
+ root.classList.add('thinking');show('Ойланып жатырмын...',t);
+ let out;try{out=await ai(t)}catch(e){out=offline(t)}
+ root.classList.remove('thinking');out=String(out).replace(/\*\*|__|`|^#+\s/gm,'').trim();
+ hist.push({role:'assistant',content:out});return say(out,{heard:t})}
+/* speech recognition (kk-KZ) */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,on=false;
+function setMic(v){on=v;mic.classList.toggle('on',v);mic.innerHTML=`<i class="fa-solid fa-${v?'stop':'microphone'}"></i>`}
+function listen(){if(!SR){form.classList.add('show');inp.focus();return say('Браузерің дауысты тани алмайды. Сұрағыңды жазып жібер, мен жауап беремін!')}
+ synth&&synth.cancel();rec=new SR();rec.lang='kk-KZ';rec.interimResults=true;rec.maxAlternatives=1;let fin='';
+ rec.onstart=()=>{setMic(true);show('Тыңдап тұрмын... Сұрағыңды айт.','')};
+ rec.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const s=e.results[i][0].transcript;e.results[i].isFinal?fin+=s:it+=s}show('Тыңдап тұрмын...',(fin||it).trim())};
+ rec.onerror=e=>{setMic(false);if(/not-allowed|service-not-allowed/.test(e.error)){form.classList.add('show');say('Микрофонға рұқсат керек. Браузерде рұқсат бер немесе сұрағыңды жаз.')}};
+ rec.onend=()=>{setMic(false);if(fin.trim())handle(fin.trim())};
+ try{rec.start()}catch(e){setMic(false)}}
+mic.onclick=()=>{user=true;if(on){try{rec.stop()}catch(e){}setMic(false)}else listen()};
+q('.bd-kbd').onclick=()=>{user=true;form.classList.toggle('show');if(form.classList.contains('show')){inp.focus();if(!bub.classList.contains('show'))show('Сұрағыңды жаз: мамандық, ҰБТ, оқу, жалақы, кез келген тақырып.','')}};
+snd.onclick=()=>{muted=!muted;localStorage.setItem('bd-mute',muted?'1':'0');setSnd();if(muted&&synth)synth.cancel()};
+form.onsubmit=e=>{e.preventDefault();const v=inp.value;inp.value='';handle(v)};
+q('.bd-body').onclick=()=>{user=true;mood('happy');if(!bub.classList.contains('show')){const t=tip(lastV||'home');say(t?t[0]:'Сұрағың бар ма? Мені басып сөйле немесе жаз!',{links:t?t[1]:[]})}else{form.classList.add('show');inp.focus()}};
+/* idle advice */
+let idleT;function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{if(bub.classList.contains('show')||Date.now()-lastSay<40000)return idle();const t=tip(lastV||'home');if(t){show('Кеңес: '+t[0],'',t[1],12000);mood('wave')}idle()},60000)}
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,idle,{passive:true}));idle();
+window.Bagdar={say,handle,show};
+setTimeout(onRoute,900);
+})();
+
 }
 </script>
+
+
 </body>
 </html>
