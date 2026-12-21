@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1630);--ink:light-dark(#16213f,#eef2fb);--mut:light-dark(#56607d,#aab5d6);
@@ -138,6 +139,76 @@ footer{background:var(--band);color:#c9d4f5;padding:28px 0;font-size:14px;margin
 footer a{color:#fff}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
+
+/* pictures */
+.pic{position:relative;display:grid;place-items:center;background:var(--pc);color:#fff;border-radius:14px;overflow:hidden;aspect-ratio:16/9;font-size:46px;background-image:radial-gradient(circle at 86% 18%,rgba(255,255,255,.2) 0 20%,transparent 21%),radial-gradient(circle at 8% 110%,rgba(0,0,0,.14) 0 34%,transparent 35%)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic.sm{font-size:38px}.pic.hero{font-size:84px;aspect-ratio:16/10;border-radius:18px}
+.pic.mini{display:inline-grid;width:30px;height:30px;aspect-ratio:1;border-radius:8px;font-size:15px;vertical-align:middle;margin-inline-end:6px;background-image:none}
+.card .pic{margin:-6px -6px 12px}
+/* own answer */
+.ownb{display:flex;gap:12px;align-items:center;width:100%;text-align:start;min-height:56px;padding:12px 16px;border-radius:14px;border:1.5px dashed var(--line);background:transparent;cursor:pointer;font-size:16px;margin-bottom:12px}
+.ownb:hover,.ownb.sel{border-color:var(--navy);border-style:solid}.ownb.sel{background:color-mix(in srgb,var(--y) 30%,var(--card))}
+.ownb .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--y);color:#1b2546;font-size:13px}
+.ownf{margin:-4px 0 16px}.ownf textarea{min-height:80px;margin-bottom:8px}
+/* game arena */
+.arena{background:var(--band);color:#fff;border-radius:24px;padding:clamp(16px,3vw,28px);max-width:900px;margin:0 auto;transition:box-shadow .2s}
+.arena.center{text-align:center}.arena.center .pic.hero{max-width:340px;margin:0 auto 14px}
+.arena .ah{color:#fff;margin:6px 0}.arena .as{color:#cdd7f5;max-width:36em;margin-inline:auto}
+.arena .big{font-size:56px;color:var(--y);margin-bottom:10px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #3d548f}
+.hud .fa-star,.hud .fa-fire{color:var(--y)}
+.ab{background:#33498a;color:#fff;border:0;border-radius:99px;padding:9px 14px;min-height:40px;cursor:pointer;font-weight:600}
+.ab:hover{background:#3e57a0}
+.btn.o.light{color:#fff;border-color:#6d82bd}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px;text-align:start}
+.pcard{display:flex;flex-direction:column;background:#2e4687;border:2px solid transparent;border-radius:18px;padding:8px;color:#fff;cursor:pointer;text-align:start}
+.pcard:hover{border-color:var(--y);transform:translateY(-2px)}.pcard{transition:transform .15s,border-color .15s}
+.pcb{display:grid;gap:2px;padding:10px 6px 4px}.pcb small{color:#c3cff0}.pcb .go{color:var(--y);font-weight:700;margin-top:4px}
+.stars{font-size:20px;color:#5b6ea5;letter-spacing:2px}.stars .on{color:var(--y)}
+.arena.center .stars{font-size:34px;display:block;margin:6px 0}
+.day{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.day span{padding:6px 12px;border-radius:99px;background:#2e4687;color:#a9b8e6;font-size:14px;font-weight:600}
+.day span.done{background:var(--g);color:#0d2b24}.day span.now{background:var(--y);color:#1b2546}
+.day .ln{flex:1 1 20px;height:2px;background:#3d548f;min-width:12px}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:16px;text-align:start}
+.meters small{color:#cdd7f5}.mt{display:block;height:12px;border-radius:99px;background:#1b2c5c;overflow:hidden;margin-top:4px}
+.mt i{display:block;height:100%;background:var(--y);transition:width .5s}.mt.q i{background:var(--g)}
+.scene{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.who{flex:none;width:52px;height:52px;border-radius:50%;background:var(--y);color:#1b2546;display:grid;place-items:center;font-size:22px}
+.bub{background:#fff;color:#16213f;border-radius:4px 18px 18px 18px;padding:12px 16px;flex:1}.bub b{color:var(--navy);font-size:14px}.bub p{margin:4px 0 0;font-size:17px;font-weight:500}
+.acts{display:grid;gap:10px}
+.act{display:flex;gap:12px;align-items:center;text-align:start;padding:14px 16px;min-height:56px;border-radius:14px;border:2px solid #3d548f;background:#2e4687;color:#fff;cursor:pointer;font-size:16px}
+.act:hover:not(:disabled){border-color:var(--y)}.act i{color:var(--y)}
+.act.good{background:var(--g);border-color:var(--g);color:#0d2b24}.act.good i{color:#0d2b24}
+.act.bad{border-color:#ff8f8f;background:#5a2e4a}.act.bad i{color:#ff8f8f}.act.dim{opacity:.5}
+.fb{margin-top:14px;padding:14px 16px;border-radius:14px;background:#2e4687;border-inline-start:4px solid var(--g)}.fb.no{border-color:var(--y)}.fb p{margin:4px 0 10px;color:#dbe4ff}
+.rate{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.rate button{display:grid;gap:6px;justify-items:center;min-width:110px;padding:14px;border-radius:16px;border:2px solid #3d548f;background:#2e4687;color:#fff;cursor:pointer;font-weight:600}
+.rate button i{font-size:34px;color:var(--y)}.rate button:hover{border-color:var(--y)}
+.g2grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+@media(max-width:640px){.g2grid{grid-template-columns:minmax(0,1fr)}}
+.mys{position:relative;border-radius:18px;overflow:hidden}
+.mys .pic{filter:blur(var(--bl,14px)) saturate(.8);transition:filter .6s}
+.mys .q,.mys .reveal{position:absolute;inset:0;display:grid;place-items:center;font:800 64px Montserrat,sans-serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.mys .reveal{font-size:clamp(20px,3vw,28px);align-items:end;padding:12px;background:linear-gradient(transparent 50%,rgba(0,0,0,.45))}
+.clues{display:grid;gap:8px;margin-bottom:10px}
+.clue{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;font-size:15.5px}
+.clue.open{background:#fff;color:#16213f}.clue.open b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:13px}
+.clue.lock{background:#2e4687;color:#9fb0e0;border:1.5px dashed #4b63a3}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tiles.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.tile{min-height:64px;padding:12px;border-radius:16px;border:0;font-weight:700;font-size:16px;cursor:pointer;color:#1b2546;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .1s}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.tile.t0{background:var(--y)}.tile.t1{background:var(--g)}.tile.t2{background:#fff}.tile.t3{background:#9db8ff}
+.tile.good{outline:4px solid #fff;background:var(--g)}.tile.bad{background:#ff8f8f;opacity:.85}.tile:disabled{cursor:default}
+.ring{width:150px;height:150px;display:block;margin:0 auto 8px}.ring.sm{width:96px;height:96px;margin:0;flex:none}
+.ring .rb{fill:none;stroke:#2e4687;stroke-width:9}.ring .rf{fill:none;stroke:var(--y);stroke-width:9;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s linear}
+.ring text{fill:#fff;font:800 28px Montserrat,sans-serif;text-anchor:middle}.ring text.low{fill:#ff8f8f}
+.rhead{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.combo{color:var(--y)}
+.arena.fl-ok{box-shadow:0 0 0 5px var(--g)}.arena.fl-no{box-shadow:0 0 0 5px #ff8f8f}
+.bars.light .t{background:#1b2c5c}.bars.light{max-width:520px;margin:10px auto;text-align:start}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
@@ -373,7 +444,12 @@ const P=[
  ['eco','Эколог','IRS','В051 Қоршаған орта','Биология + География','water',['әл-Фараби атындағы ҚазҰУ','Л.Н. Гумилев атындағы ЕҰУ'],'Ауа мен суды сынау; кәсіпорынды тексеру; экологиялық есеп жазу','Экспедиция, далалық жұмыс, нәтижені дәлелдеу'],
  ['bio','Биотехнолог, химик','IRC','В050 Биологиялық және сабақтас ғылымдар','Биология + Химия','prof',['әл-Фараби атындағы ҚазҰУ','Л.Н. Гумилев атындағы ЕҰУ'],'Зертханада тәжірибе жасау; нәтижені тіркеу; ғылыми мақала оқу','Нәтиже бірден шықпайды, шыдамдылық керек']
 ].map(a=>({id:a[0],n:a[1],code:a[2],grp:a[3],ent:a[4],w:a[5],uni:a[6],day:a[7].split('; '),hard:a[8]}));
+const IC={psych:'fa-brain',soc:'fa-people-group',teach:'fa-chalkboard-user',matht:'fa-square-root-variable',doc:'fa-user-doctor',dent:'fa-tooth',prog:'fa-laptop-code',cyber:'fa-shield-halved',data:'fa-chart-line',energy:'fa-bolt',mech:'fa-gears',civil:'fa-helmet-safety',arch:'fa-compass-drafting',design:'fa-palette',journ:'fa-microphone',transl:'fa-language',philol:'fa-book-open',law:'fa-scale-balanced',police:'fa-user-shield',mgr:'fa-users-gear',biz:'fa-store',fin:'fa-building-columns',acc:'fa-calculator',mkt:'fa-bullhorn',vet:'fa-paw',agro:'fa-wheat-awn',eco:'fa-leaf',bio:'fa-flask'};
+const TC={R:'#D9692B',I:'#3563C9',A:'#9A4FB8',S:'#1E9C7C',E:'#C98A06',C:'#4E5F82'};
+// Фото қосу үшін: kasip-lab/img/ папкасына <мамандық id>.jpg файлдарын салып, PHOTOS=true деп қой.
+const PHOTOS=false;
 const PB=Object.fromEntries(P.map(p=>[p.id,p]));
+function pic(p,cls=''){return `<span class="pic ${cls}" style="--pc:${TC[p.code[0]]}" aria-hidden="true"><i class="fa-solid ${IC[p.id]}"></i>${PHOTOS?`<img src="img/${p.id}.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`}
 
 const G1={
  S:['Психолог','Оқушылармен жұмыс істейтін мектеп психологы',[
@@ -426,13 +502,13 @@ const G3=[
  ['A','Қай түстер жұбы бір-біріне ең күшті контраст береді?',['Көк пен көгілдір','Сары мен күлгін','Сұр мен күміс'],1]
 ];
 
-let S={ans:{},dream:'',g1:{},g1r:{},g2:0,g3:null,letter:'',chat:[],qi:0};
+let S={ans:{},own:{},dream:'',g1:{},g1r:{},g2:0,g3:null,letter:'',chat:[],qi:0};
 const KEY='kasiplab-v1';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
 
 /* ---------- scoring ---------- */
-function interest(){const c=Object.fromEntries(O.map(t=>[t,0]));for(const k in S.ans)c[S.ans[k]]+=2;for(const t in S.g1r)c[t]+=S.g1r[t];const m=Math.max(1,...Object.values(c));return Object.fromEntries(O.map(t=>[t,Math.round(100*c[t]/m)]))}
+function interest(){const c=Object.fromEntries(O.map(t=>[t,0]));for(const k in S.ans)if(c[S.ans[k]]!=null)c[S.ans[k]]+=2;for(const t in S.g1r)c[t]+=S.g1r[t];const m=Math.max(1,...Object.values(c));return Object.fromEntries(O.map(t=>[t,Math.round(100*c[t]/m)]))}
 function hasAbility(){return Object.keys(S.g1).length>0||!!S.g3}
 function ability(){const r={};for(const t of O){let s=0,m=0;if(t in S.g1){s+=S.g1[t]*2;m+=6}if(S.g3){s+=(S.g3[t]||0)*3;m+=6}r[t]=m?Math.round(100*s/m):null}return r}
 function combined(){const i=interest(),a=ability();return Object.fromEntries(O.map(t=>[t,a[t]==null?i[t]:Math.round(i[t]*.65+a[t]*.35)]))}
@@ -452,14 +528,26 @@ function rHome(){$('typeList').innerHTML=O.map(t=>`<div class="card" style="padd
  const n=answered();$('homeStatus').textContent=n>=Q.length?`Сауалнама аяқталды. Сенің кодың: ${hcode()}. «Болашақ картам» бөлімін аш.`:n?`Сауалнама: ${n}/${Q.length} сұраққа жауап берілді. Жалғастыра бер!`:'Тіркелудің қажеті жоқ. Жауаптарың тек өз құрылғыңда сақталады.'}
 
 /* ---------- test ---------- */
+let ownOpen=null;
+const KW={R:['құрастыр','жөнде','техник','машина','робот','спорт','қолмен','құрылыс','көлік','дала','станок','жабдық','бөлшекте'],I:['зертте','талда','ғылым','себеп','есеп','дерек','тәжірибе','логика','кітап','түсін','білім'],A:['сурет','дизайн','музыка','видео','фильм','жаза','шығармаш','идея','өнер','би','әдемі','түс','ән'],S:['көмек','адам','дос','тыңда','бала','үйрет','қолда','сөйлес','отбасы','кеңес','қамқор'],E:['бизнес','басқар','бастық','ақша','сат','жоба','команда','көшбасшы','жарыс','табыс','ұйымдастыр','сендір'],C:['рет','тәртіп','кесте','құжат','жоспар','тізім','мұқият','есепке','файл','дәл','жүйе']};
+function kwType(t){t=t.toLowerCase();let best=null,m=0;for(const k of O){const n=KW[k].filter(w=>t.includes(w)).length;if(n>m){m=n;best=k}}return best}
+async function classify(q,t){const msg=`Тапсырма: оқушының сауалнама сұрағына жазған өз жауабын Холландтың RIASEC типтерінің біріне жатқыз: R (практик, техника, қолмен жұмыс), I (зерттеуші), A (шығармашыл), S (әлеуметтік, адамдарға көмек), E (көшбасшы, бизнес), C (жүйелеуші, тәртіп, құжат).\nСұрақ: ${q}\nЖауап: ${t}\nТек бір латын әрпімен жауап бер: R, I, A, S, E немесе C.`;
+ try{let out='';if(sample)out=(await sample(msg,{modelTier:'quick',cache:false})).text;else if(AI_URL){const res=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:msg}]})});out=(await res.json()).text||''}
+  const m=String(out).match(/\b([RIASEC])\b/);if(m)return m[1]}catch(e){}
+ return kwType(t)}
 function rot(i){const k=(i*2)%6;return O.slice(k).concat(O.slice(0,k))}
 function rTest(){const b=$('testBox'),i=S.qi;
  const pct=Math.round(100*Math.min(i,Q.length+1)/(Q.length+1));
  const lv=i<Q.length?Q[i][0]:4;
  const top=`<div class="row between small mut"><span>${i<Q.length?`Сұрақ ${i+1} / ${Q.length}`:'Соңғы қадам'}</span><span>${pct}%</span></div><div class="prog" style="margin-top:6px"><i style="width:${pct}%"></i></div><div class="lvls">${LV.map((l,k)=>`<span class="${k===lv&&i<=Q.length?'on':''}">${k+1}. ${l}</span>`).join('')}</div>`;
  if(i<Q.length){const q=Q[i],ks=rot(i).filter(t=>q[2][t]);const L='АӘБВГҒ';
-  b.innerHTML=top+`<div class="qtext">${esc(q[1])}</div><div class="opts">${ks.map((t,k)=>`<button class="opt${S.ans[i]===t?' sel':''}" data-t="${t}"><span class="k">${L[k]}</span><span>${esc(q[2][t])}</span></button>`).join('')}</div><div class="row"><button class="btn o sm" id="qb" ${i?'':'disabled'}>← Артқа</button>${S.ans[i]?'<button class="btn sm" id="qn">Келесі →</button>':''}</div>`;
-  b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{S.ans[i]=o.dataset.t;S.qi=i+1;save();rTest()});
+  const own=S.own[i];
+  b.innerHTML=top+`<div class="qtext">${esc(q[1])}</div><div class="opts">${ks.map((t,k)=>`<button class="opt${S.ans[i]===t&&!own?' sel':''}" data-t="${t}"><span class="k">${L[k]}</span><span>${esc(q[2][t])}</span></button>`).join('')}</div><button class="ownb${own?' sel':''}" id="ownT"><span class="k"><i class="fa-solid fa-pen"></i></span><span>${own?'Өз жауабым: '+esc(own)+(T[S.ans[i]]?` <span class="chip g">${T[S.ans[i]].n}</span>`:''):'Бұлардың ешқайсысы емес: өз жауабымды жазамын'}</span></button><div class="ownf" id="ownF" ${ownOpen===i?'':'hidden'}><textarea id="ownIn" placeholder="Өз ойыңды еркін жаз. AI жауабыңның қай бағытқа жақын екенін анықтайды.">${esc(own||'')}</textarea><div class="row"><button class="btn sm" id="ownSave">Сақтап, келесі сұраққа өту</button><span class="mut small" id="ownMsg"></span></div></div><div class="row"><button class="btn o sm" id="qb" ${i?'':'disabled'}>← Артқа</button>${S.ans[i]?'<button class="btn sm" id="qn">Келесі →</button>':''}</div>`;
+  b.querySelectorAll('.opts .opt').forEach(o=>o.onclick=()=>{S.ans[i]=o.dataset.t;delete S.own[i];ownOpen=null;S.qi=i+1;save();rTest()});
+  $('ownT').onclick=()=>{ownOpen=ownOpen===i?null:i;rTest();ownOpen===i&&$('ownIn').focus()};
+  $('ownSave').onclick=async()=>{const v=$('ownIn').value.trim();if(v.length<3){$('ownMsg').textContent='Жауабыңды толығырақ жаз.';return}
+   $('ownSave').disabled=true;$('ownMsg').textContent='AI жауабыңды талдап жатыр...';const r=await classify(q[1],v);
+   S.own[i]=v;S.ans[i]=r||'?';ownOpen=null;S.qi=i+1;save();toast(r?`Жауабың «${T[r].n}» бағытына жақын`:'Жауабың сақталды');rTest()};
   $('qb').onclick=()=>{S.qi=Math.max(0,i-1);save();rTest()};$('qn')&&($('qn').onclick=()=>{S.qi=i+1;save();rTest()});
  }else if(i===Q.length){
   b.innerHTML=top+`<div class="qtext">Егер ешкім сені сынамаса және қателесуден қорықпасаң, немен айналысар едің?</div><p class="mut">Еркін жауап. Міндетті емес, бірақ AI кеңесші осы арманыңды ескереді.</p><textarea id="dream" placeholder="Мысалы: Балаларға ғылымды қызықты етіп түсіндіретін видеолар түсірер едім...">${esc(S.dream)}</textarea><div class="row" style="margin-top:14px"><button class="btn o sm" id="qb">← Артқа</button><button class="btn y" id="qd">Нәтижені көру</button></div>`;
@@ -472,33 +560,56 @@ function rTest(){const b=$('testBox'),i=S.qi;
 let gTab='g1',g1s=null,g2s=null,g3s=null,timer=null;
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{gTab=b.dataset.g;stopRace();rGames()});
 function rGames(){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gTab));({g1:rG1,g2:rG2,g3:rG3})[gTab]()}
+const G1X={S:'psych',R:'civil',A:'design',I:'data',E:'biz',C:'acc'};
+const WHO={S:['Оқушы','Сынып жетекшісі','Мектеп директоры'],R:['Әріптес','Тапсырыс беруші','Цех шебері'],A:['Кітапхана директоры','Клиент','Арт-директор'],I:['Журналист','Ғылыми жетекші','Әріптес'],E:['Серіктес','Команда мүшесі','Клиент'],C:['Бас бухгалтер','Директор','Аудитор']};
+const HRS=['09:00','13:00','17:00'];
+const stars=n=>`<span class="stars" aria-label="${n} жұлдыз">${[0,1,2].map(i=>`<i class="fa-solid fa-star${i<n?' on':''}"></i>`).join('')}</span>`;
+const top2=()=>$('gameBox').scrollIntoView({block:'start',behavior:'smooth'});
+const clamp=v=>Math.max(0,Math.min(100,v));
 function rG1(){const b=$('gameBox');
- if(!g1s){b.innerHTML=`<p>Мамандықты таңда да, сол маманның нақты жұмысындағы 3 жағдайды шеш. Соңында бұл жұмыс саған ұнады ма, соны бағала.</p><div class="grid g3">${O.map(t=>{const g=G1[t],d=t in S.g1;return `<button class="card link" data-t="${t}"><span class="chip">${t} · ${T[t].n}</span>${d?`<span class="chip g">✓ ${S.g1[t]}/3</span>`:''}<h3 style="margin-top:8px">${g[0]}</h3><div class="mut small">${g[1]}</div></button>`}).join('')}</div>`;
-  b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{g1s={t:x.dataset.t,k:0,ok:0,pick:null};rG1()});return}
- const g=G1[g1s.t];
- if(g1s.k<3){const [q,os,c,fb]=g[2][g1s.k],p=g1s.pick;
-  b.innerHTML=`<div class="qbox"><div class="row between small mut"><span>${g[0]} · тапсырма ${g1s.k+1}/3</span><button class="btn o sm" id="gx">Шығу</button></div><div class="qtext" style="margin-top:12px">${esc(q)}</div><div class="opts" style="grid-template-columns:minmax(0,1fr)">${os.map((o,k)=>`<button class="opt ${p==null?'':k===c?'good':k===p?'bad':''}" data-k="${k}" ${p==null?'':'disabled'}><span class="k">${'АӘБ'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>${p==null?'':`<div class="card" style="border-color:var(--g)"><b>${p===c?'Дұрыс, маманша ойладың!':'Маман басқаша әрекет етер еді.'}</b><p class="mut" style="margin:6px 0 12px">${esc(fb)}</p><button class="btn sm" id="gn">Келесі →</button></div>`}</div>`;
+ if(!g1s){b.innerHTML=`<div class="arena"><div class="hud"><span><i class="fa-solid fa-briefcase"></i> Бір күнге маман бол</span><span>${Object.keys(S.g1).length}/6 мамандық сыналды</span></div><h3 class="ah">Кімнің орнында бір жұмыс күнін өткізесің?</h3><p class="as">Таңертеңнен кешке дейін 3 жағдай болады. Шешімдерің клиенттің ризашылығы мен жұмыс сапасына әсер етеді.</p><div class="pick">${O.map(t=>{const g=G1[t],d=t in S.g1;return `<button class="pcard" data-t="${t}">${pic(PB[G1X[t]],'sm')}<span class="pcb"><b>${g[0]}</b><small>${g[1]}</small>${d?stars(S.g1[t]):'<span class="go">Ойнау <i class="fa-solid fa-play"></i></span>'}</span></button>`}).join('')}</div></div>`;
+  b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{g1s={t:x.dataset.t,k:0,ok:0,pick:null,happy:50,qual:50};rG1();top2()});return}
+ const t=g1s.t,g=G1[t],p=PB[G1X[t]];
+ const meters=`<div class="meters"><div><small><i class="fa-solid fa-face-smile"></i> Клиент ризашылығы</small><span class="mt"><i style="width:${g1s.happy}%"></i></span></div><div><small><i class="fa-solid fa-gem"></i> Жұмыс сапасы</small><span class="mt q"><i style="width:${g1s.qual}%"></i></span></div></div>`;
+ if(g1s.k<3){const [q,os,c,fb]=g[2][g1s.k],pk=g1s.pick;
+  b.innerHTML=`<div class="arena"><div class="hud"><span>${pic(p,'mini')} ${g[0]}</span><button class="ab" id="gx"><i class="fa-solid fa-xmark"></i> Шығу</button></div>
+  <div class="day">${HRS.map((h,i)=>`<span class="${i<g1s.k?'done':i===g1s.k?'now':''}"><i class="fa-regular fa-clock"></i> ${h}</span>`).join('<i class="ln"></i>')}</div>${meters}
+  <div class="scene"><span class="who"><i class="fa-solid fa-user"></i></span><div class="bub"><b>${HRS[g1s.k]} · ${WHO[t][g1s.k]}</b><p>${esc(q)}</p></div></div>
+  <div class="acts">${os.map((o,k)=>`<button class="act ${pk==null?'':k===c?'good':k===pk?'bad':'dim'}" data-k="${k}" ${pk==null?'':'disabled'}><i class="fa-solid ${pk==null?'fa-hand-pointer':k===c?'fa-circle-check':k===pk?'fa-circle-xmark':'fa-minus'}"></i><span>${esc(o)}</span></button>`).join('')}</div>
+  ${pk==null?'':`<div class="fb ${pk===c?'ok':'no'}"><b>${pk===c?'Маманша шешім!':'Маман басқаша істер еді'}</b><p>${esc(fb)}</p><button class="btn y sm" id="gn">${g1s.k<2?'Келесі сағат →':'Күнді аяқтау →'}</button></div>`}</div>`;
   $('gx').onclick=()=>{g1s=null;rG1()};
-  b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{g1s.pick=+o.dataset.k;if(g1s.pick===c)g1s.ok++;rG1()});
+  b.querySelectorAll('.act').forEach(o=>o.onclick=()=>{const k=+o.dataset.k;g1s.pick=k;if(k===c){g1s.ok++;g1s.happy=clamp(g1s.happy+17);g1s.qual=clamp(g1s.qual+17)}else{g1s.happy=clamp(g1s.happy-12);g1s.qual=clamp(g1s.qual-15)}rG1()});
   $('gn')&&($('gn').onclick=()=>{g1s.k++;g1s.pick=null;rG1()});return}
- b.innerHTML=`<div class="qbox card" style="text-align:center;padding:28px"><span class="chip g">${g[0]}: ${g1s.ok}/3 маманша шешім</span><div class="qtext" style="margin:14px 0">Бұл жұмыс саған қаншалықты ұнады?</div><div class="row" style="justify-content:center">${['Ұнамады','Қызық екен','Өте ұнады!'].map((l,k)=>`<button class="btn ${k===2?'y':'o'}" data-r="${[0,1,3][k]}">${l}</button>`).join('')}</div></div>`;
+ b.innerHTML=`<div class="arena center">${pic(p,'hero')}<h3 class="ah">Жұмыс күні аяқталды!</h3>${stars(g1s.ok)}<p class="as">${g1s.ok===3?'Нағыз маман сияқты шешім қабылдадың.':g1s.ok===2?'Жақсы нәтиже! Бұл саладағы жұмысқа жақынсың.':'Бұл мамандықтың қыр-сыры көп екен. Тағы байқап көр!'}</p>${meters}
+  <p class="ah" style="margin-top:18px">Бұл жұмыс саған ұнады ма?</p><div class="rate">${[['fa-face-frown','Ұнамады',0],['fa-face-meh','Қызық екен',1],['fa-face-grin-stars','Өте ұнады!',3]].map(([ic,l,v])=>`<button data-r="${v}"><i class="fa-solid ${ic}"></i><span>${l}</span></button>`).join('')}</div></div>`;
  b.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>{S.g1[g1s.t]=g1s.ok;S.g1r[g1s.t]=+x.dataset.r;save();toast('Нәтиже картаңа қосылды');g1s=null;rG1()})}
 function rG2(){const b=$('gameBox');
- if(!g2s){b.innerHTML=`<div class="card"><p>Мамандықтың атауы жасырын. Анықтамаларды оқып, қай мамандық екенін тап. Неғұрлым аз анықтамамен тапсаң, соғұрлым көп ұпай аласың (3, 2 немесе 1).</p><p class="mut small">Ең жақсы нәтижең: ${S.g2} / 24</p><button class="btn y" id="g2go">Бастау</button></div>`;$('g2go').onclick=()=>{g2s={i:0,n:1,sc:0,done:null,order:G2.map((_,k)=>k).sort(()=>Math.random()-.5)};rG2()};return}
- if(g2s.i>=G2.length){S.g2=Math.max(S.g2,g2s.sc);save();b.innerHTML=`<div class="card qbox" style="text-align:center"><div class="code">${g2s.sc}/24</div><p>${g2s.sc>=18?'Тамаша! Мамандықтарды жақсы білесің.':'Жақсы бастама! Каталогтан мамандықтар туралы көбірек оқып шық.'}</p><div class="row" style="justify-content:center"><button class="btn" id="g2r">Қайта ойнау</button><a class="btn o" href="#catalog">Каталогқа өту</a></div></div>`;$('g2r').onclick=()=>{g2s=null;rG2()};return}
- const [ans,cl,os]=G2[g2s.order[g2s.i]],right=PB[ans].n,d=g2s.done;
- b.innerHTML=`<div class="qbox card"><div class="row between small mut"><span>Жұмбақ ${g2s.i+1}/${G2.length}</span><span>Ұпай: ${g2s.sc}</span></div><h3 style="margin-top:12px">Мен кіммін?</h3><ol class="clues">${cl.slice(0,d?3:g2s.n).map(c=>`<li>${esc(c)}</li>`).join('')}</ol><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">${os.map(o=>`<button class="opt ${d&&o===right?'good':d&&o===d.p&&o!==right?'bad':''}" data-o="${esc(o)}" ${d?'disabled':''}><span>${esc(o)}</span></button>`).join('')}</div>${d?`<p><b>${d.ok?`Дұрыс! +${d.pts} ұпай`:`Жауабы: ${right}`}</b> · <span class="mut">ҰБТ: ${esc(PB[ans].ent)}</span></p><button class="btn sm" id="g2n">Келесі →</button>`:`<p class="mut small">Тағы ${3-g2s.n} анықтама қалды</p>`}</div>`;
- b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{const p=o.dataset.o;if(p===right){const pts=4-g2s.n;g2s.sc+=pts;g2s.done={ok:1,pts,p}}else if(g2s.n<3){g2s.n++;toast('Қате. Тағы бір анықтама ашылды')}else g2s.done={ok:0,p};rG2()});
+ if(!g2s){b.innerHTML=`<div class="arena center"><div class="mys">${pic(PB.vet,'hero')}</div><h3 class="ah">Мамандықтың құпиясы</h3><p class="as">Суреттегі мамандық жасырын. Анықтамаларды ашқан сайын сурет айқындала түседі. Неғұрлым ертерек тапсаң, соғұрлым көп ұпай аласың: 3, 2 немесе 1. Қатарынан тапсаң, бонус беріледі.</p><p class="as">Ең жақсы нәтижең: <b>${S.g2}</b></p><button class="btn y" id="g2go"><i class="fa-solid fa-magnifying-glass"></i> Тергеуді бастау</button></div>`;$('g2go').onclick=()=>{g2s={i:0,n:1,sc:0,st:0,done:null,order:G2.map((_,k)=>k).sort(()=>Math.random()-.5)};rG2();top2()};return}
+ if(g2s.i>=G2.length){S.g2=Math.max(S.g2,g2s.sc);save();b.innerHTML=`<div class="arena center"><i class="fa-solid fa-trophy big"></i><div class="code" style="color:#fff">${g2s.sc}</div><p class="as">${g2s.sc>=24?'Керемет! Сен — мамандықтар сарапшысысың.':'Жақсы бастама! Каталогтан мамандықтар туралы көбірек оқып шық.'}</p><div class="row" style="justify-content:center"><button class="btn y" id="g2r">Қайта ойнау</button><a class="btn o light" href="#catalog">Каталогқа өту</a></div></div>`;$('g2r').onclick=()=>{g2s=null;rG2()};return}
+ const [ans,cl,os]=G2[g2s.order[g2s.i]],right=PB[ans].n,d=g2s.done,blur=d?0:[16,9,4][g2s.n-1];
+ b.innerHTML=`<div class="arena"><div class="hud"><span><i class="fa-solid fa-user-secret"></i> Құпия ${g2s.i+1}/${G2.length}</span><span><i class="fa-solid fa-star"></i> ${g2s.sc}${g2s.st>1?` · <i class="fa-solid fa-fire"></i> ${g2s.st} қатарынан`:''}</span></div>
+ <div class="g2grid"><div class="mys" style="--bl:${blur}px">${pic(PB[ans],'hero')}${d?`<span class="reveal">${esc(right)}</span>`:'<span class="q">?</span>'}</div>
+ <div><div class="clues">${[0,1,2].map(k=>k<(d?3:g2s.n)?`<div class="clue open"><b>${k+1}</b><span>${esc(cl[k])}</span></div>`:`<div class="clue lock"><i class="fa-solid fa-lock"></i> ${k+1}-анықтама жабық</div>`).join('')}</div>
+ ${!d&&g2s.n<3?'<button class="ab" id="g2h"><i class="fa-solid fa-key"></i> Келесі анықтаманы ашу</button>':''}</div></div>
+ <div class="tiles">${os.map((o,k)=>`<button class="tile t${k} ${d&&o===right?'good':d&&o===d.p&&o!==right?'bad':''}" data-o="${esc(o)}" ${d?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+ ${d?`<div class="fb ${d.ok?'ok':'no'}"><b>${d.ok?`Табылды! +${d.pts} ұпай`:`Бұл — ${esc(right)}`}</b><p>ҰБТ: ${esc(PB[ans].ent)}</p><button class="btn y sm" id="g2n">Келесі құпия →</button></div>`:''}</div>`;
+ b.querySelectorAll('.tile').forEach(o=>o.onclick=()=>{const p=o.dataset.o;if(p===right){g2s.st++;const pts=4-g2s.n+(g2s.st>=3?1:0);g2s.sc+=pts;g2s.done={ok:1,pts,p}}else if(g2s.n<3){g2s.n++;g2s.st=0;toast('Қате! Тағы бір анықтама ашылды')}else{g2s.st=0;g2s.done={ok:0,p}}rG2()});
+ $('g2h')&&($('g2h').onclick=()=>{g2s.n++;rG2()});
  $('g2n')&&($('g2n').onclick=()=>{g2s.i++;g2s.n=1;g2s.done=null;rG2()})}
+const RL=2*Math.PI*44;
 function stopRace(){if(timer){clearInterval(timer);timer=null}if(g3s&&!g3s.end)g3s=null}
+function tick(){g3s.left--;const e=$('tm'),r=$('rg');e&&(e.textContent=g3s.left);r&&r.setAttribute('stroke-dashoffset',RL*(1-g3s.left/90));if(g3s.left<=10&&e)e.classList.add('low');if(g3s.left<=0)finishRace()}
 function rG3(){const b=$('gameBox');
- if(!g3s){const r=S.g3;b.innerHTML=`<div class="card"><p>90 секундта 12 шағын тапсырма: логика, техника, тәртіп, эмпатия, шешім қабылдау және түс сезімі. Әр тапсырма бір типке сәйкес келеді, ал жүйе қайсысын жылдам әрі дұрыс орындағаныңды есептейді.</p>${r?`<p class="mut small">Соңғы нәтиже: ${r.total}/12 дұрыс жауап</p>`:''}<button class="btn y" id="g3go">Бастау</button></div>`;
-  $('g3go').onclick=()=>{g3s={i:0,left:90,res:Object.fromEntries(O.map(t=>[t,0])),ok:0,order:G3.map((_,k)=>k).sort(()=>Math.random()-.5),end:false};timer=setInterval(()=>{g3s.left--;const e=$('tm');e&&(e.textContent=g3s.left);if(g3s.left<=0)finishRace()},1000);rG3()};return}
- if(g3s.end){const r=S.g3;b.innerHTML=`<div class="card qbox"><div class="row between"><h3>Нәтиже: ${r.total}/12</h3><span class="mut small">${r.time} сек</span></div><div class="bars">${O.map(t=>`<div class="r"><span>${T[t].n}</span><span class="t"><i style="width:${r[t]*50}%;background:var(--g)"></i></span><span>${r[t]}/2</span></div>`).join('')}</div><p class="note">Бұл — тек 12 шағын тапсырманың нәтижесі, қабілеттің нақты өлшемі емес.</p><div class="row"><button class="btn" id="g3r">Қайта ойнау</button><a class="btn o" href="#map">Картама қосу</a></div></div>`;$('g3r').onclick=()=>{g3s=null;rG3()};return}
+ if(!g3s){const r=S.g3;b.innerHTML=`<div class="arena center"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="rb"/><circle cx="50" cy="50" r="44" class="rf" stroke-dasharray="${RL}" stroke-dashoffset="0"/><text x="50" y="60">90</text></svg><h3 class="ah">Уақытпен жарыс</h3><p class="as">90 секундта 12 жылдам тапсырма: логика, техника, тәртіп, эмпатия, шешім қабылдау және түс сезімі. Қатарынан дұрыс жауап берсең, ұпайың ×2, кейін ×3 болып еселенеді!</p>${r?`<p class="as">Соңғы нәтижең: <b>${r.score||0}</b> ұпай · ${r.total}/12 дұрыс</p>`:''}<button class="btn y" id="g3go"><i class="fa-solid fa-bolt"></i> Бастау</button></div>`;
+  $('g3go').onclick=()=>{g3s={i:0,left:90,res:Object.fromEntries(O.map(t=>[t,0])),ok:0,sc:0,cb:1,fl:'',lock:false,order:G3.map((_,k)=>k).sort(()=>Math.random()-.5),end:false};timer=setInterval(tick,1000);rG3();top2()};return}
+ if(g3s.end){const r=S.g3;b.innerHTML=`<div class="arena center"><i class="fa-solid fa-flag-checkered big"></i><div class="code" style="color:#fff">${r.score} ұпай</div><p class="as">${r.total}/12 дұрыс · ${r.time} секунд</p><div class="bars light">${O.map(t=>`<div class="r"><span>${T[t].n}</span><span class="t"><i style="width:${r[t]*50}%;background:var(--g)"></i></span><span>${r[t]}/2</span></div>`).join('')}</div><p class="as small">Бұл — тек 12 шағын тапсырманың нәтижесі, қабілеттің нақты өлшемі емес.</p><div class="row" style="justify-content:center"><button class="btn y" id="g3r">Қайта ойнау</button><a class="btn o light" href="#map">Картамды көру</a></div></div>`;$('g3r').onclick=()=>{g3s=null;rG3()};return}
  const [t,q,os,c]=G3[g3s.order[g3s.i]];
- b.innerHTML=`<div class="qbox card"><div class="row between"><span class="mut small">${g3s.i+1}/12</span><span class="timer" id="tm" aria-label="Қалған секунд">${g3s.left}</span></div><div class="prog" style="margin:8px 0 16px"><i style="width:${100*g3s.i/12}%"></i></div><div class="qtext">${esc(q)}</div><div class="opts">${os.map((o,k)=>`<button class="opt" data-k="${k}"><span>${esc(o)}</span></button>`).join('')}</div></div>`;
- b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(+o.dataset.k===c){g3s.res[t]++;g3s.ok++}g3s.i++;if(g3s.i>=G3.length)finishRace();else rG3()})}
-function finishRace(){clearInterval(timer);timer=null;S.g3={...g3s.res,total:g3s.ok,time:90-g3s.left};g3s.end=true;save();if(gTab==='g3'&&location.hash==='#games')rG3()}
+ b.innerHTML=`<div class="arena race ${g3s.fl}"><div class="hud"><span><i class="fa-solid fa-star"></i> ${g3s.sc}</span><span class="combo">${g3s.cb>1?`<i class="fa-solid fa-fire"></i> ×${g3s.cb}`:'×1'}</span><span>${g3s.i+1}/12</span></div>
+ <div class="rhead"><svg class="ring sm" viewBox="0 0 100 100" aria-label="Қалған секунд"><circle cx="50" cy="50" r="44" class="rb"/><circle id="rg" cx="50" cy="50" r="44" class="rf" stroke-dasharray="${RL}" stroke-dashoffset="${RL*(1-g3s.left/90)}"/><text x="50" y="62" id="tm" class="${g3s.left<=10?'low':''}">${g3s.left}</text></svg><div class="qtext" style="color:#fff">${esc(q)}</div></div>
+ <div class="tiles three">${os.map((o,k)=>`<button class="tile t${k}" data-k="${k}">${esc(o)}</button>`).join('')}</div></div>`;
+ b.querySelectorAll('.tile').forEach(o=>o.onclick=()=>{if(g3s.lock)return;g3s.lock=true;const ok=+o.dataset.k===c;if(ok){g3s.res[t]++;g3s.ok++;g3s.sc+=10*g3s.cb;g3s.cb=Math.min(3,g3s.cb+1)}else g3s.cb=1;o.classList.add(ok?'good':'bad');b.querySelector('.arena').classList.add(ok?'fl-ok':'fl-no');
+  setTimeout(()=>{if(!g3s||g3s.end)return;g3s.lock=false;g3s.i++;if(g3s.i>=G3.length)finishRace();else rG3()},380)})}
+function finishRace(){clearInterval(timer);timer=null;S.g3={...g3s.res,total:g3s.ok,time:90-g3s.left,score:g3s.sc};g3s.end=true;save();if(gTab==='g3'&&location.hash==='#games')rG3()}
 
 /* ---------- map ---------- */
 let pathSel=null;
@@ -520,9 +631,9 @@ function rMap(){const b=$('mapBox'),n=answered();
  </div>
  <div class="card" style="margin-top:16px;border-color:var(--g)"><h3>Сен байқамаған қабілет</h3><p style="margin:0">${hidden}</p></div>
  <h3 style="margin-top:28px">Болашақтың 3 нұсқасы</h3>
- <div class="grid g3">${v3.map(([l,t,p])=>`<button class="card link" data-p="${p.id}"><span class="chip y">${l}</span><h3 style="margin-top:8px">${p.n}</h3><div class="mut small">${T[t].n} типі · ҰБТ: ${esc(p.ent)}</div></button>`).join('')}</div>
+ <div class="grid g3">${v3.map(([l,t,p])=>`<button class="card link" data-p="${p.id}">${pic(p,'sm')}<span class="chip y">${l}</span><h3 style="margin-top:8px">${p.n}</h3><div class="mut small">${T[t].n} типі · ҰБТ: ${esc(p.ent)}</div></button>`).join('')}</div>
  <h3 style="margin-top:28px">Зерттеуге ұсынылған мамандықтар</h3>
- <div class="grid g3">${R.slice(0,6).map(x=>`<button class="card link" data-p="${x.p.id}"><div class="match"><b>${x.p.n}</b><span class="chip">${x.p.code}</span></div><div class="meter"><i style="width:${x.m}%"></i></div><div class="mut small" style="margin-top:6px">Сәйкестік индикаторы: ${x.m}% · ${esc(x.p.grp.split(' ')[0])}</div></button>`).join('')}</div>
+ <div class="grid g3">${R.slice(0,6).map(x=>`<button class="card link" data-p="${x.p.id}">${pic(x.p,'sm')}<div class="match"><b>${x.p.n}</b><span class="chip">${x.p.code}</span></div><div class="meter"><i style="width:${x.m}%"></i></div><div class="mut small" style="margin-top:6px">Сәйкестік индикаторы: ${x.m}% · ${esc(x.p.grp.split(' ')[0])}</div></button>`).join('')}</div>
  <p class="note">Жүйе «сен міндетті түрде ${esc(R[0].p.n.toLowerCase())} болуың керек» демейді. Тек жауаптарыңда осы бағыттарға сәйкес келетін қызығушылықтар байқалды. Оларды зерттеп көр.</p>
  <div class="card" style="margin-top:20px"><div class="row between"><h3 style="margin:0">Менің жолым</h3><select id="pathSel" style="max-width:320px" aria-label="Мамандық">${R.map(x=>`<option value="${x.p.id}" ${x.p.id===pathSel?'selected':''}>${x.p.n}</option>`).join('')}</select></div>
   <div class="path" style="margin-top:16px">
@@ -557,7 +668,7 @@ function rCat(){$('fType').innerHTML=`<button data-t="" style="${fT?'':'border-c
  $('fType').querySelectorAll('button').forEach(b=>b.onclick=()=>{fT=b.dataset.t;rCat()});
  const q=$('q').value.trim().toLowerCase();
  const list=P.filter(p=>(!fT||p.code[0]===fT)&&(!q||p.n.toLowerCase().includes(q)||p.grp.toLowerCase().includes(q)));
- $('catList').innerHTML=list.length?list.map(p=>`<details class="card"><summary style="cursor:pointer;list-style:none"><div class="match"><h3 style="margin:0">${p.n}</h3><span class="chip">${p.code}</span></div><div class="mut small" style="margin-top:6px">ҰБТ: ${esc(p.ent)}</div></summary>
+ $('catList').innerHTML=list.length?list.map(p=>`<details class="card"><summary style="cursor:pointer;list-style:none">${pic(p,'sm')}<div class="match"><h3 style="margin:0">${p.n}</h3><span class="chip">${p.code}</span></div><div class="mut small" style="margin-top:6px">ҰБТ: ${esc(p.ent)}</div></summary>
   <div style="margin-top:12px;font-size:15px"><p><b>Бағдарламалар тобы:</b> ${esc(p.grp)}</p><p><b>Бір күндік жұмысы:</b></p><ul style="margin-top:-8px">${p.day.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><p><b>Қиындығы:</b> ${esc(p.hard)}</p><p><b>Сала жалақысы:</b> ${W[p.w][1].toLocaleString('ru-RU')} ₸ <span class="mut small">(${W[p.w][0]}, stat.gov.kz, III тоқсан 2026)</span></p><p><b>Қайда оқуға болады (мысал):</b> ${esc(p.uni.join(', '))}</p><p class="small"><a href="https://epvo.kz">epvo.kz — бағдарламалар тізілімі</a> · <a href="https://testcenter.kz">testcenter.kz — ҰБТ</a></p></div></details>`).join(''):'<p class="mut">Ештеңе табылмады.</p>';
  if(!$('d1').options.length){const o=P.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');$('d1').innerHTML=o;$('d2').innerHTML=o;$('d1').value='psych';$('d2').value='soc'}
  rDuel()}
@@ -585,7 +696,7 @@ const RULES=`Сен — «Кәсіп Lab» платформасының AI кө�
 - Оқушының аты-жөнін, мекенжайын сұрама. Ол қатты күйзеліс немесе қауіп туралы жазса, сенім артатын ересекпен, мектеп психологымен сөйлесуге кеңес бер және 150 нөміріндегі балаларға арналған сенім телефонын айт.
 `;
 function dataCtx(){const n=answered();let s='';
- if(n){const C=combined(),I=interest(),A=ability();s+=`\nОқушының профилі (сауалнама ${n}/${Q.length}):\nХолланд коды: ${hcode()}\nҚызығушылық: ${O.map(t=>T[t].n+' '+I[t]+'%').join(', ')}\n`+(hasAbility()?`Ойындардағы байқалған қабілет: ${O.filter(t=>A[t]!=null).map(t=>T[t].n+' '+A[t]+'%').join(', ')}\n`:'Ойындар әлі ойналмаған.\n')+`Ең сәйкес мамандықтар: ${ranked(C).slice(0,6).map(x=>x.p.n+' ('+x.m+'%)').join(', ')}\n`+(S.dream?`Оқушының арманы (өз сөзі): "${S.dream.slice(0,400)}"\n`:'')}
+ if(n){const C=combined(),I=interest(),A=ability();s+=`\nОқушының профилі (сауалнама ${n}/${Q.length}):\nХолланд коды: ${hcode()}\nҚызығушылық: ${O.map(t=>T[t].n+' '+I[t]+'%').join(', ')}\n`+(hasAbility()?`Ойындардағы байқалған қабілет: ${O.filter(t=>A[t]!=null).map(t=>T[t].n+' '+A[t]+'%').join(', ')}\n`:'Ойындар әлі ойналмаған.\n')+`Ең сәйкес мамандықтар: ${ranked(C).slice(0,6).map(x=>x.p.n+' ('+x.m+'%)').join(', ')}\n`+(Object.keys(S.own).length?`Сауалнамада өз сөзімен жазған жауаптары: ${Object.entries(S.own).map(([k,v])=>'«'+Q[k][1]+'» → '+v.slice(0,200)).join('; ')}\n`:'')+(S.dream?`Оқушының арманы (өз сөзі): "${S.dream.slice(0,400)}"\n`:'')}
  else s+='\nОқушы сауалнаманы әлі тапсырмаған. Қажет болса, «Өзіңді таны» бөліміндегі сауалнамадан өтуге шақыр.\n';
  s+='\nКаталог (атауы | RIASEC коды | бағдарламалар тобы | ҰБТ бейіндік пәндері | сала орташа жалақысы | университет мысалдары):\n'+P.map(p=>`${p.n} | ${p.code} | ${p.grp} | ${p.ent} | ${W[p.w][1]} ₸ (${W[p.w][0]}) | ${p.uni.join(', ')}`).join('\n');
  return s}
