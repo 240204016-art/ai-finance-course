@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers: Кәсіп Lab AI сервері.
+  // "name" Cloudflare-дегі Worker атауымен бірдей болуы керек.
+  "name": "ai-finance-course",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  "workers_dev": true
+}
