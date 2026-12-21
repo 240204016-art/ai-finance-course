@@ -570,17 +570,21 @@ function rMarket(){const e=Object.entries(W).sort((a,b)=>b[1][1]-a[1][1]),m=e[0]
  $('sector').innerHTML=e.map(([k,[n,v]])=>`<div class="r ${k==='all'?'avg':''}"><span>${k==='all'?'<b>'+n+'</b>':n}</span><span class="t"><i style="width:${100*v/m}%"></i></span><span class="v">${v.toLocaleString('ru-RU')} ₸</span></div>`).join('')}
 
 /* ---------- AI ---------- */
+// AI серверінің мекенжайы (Cloudflare Worker). Бос болса, офлайн режим қосылады.
+const AI_URL='';
 let sample=null,busy=false;
 const CHIPS=['Маған сәйкес мамандықтарды анықта','Менің қабілеттерімді талда','Психолог пен әлеуметтанушыны салыстыр','Қазақстанда қайда оқуға болады?','Ата-анам басқа мамандық қалайды','Математика ұнамайды, бірақ жақсы табыс керек'];
-function ctx(){const n=answered();let s=`Сен — «Кәсіп Lab» платформасының AI кәсіби кеңесшісісің. 13–18 жастағы оқушыға тек қазақ тілінде, жылы әрі қарапайым тілмен жауап бер.
+function ctx(){return RULES+dataCtx()}
+const RULES=`Сен — «Кәсіп Lab» платформасының AI көмекшісісің. Адам қандай сұрақ қойса да (мамандық, ҰБТ, сабақ, ғылым, өмірлік кеңес), пайдалы әрі нақты жауап бер. Басты тақырыбың — мамандық таңдау. Адам қай тілде жазса, сол тілде жауап бер, әдепкі тілің — қазақ тілі. Зиянды, қауіпті немесе заңсыз нәрселерге көмектеспе.
 Ережелер:
 - Шешімді оқушыға қалдыр. «Сен міндетті түрде ... болуың керек» деп айтпа. 2–4 ықтимал бағыт ұсынып, айырмашылығын түсіндір.
 - ҰБТ пәндері, бағдарлама тобы, университет және жалақы туралы ТЕК төмендегі каталогқа сүйен. Каталогта жоқ дерек болса, «нақты білмеймін» деп айт та, ресми сайтты ұсын: testcenter.kz (ҰБТ, грант), epvo.kz (бағдарламалар), stat.gov.kz (статистика), enbek.kz (жұмыс орындары). Сандарды ойдан құрастырма.
 - Жалақы — саланың орташа мәні (stat.gov.kz, 2026 жылғы III тоқсан), жас маманның жалақысы бұдан төмен болуы мүмкін екенін айт.
 - Диагноз қойма. Пайыздар — шартты индикатор.
-- Жауапты қысқа жаз (150 сөзге дейін), қажет болса тізім қолдан, соңында бір нақты келесі қадамды ұсын. Markdown белгілерін (#, **) қолданба.
+- Жауапты қысқа жаз (200 сөзге дейін), қажет болса тізім қолдан, соңында бір нақты келесі қадамды ұсын. Markdown белгілерін (#, **) қолданба.
 - Оқушының аты-жөнін, мекенжайын сұрама. Ол қатты күйзеліс немесе қауіп туралы жазса, сенім артатын ересекпен, мектеп психологымен сөйлесуге кеңес бер және 150 нөміріндегі балаларға арналған сенім телефонын айт.
 `;
+function dataCtx(){const n=answered();let s='';
  if(n){const C=combined(),I=interest(),A=ability();s+=`\nОқушының профилі (сауалнама ${n}/${Q.length}):\nХолланд коды: ${hcode()}\nҚызығушылық: ${O.map(t=>T[t].n+' '+I[t]+'%').join(', ')}\n`+(hasAbility()?`Ойындардағы байқалған қабілет: ${O.filter(t=>A[t]!=null).map(t=>T[t].n+' '+A[t]+'%').join(', ')}\n`:'Ойындар әлі ойналмаған.\n')+`Ең сәйкес мамандықтар: ${ranked(C).slice(0,6).map(x=>x.p.n+' ('+x.m+'%)').join(', ')}\n`+(S.dream?`Оқушының арманы (өз сөзі): "${S.dream.slice(0,400)}"\n`:'')}
  else s+='\nОқушы сауалнаманы әлі тапсырмаған. Қажет болса, «Өзіңді таны» бөліміндегі сауалнамадан өтуге шақыр.\n';
  s+='\nКаталог (атауы | RIASEC коды | бағдарламалар тобы | ҰБТ бейіндік пәндері | сала орташа жалақысы | университет мысалдары):\n'+P.map(p=>`${p.n} | ${p.code} | ${p.grp} | ${p.ent} | ${W[p.w][1]} ₸ (${W[p.w][0]}) | ${p.uni.join(', ')}`).join('\n');
@@ -601,11 +605,14 @@ async function send(t){t=t.trim();if(!t||busy)return;busy=true;$('csend').disabl
  let out='';
  if(sample){try{let h=S.chat.slice(-10);while(h.length&&h[0].role!=='user')h=h.slice(1);h=h.map((x,k)=>k===0?{role:'user',content:ctx()+'\n\n---\nОқушы: '+x.content}:x);const r=await sample(h,{modelTier:'default',cache:false,onText:({text})=>{d.textContent=text;$('msgs').scrollTop=1e9}});out=r.text}
   catch(e){out=e&&e.code==='rate_limited'?'Қазір сұрақтар тым көп. Бір минуттан кейін қайталап көр.':offline(t);if(e&&e.code==='not_granted'){sample=null;setAIState()}}}
+ else if(AI_URL){try{let h=S.chat.slice(-12);const res=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({context:dataCtx(),messages:h})});const j=await res.json().catch(()=>({}));
+  out=res.ok&&j.text?j.text:j.error==='rate_limited'?'Сұрақтар тым жиі жіберілді. Бір минуттан кейін қайталап көр.':j.error==='daily_limit'?'Бүгінгі тегін AI лимиті бітті. Ертең қайта сұрап көр. Әзірге офлайн кеңес:\n\n'+offline(t):'AI-ға қосылу мүмкін болмады. Офлайн кеңес:\n\n'+offline(t)}
+  catch(e){out='Интернет байланысын тексер. Офлайн кеңес:\n\n'+offline(t)}}
  else out=offline(t);
  d.textContent=out;S.chat.push({role:'assistant',content:out});if(S.chat.length>40)S.chat=S.chat.slice(-40);save();busy=false;$('csend').disabled=false}
 $('cform').addEventListener('submit',e=>{e.preventDefault();send($('cin').value)});
 $('clearChat').onclick=()=>{S.chat=[];save();rAI()};
-function setAIState(){$('aiState').innerHTML=sample?'<span class="dot"></span>Онлайн · Claude негізінде':'<span class="dot" style="background:var(--y)"></span>Офлайн кеңес режимі (ережелер бойынша)'}
+function setAIState(){$('aiState').innerHTML=sample?'<span class="dot"></span>Онлайн · Claude негізінде':AI_URL?'<span class="dot"></span>Онлайн':'<span class="dot" style="background:var(--y)"></span>Офлайн кеңес режимі (ережелер бойынша)'}
 
 /* ---------- boot ---------- */
 function start(d){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S={...S,...x}}catch(e){}
