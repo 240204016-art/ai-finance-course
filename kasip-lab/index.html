@@ -238,6 +238,47 @@ section.v.on{animation:viewIn .5s cubic-bezier(.2,.7,.2,1)}
 .steps div::before{animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--y) 25%,transparent)}}
 .pic i{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card.link:hover .pic i,.pcard:hover .pic i,details:hover .pic i{transform:scale(1.15) rotate(-6deg)}
+
+/* inner page banners + polish */
+.phero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#1c2f63,var(--pa,#243B73) 140%);color:#fff;padding:clamp(28px,5vw,54px) 0;margin-bottom:clamp(22px,3vw,34px)}
+.phero::before,.phero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.phero::before{width:380px;height:380px;background:var(--pa,#3561c9);left:-120px;top:-180px}
+.phero::after{width:320px;height:320px;background:#54C6A9;right:12%;bottom:-220px;animation-delay:-5s;opacity:.35}
+.phero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.phero .head{margin:0;padding:0}.phero .eyebrow{margin-bottom:8px}.cube i{font-size:36px}.phero h2{color:#fff;font-size:clamp(30px,4.6vw,48px);margin-bottom:.35em;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.phero .mut{color:#d3ddfb;max-width:52em;margin:0;animation:rise .8s .1s cubic-bezier(.2,.7,.2,1) both}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--y);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;margin-bottom:14px;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.phero .grid-bg{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse at 80% 50%,#000 10%,transparent 70%);animation:gridmove 18s linear infinite}
+@keyframes gridmove{to{background-position:38px 38px}}
+.scene{width:150px;height:150px;perspective:600px;position:relative;margin-inline-end:clamp(0px,4vw,50px)}
+.cube{position:absolute;left:30px;top:30px;width:90px;height:90px;transform-style:preserve-3d;animation:spin3d 14s linear infinite}
+.cube i{position:absolute;inset:0;border-radius:14px;border:1.5px solid rgba(255,255,255,.55);background:linear-gradient(135deg,color-mix(in srgb,var(--pa,#3563C9) 70%,transparent),rgba(84,198,169,.35));display:grid;place-items:center;font-size:30px;color:#fff;backface-visibility:visible;box-shadow:inset 0 0 24px rgba(255,255,255,.18)}
+.cube i:nth-child(1){transform:translateZ(45px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(45px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(45px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(45px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(45px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(45px)}
+@keyframes spin3d{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.orbit{position:absolute;inset:-6px;border:1.5px dashed rgba(255,200,87,.55);border-radius:50%;transform:rotateX(70deg);animation:orb 9s linear infinite}
+.orbit::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--y);box-shadow:0 0 14px var(--y);top:-7px;left:calc(50% - 7px)}
+@keyframes orb{to{transform:rotateX(70deg) rotateZ(360deg)}}
+.fdot{position:absolute;border-radius:50%;background:#fff;opacity:.5;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+@media(max-width:640px){.phero .wrap{grid-template-columns:minmax(0,1fr)}.scene{display:none}}
+header{background:color-mix(in srgb,var(--band) 88%,transparent);backdrop-filter:blur(12px)}
+nav a{transition:background .25s,color .25s,transform .2s}nav a:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.card{position:relative;transition:border-color .2s,transform .2s,box-shadow .25s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--g) 16%,transparent),transparent 60%)}
+.card:hover::before{opacity:1}.card:hover{border-color:color-mix(in srgb,var(--g) 45%,var(--line))}
+.opt{transition:transform .18s,border-color .18s,box-shadow .2s,background .2s;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.opt:hover{transform:translateY(-3px);border-color:var(--g);box-shadow:0 12px 26px -14px rgba(36,59,115,.5)}
+.opt:nth-child(2){animation-delay:.05s}.opt:nth-child(3){animation-delay:.1s}.opt:nth-child(4){animation-delay:.15s}.opt:nth-child(5){animation-delay:.2s}.opt:nth-child(6){animation-delay:.25s}.opt:nth-child(7){animation-delay:.3s}
+.prog i,.prog>div{background:linear-gradient(90deg,var(--g),#3563C9,var(--g))!important;background-size:200% 100%!important;animation:shim 2.5s linear infinite;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes shim{to{background-position:-200% 0}}
+.chips button,.chip,.tabs button{transition:transform .15s,background .2s,border-color .2s}.chips button:hover,.tabs button:hover{transform:translateY(-2px)}
+.stat{background:linear-gradient(90deg,var(--ink),#3563C9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band h2{position:relative;display:inline-block}.band h2::after{content:"";position:absolute;left:0;bottom:-8px;height:5px;width:56px;border-radius:9px;background:linear-gradient(90deg,var(--y),var(--g));transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.band h2.in::after,.band h2:hover::after{width:100%}
+footer{position:relative}footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#D9692B,#3563C9,#9A4FB8,#1E9C7C,#C98A06,#4E5F82);background-size:200% 100%;animation:shim 8s linear infinite}
+::selection{background:var(--y);color:#16213f}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
@@ -797,6 +838,15 @@ function reveal(){if(!RIO)return;document.querySelectorAll('section.v.on .card,s
 new MutationObserver(()=>reveal()).observe(document.querySelector('main'),{childList:true,subtree:true});
 if(!RM){document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card.link,.pcard');document.querySelectorAll('.tilt').forEach(x=>{if(x!==c){x.classList.remove('tilt');x.style.transform=''}});if(!c)return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.classList.add('tilt');c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-3px)`})}
 function countUp(){if(RM)return;document.querySelectorAll('#v-market .stat').forEach(el=>{const v=+el.textContent.replace(/\D/g,'');if(!v||el.dataset.c)return;el.dataset.c=1;const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/1200),e=1-(1-p)**3;el.textContent=Math.round(v*e).toLocaleString('ru-RU')+' ₸';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+/* inner page banners */
+const PH={test:['#3563C9','fa-compass','1-қадам · Сауалнама'],games:['#D9692B','fa-gamepad','2-қадам · Ойындар'],map:['#1E9C7C','fa-map-location-dot','3-қадам · Нәтиже'],catalog:['#9A4FB8','fa-briefcase','28 мамандық'],ai:['#3563C9','fa-robot','24/7 тегін кеңес'],market:['#C98A06','fa-chart-line','Ресми статистика'],parents:['#1E9C7C','fa-people-roof','Ересектерге']};
+for(const [k,[c,ic,eb]] of Object.entries(PH)){const sec=document.getElementById('v-'+k),hd=sec?.querySelector('.head');if(!hd)continue;
+ const b=document.createElement('div');b.className='phero';b.style.setProperty('--pa',c);
+ const dots=[...Array(6)].map((_,i)=>`<span class="fdot" style="width:${4+i%3*3}px;height:${4+i%3*3}px;left:${8+i*16}%;top:${15+(i*37)%70}%;animation-delay:${-i}s"></span>`).join('');
+ b.innerHTML=`<div class="grid-bg"></div>${dots}<div class="wrap"><div class="hslot"><span class="eyebrow"><i class="fa-solid ${ic}"></i>${eb}</span></div><div class="scene" aria-hidden="true"><div class="orbit"></div><div class="cube">${[...Array(6)].map(()=>`<i class="fa-solid ${ic}"></i>`).join('')}</div></div></div>`;
+ b.querySelector('.hslot').appendChild(hd);sec.prepend(b)}
+document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')});
 /* ---------- boot ---------- */
 function start(d){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S={...S,...x}}catch(e){}
  if(d&&d.S)S={...S,...d.S};
