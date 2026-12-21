@@ -79,11 +79,15 @@ export default {
     const notes = [];
     for (const model of MODELS) {
       try {
-        const extra = body.debug === 'kasip' && body.opts && typeof body.opts === 'object' ? body.opts : {};
-        const r = await env.AI.run(model, { messages, max_tokens: 2048, temperature: 0.6, ...extra });
+        // Gemma 4 әдепкіде алдымен «ойланады»: бұл лимитті тез бітіреді, сондықтан өшіреміз.
+        const extra = model.includes('gemma-4') ? { chat_template_kwargs: { enable_thinking: false } } : {};
+        const r = await env.AI.run(model, { messages, max_tokens: 1500, temperature: 0.6, ...extra });
         const text = (r && (r.response ?? r.choices?.[0]?.message?.content)) || '';
-        if (text.trim()) return json({ text: text.trim(), model, notes, ...(body.debug === 'kasip' ? { raw: JSON.stringify({ ...r, response: undefined, choices: r.choices?.map(c => ({ ...c, message: undefined })) }).slice(0, 800) } : {}) }, 200, h);
-        notes.push(model + ': бос жауап ' + JSON.stringify(r).slice(0, 300));
+        if (text.trim()) {
+          if (notes.length) console.log('fallback', notes);
+          return json({ text: text.trim(), model }, 200, h);
+        }
+        notes.push(model + ': бос жауап');
       } catch (e) {
         notes.push(model + ': ' + String(e).slice(0, 200));
         if (String(e).includes('4006') || String(e).toLowerCase().includes('neuron')) {
@@ -91,6 +95,7 @@ export default {
         }
       }
     }
+    console.log('all models failed', notes);
     return json({ error: 'AI жауап бере алмады' }, 502, h);
   },
 };
