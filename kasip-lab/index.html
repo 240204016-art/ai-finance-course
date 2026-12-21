@@ -447,7 +447,7 @@ const P=[
 const IC={psych:'fa-brain',soc:'fa-people-group',teach:'fa-chalkboard-user',matht:'fa-square-root-variable',doc:'fa-user-doctor',dent:'fa-tooth',prog:'fa-laptop-code',cyber:'fa-shield-halved',data:'fa-chart-line',energy:'fa-bolt',mech:'fa-gears',civil:'fa-helmet-safety',arch:'fa-compass-drafting',design:'fa-palette',journ:'fa-microphone',transl:'fa-language',philol:'fa-book-open',law:'fa-scale-balanced',police:'fa-user-shield',mgr:'fa-users-gear',biz:'fa-store',fin:'fa-building-columns',acc:'fa-calculator',mkt:'fa-bullhorn',vet:'fa-paw',agro:'fa-wheat-awn',eco:'fa-leaf',bio:'fa-flask'};
 const TC={R:'#D9692B',I:'#3563C9',A:'#9A4FB8',S:'#1E9C7C',E:'#C98A06',C:'#4E5F82'};
 // Фото қосу үшін: kasip-lab/img/ папкасына <мамандық id>.jpg файлдарын салып, PHOTOS=true деп қой.
-const PHOTOS=false;
+const PHOTOS=true;
 const PB=Object.fromEntries(P.map(p=>[p.id,p]));
 function pic(p,cls=''){return `<span class="pic ${cls}" style="--pc:${TC[p.code[0]]}" aria-hidden="true"><i class="fa-solid ${IC[p.id]}"></i>${PHOTOS?`<img src="img/${p.id}.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`}
 
