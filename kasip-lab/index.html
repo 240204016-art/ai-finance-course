@@ -742,7 +742,7 @@ function rMap(){const b=$('mapBox'),n=answered();
  const I=interest(),A=ability(),C=combined(),tops=topTypes(C),code=tops.slice(0,3).join(''),R=ranked(C);
  const ia=topTypes(I)[0],ab=hasAbility()?topTypes(Object.fromEntries(O.map(t=>[t,A[t]??0])))[0]:null;
  const neu=tops.slice(3).find(t=>!code.includes(t));
- const pick=t=>R.find(x=>x.p.code[0]===t)?.p||R.find(x=>x.p.code.includes(t)).p;
+ const used=new Set(),pick=t=>{const p=(R.find(x=>x.p.code[0]===t&&!used.has(x.p.id))||R.find(x=>x.p.code.includes(t)&&!used.has(x.p.id))||R.find(x=>!used.has(x.p.id))).p;used.add(p.id);return p};
  const v3=[['Қызығушылығыңа жақын',ia,pick(ia)],['Қабілетіңе жақын',ab||tops[1],pick(ab||tops[1])],['Әлі зерттемеген жаңа бағыт',neu,pick(neu)]];
  if(!pathSel||!PB[pathSel])pathSel=R[0].p.id;const pp=PB[pathSel];
  const hidden=ab&&ab!==ia&&!code.startsWith(ab)?`Ойындарда сен <b>${T[ab].n.toLowerCase()}</b> типіне тән тапсырмаларды жақсы орындадың, бірақ сауалнамада бұл бағытты көп таңдамадың. Бұл — өзің байқамаған қабілетің болуы мүмкін. ${esc(R.filter(x=>x.p.code[0]===ab).slice(0,3).map(x=>x.p.n).join(', '))} сияқты мамандықтарды да зерттеп көр.`:ab?`Ойындардағы нәтижең сауалнамадағы қызығушылығыңмен сәйкес келді (${T[ab].n}). Бұл бағытқа деген қызығушылығың нақты іспен де расталады деген сөз.`:'Ойындарды ойнасаң, жүйе тапсырмада байқалған қабілетіңді сауалнамамен салыстырып, «Сен байқамаған қабілет» талдауын жасайды.';
