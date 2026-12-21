@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кәсіп Lab — мамандығыңды тап</title>
+<meta name="claude:search" content="Кәсіп Lab — оқушыларға арналған қазақ тіліндегі кәсіби бағдар платформасының прототипі. Оқушы RIASEC (Холланд) теориясына негізделген интерактивті сауалнамадан өтеді, үш кәсіби ойын ойнайды, AI кеңесшімен сөйлеседі және қабілеттер диаграммасы бар жеке болашақ картасын алады. Мамандықтар каталогында ҰБТ бейіндік пәндері мен stat.gov.kz сайтындағы салалық жалақы көрсетілген. Профориентация тесті, мамандық таңдау сайты деп те атауға болады.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1630);--ink:light-dark(#16213f,#eef2fb);--mut:light-dark(#56607d,#aab5d6);
+--soft:light-dark(#f2f5fb,#16214a);--line:light-dark(#dde3f0,#2a3868);--card:light-dark(#ffffff,#131d40);
+--navy:#243B73;--band:light-dark(#243B73,#18295a);--g:#54C6A9;--gd:light-dark(#1f7a63,#7fe0c6);--y:#FFC857;
+--s1:light-dark(#243B73,#9db8ff);--s2:#54C6A9;--bad:light-dark(#b23a3a,#ff9c9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--s1)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:0;font-weight:600;cursor:pointer;text-decoration:none;background:var(--navy);color:#fff}
+.btn.y{background:var(--y);color:#1b2546}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+header{position:sticky;top:0;z-index:20;background:var(--band);color:#fff}
+.bar{display:flex;align-items:center;gap:18px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 20px Montserrat,sans-serif;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{flex:none;color:#dfe7ff;text-decoration:none;padding:9px 12px;border-radius:999px;font-size:15px;font-weight:500}
+nav a[aria-current]{background:#fff;color:var(--navy)}
+@media(max-width:860px){.bar{flex-wrap:wrap;gap:4px;padding:8px 0}nav{flex-basis:100%}}
+section.v{display:none}section.v.on{display:block}
+.hero{background:var(--band);color:#fff;padding:clamp(32px,6vw,72px) 0 clamp(40px,7vw,84px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.8vw,20px);color:#dbe4ff;max-width:34em}
+.hero h1 span{color:var(--y)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero .btn.o{color:#fff;border-color:#6d82bd}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hexart{width:100%;max-width:520px;margin:0 auto;display:block}
+.band{padding:clamp(36px,6vw,68px) 0}
+.band.soft{background:var(--soft)}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.card.link{cursor:pointer;text-align:start;width:100%;transition:border-color .15s,transform .15s}
+.card.link:hover{border-color:var(--g)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;margin:0 4px 4px 0}
+.chip.g{background:color-mix(in srgb,var(--g) 22%,transparent);border-color:transparent;color:var(--gd)}
+.chip.y{background:var(--y);color:#1b2546;border-color:transparent}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;counter-reset:s}
+.steps div{position:relative;padding:16px 14px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line)}
+.steps b{display:block;font-family:Montserrat,sans-serif;margin-bottom:4px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:#1b2546;font-weight:800;margin-bottom:8px}
+.head{padding:clamp(28px,5vw,48px) 0 8px}
+.note{font-size:14px;color:var(--mut);border-inline-start:3px solid var(--g);padding:4px 0 4px 12px;margin:14px 0}
+/* test */
+.qbox{max-width:860px;margin:0 auto}
+.prog{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:var(--g);transition:width .3s}
+.lvls{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 22px}
+.lvls span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--mut)}
+.lvls span.on{background:var(--navy);color:#fff}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:18px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;min-height:64px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:16px}
+.opt:hover{border-color:var(--g)}
+.opt.sel{border-color:var(--navy);background:color-mix(in srgb,var(--y) 30%,var(--card))}
+.opt.good{border-color:var(--g);background:color-mix(in srgb,var(--g) 18%,var(--card))}
+.opt.bad{border-color:var(--bad)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:14px}
+.qtext{font-size:clamp(20px,2.4vw,26px);font-family:Montserrat,sans-serif;font-weight:700;line-height:1.25}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+/* map */
+.code{font:800 clamp(44px,8vw,72px)/1 Montserrat,sans-serif;letter-spacing:.04em;color:var(--s1)}
+.bars .r{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bars .t{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bars .t i{display:block;height:100%;border-radius:99px}
+.radar{width:100%;height:340px;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px}
+.path{display:grid;gap:0;margin-top:10px}
+.path>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding-bottom:16px;position:relative}
+.path>div::before{content:"";position:absolute;left:21px;top:40px;bottom:0;width:2px;background:var(--line)}
+.path>div:last-child::before{display:none}
+.path b.n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#0d2b24;font-weight:800}
+.match{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.meter{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--g)}
+/* chat */
+.chat{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(78vh,760px);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.chead{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--band);color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--g);display:inline-block;margin-inline-end:6px}
+.msgs{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:min(620px,88%);padding:11px 15px;border-radius:16px;white-space:pre-wrap;font-size:15.5px}
+.m.a{background:var(--soft);border:1px solid var(--line);align-self:flex-start;border-end-start-radius:4px}
+.m.u{background:var(--navy);color:#fff;align-self:flex-end;border-end-end-radius:4px}
+.cfoot{border-top:1.5px solid var(--line);padding:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;cursor:pointer;font-size:14px}
+.chips button:hover{border-color:var(--g)}
+.cform{display:flex;gap:8px}
+.cform input{flex:1}
+/* market */
+.stat{font:800 clamp(28px,4vw,40px)/1.1 Montserrat,sans-serif}
+.sector .r{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:7px 0;font-size:14.5px}
+.sector .t{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
+.sector .t i{display:block;height:100%;background:var(--s1)}
+.sector .r.avg .t i{background:var(--y)}
+.sector .v{text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:600px){.sector .r{grid-template-columns:minmax(0,1fr) 6.2em}.sector .t{grid-column:1/-1;order:3}}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--g);color:#0d2b24}
+.tag.f{background:var(--y);color:#1b2546}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.timer{font:800 32px Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.clues li{margin:6px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+.tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:10px 18px;cursor:pointer;font-weight:600;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+footer{background:var(--band);color:#c9d4f5;padding:28px 0;font-size:14px;margin-top:40px}
+footer a{color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><polygon points="15,2 27,9 27,21 15,28 3,21 3,9" fill="#FFC857"/><circle cx="15" cy="15" r="5" fill="#243B73"/></svg>Кәсіп Lab</a>
+  <nav id="nav">
+    <a href="#home">Басты бет</a><a href="#test">Өзіңді таны</a><a href="#games">Сынап көр</a><a href="#map">Болашақ картам</a><a href="#catalog">Мамандықтар</a><a href="#ai">AI кеңесші</a><a href="#market">Еңбек нарығы</a><a href="#parents">Ата-ана мен мұғалім</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="v" id="v-home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Өзіңді таны. Сынап көр. <span>Бағытыңды тап.</span></h1>
+      <p class="lead">Кәсіп Lab саған қай мамандықты таңдау керегін айтпайды. Ол сенің қызығушылығыңды, тапсырмада байқалған қабілетіңді және құндылықтарыңды зерттеп, саған сәйкес келуі мүмкін бағыттарды көрсетеді. Кәсіби кеңесшіге ақша төлеудің қажеті жоқ, бәрі тегін.</p>
+      <div class="acts"><a class="btn y" href="#test">Сауалнаманы бастау</a><a class="btn o" href="#games">Ойындарды ойнау</a></div>
+      <p class="small" style="color:#b9c6ec;margin-top:18px" id="homeStatus"></p>
+    </div>
+    <svg class="hexart" viewBox="0 -20 520 530" role="img" aria-label="Холландтың алты кәсіби тұлға типі алтыбұрыш түрінде">
+      <polygon points="260,40 450,150 450,340 260,450 70,340 70,150" fill="none" stroke="#4b63a3" stroke-width="2"/>
+      <polygon points="260,120 380,190 380,300 260,370 140,300 140,190" fill="#2f4a8a" stroke="#54C6A9" stroke-width="2" stroke-dasharray="6 6"/>
+      <polygon points="260,95 405,200 360,330 260,345 175,280 150,180" fill="#54C6A9" fill-opacity=".35" stroke="#54C6A9" stroke-width="3"/>
+      <g font-family="Montserrat,sans-serif" font-weight="800" text-anchor="middle">
+        <g><circle cx="260" cy="40" r="34" fill="#FFC857"/><text x="260" y="48" font-size="24" fill="#1b2546">R</text><text x="260" y="10" font-size="15" fill="#fff" font-weight="600" dy="-2">Практик</text></g>
+        <g><circle cx="450" cy="150" r="34" fill="#fff"/><text x="450" y="158" font-size="24" fill="#243B73">I</text><text x="450" y="205" font-size="15" fill="#fff" font-weight="600">Зерттеуші</text></g>
+        <g><circle cx="450" cy="340" r="34" fill="#fff"/><text x="450" y="348" font-size="24" fill="#243B73">A</text><text x="450" y="395" font-size="15" fill="#fff" font-weight="600">Шығармашыл</text></g>
+        <g><circle cx="260" cy="450" r="34" fill="#54C6A9"/><text x="260" y="458" font-size="24" fill="#0d2b24">S</text></g>
+        <g><circle cx="70" cy="340" r="34" fill="#fff"/><text x="70" y="348" font-size="24" fill="#243B73">E</text><text x="70" y="395" font-size="15" fill="#fff" font-weight="600">Көшбасшы</text></g>
+        <g><circle cx="70" cy="150" r="34" fill="#fff"/><text x="70" y="158" font-size="24" fill="#243B73">C</text><text x="70" y="205" font-size="15" fill="#fff" font-weight="600">Жүйелеуші</text></g>
+        <text x="335" y="465" font-size="15" fill="#fff" font-weight="600">Әлеуметтік</text>
+      </g>
+      <g transform="translate(260 245)"><circle r="40" fill="#243B73" stroke="#FFC857" stroke-width="3"/><polygon points="0,-30 8,0 0,30 -8,0" fill="#FFC857"/><polygon points="0,-30 8,0 -8,0" fill="#fff"/></g>
+    </svg>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Үш қадаммен өз бағытыңды табасың</h2>
+    <div class="grid g3" style="margin-top:20px">
+      <a class="card link" href="#test" style="text-decoration:none;color:inherit"><span class="chip y">15 сұрақ · 5 деңгей</span><h3 style="margin-top:10px">Өзіңді таны</h3><p class="mut">Тест емес, оқиға. Әр жағдайда қалай әрекет ететініңді таңда, ал жүйе қызығушылығыңды Холланд теориясы бойынша анықтайды.</p></a>
+      <a class="card link" href="#games" style="text-decoration:none;color:inherit"><span class="chip y">3 ойын</span><h3 style="margin-top:10px">Сынап көр</h3><p class="mut">Бір күнге психолог, инженер немесе дизайнер бол. Тапсырманы қалай орындағаның өзің байқамаған қабілетіңді көрсетеді.</p></a>
+      <a class="card link" href="#map" style="text-decoration:none;color:inherit"><span class="chip y">Жеке нәтиже</span><h3 style="margin-top:10px">Бағытыңды тап</h3><p class="mut">Қабілеттер картасы, болашақтың 3 нұсқасы, ҰБТ пәндері, университеттер және AI кеңесшімен әңгіме.</p></a>
+    </div>
+  </div></div>
+
+  <div class="band soft"><div class="wrap">
+    <h2>Платформа қалай жұмыс істейді</h2>
+    <div class="steps" style="margin-top:18px">
+      <div><b>Кіру</b><span class="mut small">Тіркелусіз, қонақ ретінде. Нәтиже тек өз құрылғыңда сақталады.</span></div>
+      <div><b>Сауалнама</b><span class="mut small">15 жағдай: қызығушылық, қабілет, ойлау, құндылық, жұмыс стилі.</span></div>
+      <div><b>Ойындар</b><span class="mut small">Мамандықты іс жүзінде сынап, қабілетіңді байқайсың.</span></div>
+      <div><b>Талдау</b><span class="mut small">Жүйе сауалнама мен ойын нәтижелерін біріктіреді.</span></div>
+      <div><b>Болашақ картасы</b><span class="mut small">Сәйкес мамандықтар, ҰБТ пәндері, оқу жолы.</span></div>
+      <div><b>AI кеңесші</b><span class="mut small">Сұрағыңды қой, мамандықтарды салыстыр.</span></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap grid g2" style="align-items:start">
+    <div>
+      <h2>Ғылыми негізі: Холландтың RIASEC теориясы</h2>
+      <p>Американдық психолог Джон Холланд адамдардың кәсіби қызығушылығын алты типке бөлді. Бұл модельді әлемдегі кәсіби бағдар жүйелерінің көбі қолданады, соның ішінде АҚШ Еңбек министрлігінің O*NET қызметі де. Адамда бір ғана тип болмайды: әдетте 2–3 типтің үйлесімі байқалады. Сондықтан нәтиже ретінде үш әріптен тұратын код беріледі, мысалы <b>SIA</b>.</p>
+      <p class="note">Нәтиже диагноз емес. Бұл сенің жауаптарыңдағы бейімділікті көрсететін шартты индикатор, оны зерттеудің бастапқы нүктесі ретінде пайдалан.</p>
+    </div>
+    <div class="grid" id="typeList" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px"></div>
+  </div></div>
+</section>
+
+<!-- TEST -->
+<section class="v" id="v-test"><div class="wrap">
+  <div class="head"><h2>Өзіңді таны</h2><p class="mut">Дұрыс не бұрыс жауап жоқ. Өзіңе ең жақын нұсқаны таңда.</p></div>
+  <div class="qbox" id="testBox"></div>
+</div></section>
+
+<!-- GAMES -->
+<section class="v" id="v-games"><div class="wrap">
+  <div class="head"><h2>Мамандықты сынап көр</h2><p class="mut">Үш ойынның нәтижесі болашақ картаңдағы «байқалған қабілет» бөліміне қосылады.</p></div>
+  <div class="tabs" role="group" aria-label="Ойындар">
+    <button data-g="g1" aria-pressed="true">Бір күнге маман бол</button>
+    <button data-g="g2" aria-pressed="false">Мамандықтың құпиясы</button>
+    <button data-g="g3" aria-pressed="false">Уақытпен жарыс</button>
+  </div>
+  <div id="gameBox"></div>
+</div></section>
+
+<!-- MAP -->
+<section class="v" id="v-map"><div class="wrap">
+  <div class="head"><h2>Менің болашақ картам</h2></div>
+  <div id="mapBox"></div>
+</div></section>
+
+<!-- CATALOG -->
+<section class="v" id="v-catalog"><div class="wrap">
+  <div class="head"><h2>Мамандықтар әлемі</h2><p class="mut">28 мамандық. ҰБТ бейіндік пәндері ҚР Ғылым және жоғары білім министрінің 2024 жылғы 28 маусымдағы №318 бұйрығынан алынды. Жалақы көрсеткіші stat.gov.kz сайтындағы 2026 жылғы III тоқсанның сала бойынша орташа мәні.</p></div>
+  <div class="row" style="margin-bottom:12px"><input id="q" type="search" placeholder="Мамандықты ізде, мысалы: инженер" style="max-width:360px" aria-label="Іздеу"></div>
+  <div class="chips" id="fType" style="margin-bottom:14px"></div>
+  <div class="grid g3" id="catList"></div>
+  <div class="card" style="margin-top:28px">
+    <h3>Мамандықтар дуэлі</h3>
+    <p class="mut small">Екі мамандықты таңдап, айырмашылығын салыстыр.</p>
+    <div class="row"><select id="d1" aria-label="Бірінші мамандық" style="max-width:300px"></select><b>vs</b><select id="d2" aria-label="Екінші мамандық" style="max-width:300px"></select></div>
+    <div id="duel" style="margin-top:14px"></div>
+  </div>
+</div></section>
+
+<!-- AI -->
+<section class="v" id="v-ai"><div class="wrap">
+  <div class="head"><h2>AI кеңесші</h2><p class="mut">Кеңесші сенің сауалнама мен ойын нәтижелеріңді ескереді, ал жауап бергенде платформаның ресми деректеріне сүйенеді. Шешімді сен қабылдайсың.</p></div>
+  <div class="chat">
+    <div class="chead"><svg width="38" height="38" viewBox="0 0 30 30" aria-hidden="true"><polygon points="15,2 27,9 27,21 15,28 3,21 3,9" fill="#FFC857"/><circle cx="15" cy="15" r="5" fill="#243B73"/></svg><div><b>Кәсіп AI</b><br><span class="small" id="aiState"><span class="dot"></span>Виртуалды кәсіби кеңесші</span></div><button class="btn o sm" id="clearChat" style="margin-inline-start:auto;color:#fff;border-color:#6d82bd">Тазалау</button></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="cfoot">
+      <div class="chips" id="aiChips"></div>
+      <form class="cform" id="cform"><input id="cin" placeholder="Сұрағыңды жаз..." autocomplete="off" aria-label="Хабарлама"><button class="btn" id="csend">Жіберу</button></form>
+    </div>
+  </div>
+  <p class="note">AI қателесуі мүмкін. Грант, қабылдау және жалақы туралы ақпаратты әрдайым ресми сайттардан тексер: <a href="https://testcenter.kz">testcenter.kz</a>, <a href="https://epvo.kz">epvo.kz</a>, <a href="https://stat.gov.kz">stat.gov.kz</a>, <a href="https://www.enbek.kz">enbek.kz</a>. Аты-жөніңді, телефоныңды немесе мекенжайыңды чатқа жазба.</p>
+</div></section>
+
+<!-- MARKET -->
+<section class="v" id="v-market"><div class="wrap">
+  <div class="head"><h2>Еңбек нарығы: қай салада жалақы жоғары?</h2><p class="mut">Ресми дерек пен болжам бөлек белгіленген.</p></div>
+  <div class="grid g3">
+    <div class="card"><span class="tag">Ресми дерек</span><div class="stat" style="margin-top:10px">463 834 ₸</div><div class="mut small">Ел бойынша орташа айлық номиналды жалақы, 2026 жылғы III тоқсан (бір жылда 8%-ға өскен)</div></div>
+    <div class="card"><span class="tag">Ресми дерек</span><div class="stat" style="margin-top:10px">332 259 ₸</div><div class="mut small">Медиана (бағалау), III тоқсан 2026: жұмыскерлердің жартысы осыдан аз, жартысы осыдан көп алады</div></div>
+    <div class="card"><span class="tag">Ресми дерек</span><div class="stat" style="margin-top:10px">85 000 ₸</div><div class="mut small">2026 жылғы 1 қаңтардан бастап белгіленген ең төменгі жалақы</div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Сала бойынша орташа айлық жалақы, III тоқсан 2026</h3>
+    <div class="sector" id="sector"></div>
+    <p class="mut small" style="margin-top:12px">Дереккөз: ҚР Стратегиялық жоспарлау және реформалар агенттігінің Ұлттық статистика бюросы, «Численность и заработная плата работников в Республике Казахстан (III квартал 2026г.)», жарияланған күні 09.12.2026. <a href="https://stat.gov.kz/ru/industries/labor-and-income/stat-wags/publications/522881/">stat.gov.kz</a>. Бұл бүкіл саланың орташа мәні: бір салада әртүрлі мамандықтар жұмыс істейді, жас маманның жалақысы әдетте орташадан төмен болады.</p>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><span class="tag f">Болжам</span><h3 style="margin-top:10px">Болашақта маңызды болатын дағдылар</h3>
+      <p class="mut small">Дүниежүзілік экономикалық форумның «Future of Jobs Report 2025» баяндамасы бойынша 2030 жылға дейін маңызы тез өсетін дағдылар:</p>
+      <ol><li>Жасанды интеллект және үлкен деректер</li><li>Желілер мен киберқауіпсіздік</li><li>Технологиялық сауаттылық</li><li>Шығармашылық ойлау</li><li>Төзімділік, икемділік және бейімделгіштік</li><li>Қызығушылық және өмір бойы оқу</li></ol>
+      <p class="small"><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/">weforum.org: Future of Jobs Report 2025</a></p></div>
+    <div class="card"><span class="tag f">Болжам</span><h3 style="margin-top:10px">2035 жылға саяхат</h3>
+      <p class="mut small">Бұл нақты статистика емес. Технологияның қазіргі даму бағыттарына сүйенген ықтимал өзгерістер:</p>
+      <div class="grid" style="gap:10px">
+        <div><b>Жаңадан пайда болатын бағыттар</b><br><span class="mut small">ЖИ жүйелерін оқыту және тексеру, деректер этикасы, жасыл энергетика, цифрлық денсаулық.</span></div>
+        <div><b>Өзгеретін жұмыстар</b><br><span class="mut small">Қайталанатын құжат жұмысы, қарапайым аударма және деректерді енгізу көбіне автоматтандырылады.</span></div>
+        <div><b>Адам мен ЖИ бірге</b><br><span class="mut small">Дәрігер ЖИ-мен диагноз қояды, мұғалім жеке оқу жоспарын жасайды, инженер модельді тексереді. Шешімге адам жауап береді.</span></div>
+      </div></div>
+  </div>
+  <p class="note">Бос жұмыс орындарын <a href="https://www.enbek.kz">enbek.kz</a> сайтынан, ал ресми статистиканы <a href="https://stat.gov.kz">stat.gov.kz</a> сайтынан тексер.</p>
+</div></section>
+
+<!-- PARENTS -->
+<section class="v" id="v-parents"><div class="wrap">
+  <div class="head"><h2>Ата-ана мен мұғалімге</h2><p class="mut">Мамандық таңдауға отбасы, достар, мектеп және мамандықтың қоғамдағы беделі әсер етеді. Ересектердің міндеті — шешімді баланың орнына қабылдау емес, оған таңдау жасауға көмектесу.</p></div>
+  <div class="grid g2">
+    <div class="card"><h3>Ата-анаға</h3>
+      <ul><li>Баламен бірге оның «Болашақ картасын» қараңыз да, «Саған не ұнады?» деп сұраңыз.</li><li>«Дәрігер болсаң ғана жақсы» деп қысым көрсетпеңіз: қысыммен таңдалған мамандық көбіне аяқталмай қалады.</li><li>Беделі мен жалақысы ғана емес, баланың күнделікті жұмыстан ләззат ала ма, соны да ескеріңіз.</li><li>Таныс мамандарға бірге барып, жұмысын көруге мүмкіндік жасаңыз.</li></ul>
+      <h3 style="margin-top:16px">Баламен сөйлесуге арналған сұрақтар</h3>
+      <ol><li>Қай сабақта уақыттың қалай өткенін байқамайсың?</li><li>Ақша мәселе болмаса, немен айналысар едің?</li><li>Қандай жұмыс саған мүлде ұнамайды? Неге?</li><li>Саған қандай көмек керек?</li></ol>
+    </div>
+    <div class="card"><h3>Мұғалім мен сынып жетекшісіне</h3>
+      <ul><li>Сынып сағатында: сауалнама (20 мин), ойындар (20 мин) және талқылау.</li><li>Оқушылардан тек жалпы нәтижені сұраңыз, мысалы «қай типтер көп?». Жеке жауаптарды көруге мәжбүрлемеңіз.</li><li>«Мамандықтар дуэлі» құралы арқылы топтық пікірталас ұйымдастыруға болады.</li><li>ҰБТ пәнін таңдау алдында оқушымен бірге «Менің жолым» бөлімін қараңыз.</li></ul>
+      <p class="note">Құпиялылық: платформа аты-жөнді сұрамайды және нәтижелерді серверге жібермейді. Барлық дерек тек оқушының өз браузерінде сақталады.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b style="color:#fff;font-family:Montserrat,sans-serif">Кәсіп Lab</b> — AI-мен жұмыс істейтін кәсіби бағдар платформасының прототипі. Дереккөздер: <a href="https://stat.gov.kz/ru/industries/labor-and-income/stat-wags/publications/522881/">stat.gov.kz</a> (жалақы, III тоқсан 2026), <a href="https://zakon.uchet.kz/kaz/docs/V2400034669">ҚР ҒЖБМ 28.06.2024 №318 бұйрығы</a> (ҰБТ бейіндік пәндері), <a href="https://adilet.zan.kz/kaz/docs/V1700015173">ҰБТ өткізу қағидалары</a>. Университеттер тізімі мысал ретінде берілген, толық тізім: <a href="https://epvo.kz">epvo.kz</a>.
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const O=['R','I','A','S','E','C'];
+const T={
+ R:{n:'Практик',d:'Қолмен, техникамен, нақты затпен жұмыс істеуді ұнатады. Нәтижесі көзге көрінетін іс.'},
+ I:{n:'Зерттеуші',d:'Себебін іздейді, талдайды, жаңа білім ашқысы келеді.'},
+ A:{n:'Шығармашыл',d:'Идея, бейне, мәтін жасайды. Еркіндік пен өзін көрсетуді бағалайды.'},
+ S:{n:'Әлеуметтік',d:'Адамдарға көмектесіп, үйретіп, қолдау көрсеткенді ұнатады.'},
+ E:{n:'Көшбасшы',d:'Бастама көтереді, басқарады, сендіреді, тәуекелге барады.'},
+ C:{n:'Жүйелеуші',d:'Тәртіп, дәлдік, кесте мен құжатты ұнатады. Сенімді әрі мұқият.'}};
+const LV=['Қызығушылық','Табиғи қабілет','Ойлау ерекшелігі','Құндылықтар','Жұмыс стилі'];
+const Q=[
+ [0,'Бір апта бойы кез келген жобамен айналыса аласың. Қайсысын таңдайсың?',{S:'Балаларға арналған шағын оқу орталығын ашамын',R:'Робот құрастырып, оны іске қосамын',A:'Қысқаметражды фильм түсіремін',I:'Қоғамдағы бір мәселені зерттеймін',E:'Өз шағын бизнесімді бастаймын',C:'Мектеп кітапханасының электрондық каталогын жасаймын'}],
+ [0,'Саған пайдалы жобаға жұмсау үшін 1 миллион теңге берілді. Не істер едің?',{S:'Ауыл балаларына тегін курстар ашамын',R:'Аулаға ойын алаңын өз қолыммен құрастырамын',A:'Жастарға шығармашылық студия ашамын',I:'Бір қоғамдық мәселе бойынша зерттеу жүргіземін',E:'Шағын кәсіп ашып, ақшаны көбейтемін',C:'Әр шығынды есептеп, ашық есеп беретін қор құрамын'}],
+ [0,'Бір күнге кез келген маманның орнына бара аласың. Кімді таңдайсың?',{S:'Психолог',R:'Робототехника инженері',A:'Кинорежиссер',I:'Ғалым-зерттеуші',E:'Компания басшысы',C:'Банк аудиторы'}],
+ [1,'Адамдар сенен көбінесе қандай көмек сұрайды?',{S:'Тыңдап, кеңес беруімді',R:'Техниканы немесе бір затты жөндеуімді',A:'Дизайн, идея немесе пост ойлап табуымды',I:'Ақпарат тауып, түсіндіріп беруімді',E:'Бір істі бастап, адамдарды жинауымды',C:'Құжатты, кестені немесе файлдарды ретке келтіруімді'}],
+ [1,'Ешкім тапсырма бермесе де, өзің бастап кететін іс қандай?',{S:'Жаңа адамдармен танысу, біреуге көмектесу',R:'Бір нәрсені құрастыру немесе бөлшектеп көру',A:'Сурет салу, видео түсіру, мәтін жазу',I:'Бір тақырыпты терең оқып-зерттеу',E:'Жоспар құрып, басқаларды іске тарту',C:'Заттарымды, жазбаларымды ретке келтіру'}],
+ [1,'Қай кезде уақыттың қалай өткенін байқамай қаласың?',{S:'Адамдармен сөйлесіп, мәселесін шешкенде',R:'Қолмен бір нәрсе жасағанда немесе спортпен айналысқанда',A:'Шығармашылық жұмыс жасағанда',I:'Жұмбақ немесе күрделі есеп шешкенде',E:'Жарысқанда немесе жобаны басқарғанда',C:'Бір істі мұқият, ретімен аяқтағанда'}],
+ [2,'Топтық жобада бәрі бір-бірімен келіспей қалды. Сен не істейсің?',{S:'Әр адамды тыңдап, ортақ шешім іздеймін',I:'Мәселенің себебін талдаймын',A:'Бәрін қызықтыратын жаңа идея ұсынамын',E:'Шешімді өзім қабылдап, топты алға бастаймын',C:'Жұмысты бөліп, мерзімдерін кестеге жазамын',R:'Дауласуды қойып, бірінші бөлігін өзім жасай бастаймын'}],
+ [2,'Досың күрделі тапсырманы орындай алмай отыр. Не істейсің?',{S:'Көңілін көтеріп, сабырмен қолдаймын',I:'Қатенің себебін бірге іздейміз',A:'Ойын сияқты басқа әдіс ойлап табамын',C:'Қадам-қадаммен нұсқаулық жазып беремін',R:'Өзім көрсетіп, бірге жасап шығамыз',E:'Кімнен көмек сұрауға болатынын тауып, байланыстырамын'}],
+ [2,'Жаңа телефон сатып алу керек. Қалай таңдайсың?',{I:'Сипаттамаларын салыстырып, шолулар оқимын',C:'Бағасы мен мүмкіндіктерін кестеге жазып шығамын',A:'Дизайны мен түсіне қарап таңдаймын',S:'Достарым мен отбасымның пікірін сұраймын',E:'Ең тиімді жеңілдікті тауып, саудаласамын',R:'Дүкенге барып, қолыма ұстап тексеремін'}],
+ [3,'Болашақ жұмысыңда саған ең маңыздысы не?',{S:'Адамдарға пайда келтіру',I:'Жаңа білім мен жаңалық ашу',A:'Еркіндік пен шығармашылық',E:'Жоғары табыс пен мансаптық өсу',C:'Тұрақтылық пен нақты тәртіп',R:'Қолмен жасалған, көзге көрінетін нәтиже'}],
+ [3,'Болашақта қандай жетістікке жеткің келеді?',{S:'Мыңдаған адамға көмектескен маман болу',R:'Ғимарат, көлік немесе құрылғы жасау',A:'Өз туындыларыммен танылу',I:'Ғылымға үлес қосу',E:'Үлкен компанияны басқару',C:'Ірі ұйымның қаржысы мен жүйесін сенімді жүргізу'}],
+ [3,'Мектепте бір мәселені шешу тапсырылды. Қайсысы саған қызық?',{S:'Оқушылардың көңіл-күйін жақсарту',I:'Оқушылар арасында зерттеу жүргізу',A:'Мектептің дизайны мен жарнамасын жаңарту',R:'Мектеп шеберханасын жабдықтау',E:'Мектеп жәрмеңкесін ұйымдастырып, қаражат жинау',C:'Мектептің құжаттары мен кестесін цифрландыру'}],
+ [4,'Қандай жұмыс ортасы саған жақын?',{S:'Адамдармен үнемі қарым-қатынаста болатын орта',R:'Шеберхана, дала, қозғалыс',A:'Еркін кесте, шығармашылық студия',I:'Зертхана немесе тыныш кабинет',E:'Команда, кездесулер, келіссөздер',C:'Нақты кестемен жұмыс істейтін кеңсе'}],
+ [4,'Жұмыс күнің қалай басталғанын қалайсың?',{S:'Әріптестерімнің сұрағына жауап беріп, көмектесумен',R:'Құралдарымды алып, бірден іске кірісумен',A:'Жаңа идея іздеп, эскиз салумен',I:'Кешегі деректерді талдаумен',E:'Жиналыс өткізіп, мақсат қоюмен',C:'Күн жоспары мен тізімімді тексерумен'}],
+ [4,'Қателесіп қалсаң, не істейсің?',{S:'Кімге әсер еткенін біліп, кешірім сұраймын',R:'Қайта жасап, іс жүзінде тексеремін',A:'Қатені жаңа идеяға айналдырамын',I:'Неге болғанын түсінбейінше тынбаймын',E:'Тез шешім қабылдап, алға жүремін',C:'Қайталанбас үшін тексеру тізімін жасаймын'}]
+];
+const W={fin:['Қаржы және сақтандыру',974773],mining:['Тау-кен өнеркәсібі',995297],ict:['Ақпарат және байланыс',844985],prof:['Кәсіби, ғылыми және техникалық қызмет',681133],transport:['Көлік және қойма',651051],manuf:['Өңдеу өнеркәсібі',599500],constr:['Құрылыс',597396],energy:['Электр, газ, бумен жабдықтау',504693],all:['Ел бойынша орташа',463834],trade:['Сауда, көлік жөндеу',461019],agri:['Ауыл, орман, балық шаруашылығы',403738],gov:['Мемлекеттік басқару және қорғаныс',377231],water:['Сумен жабдықтау, қалдықтарды басқару',374947],health:['Денсаулық сақтау және әлеуметтік қызмет',345170],arts:['Өнер, ойын-сауық және демалыс',322271],edu:['Білім беру',306979]};
+const CR='Шығармашылық емтихан + ҰБТ (Қазақстан тарихы, оқу сауаттылығы)';
+const P=[
+ ['psych','Психолог','SIA','В041 Психология','Биология + География','health',['әл-Фараби атындағы ҚазҰУ','Л.Н. Гумилев атындағы ЕҰУ','Абай атындағы ҚазҰПУ'],'Клиентпен кеңес жүргізу; психологиялық тест нәтижесін талдау; ата-анамен, мұғаліммен сөйлесу; жазбалар жүргізу','Басқа адамның ауыр жағдайын тыңдау эмоциялық күш талап етеді, өзіңді күйзелістен қорғауды үйрену керек'],
+ ['soc','Әлеуметтанушы','ISC','В038 Әлеуметтану','Математика + География','prof',['әл-Фараби атындағы ҚазҰУ','Л.Н. Гумилев атындағы ЕҰУ'],'Сауалнама құрастыру; сұхбат алу; деректерді статистикамен талдау; есеп жазу','Нәтижеге жету үшін көп деректі шыдамдылықпен тексеру керек'],
+ ['teach','Бастауыш сынып мұғалімі','SAC','В003 Бастауышта оқыту педагогикасы мен әдістемесі','Биология + География','edu',['Абай атындағы ҚазҰПУ','Қазақ ұлттық қыздар педагогикалық университеті'],'Сабақ өткізу; сабақ жоспарын дайындау; дәптер тексеру; ата-аналармен кездесу','Үлкен жауапкершілік және көп құжат, сабырлылық қажет'],
+ ['matht','Математика мұғалімі','SIC','В009 Математика мұғалімдерін даярлау','Математика + Физика','edu',['Абай атындағы ҚазҰПУ','Л.Н. Гумилев атындағы ЕҰУ'],'Есеп шығаруды түсіндіру; олимпиадаға дайындау; бақылау жұмысын тексеру','Әр оқушыға күрделі тақырыпты қарапайым түсіндіре білу керек'],
+ ['doc','Дәрігер','ISR','ВМ086 Медицина','Биология + Химия','health',['С.Ж. Асфендияров атындағы ҚазҰМУ','Астана медицина университеті','Қарағанды медицина университеті'],'Науқасты қарап, анамнез жинау; талдау нәтижесін оқу; ем тағайындау; кезекшілік','Ұзақ оқу (резидентурамен бірге 6–9 жыл), түнгі кезекшілік, қателікке жол жоқ'],
+ ['dent','Стоматолог','RIS','ВМ087 Стоматология','Биология + Химия','health',['С.Ж. Асфендияров атындағы ҚазҰМУ','Астана медицина университеті'],'Тісті қарау және емдеу; рентген суретін оқу; құралдармен дәл жұмыс','Қолдың дәлдігі мен ұзақ уақыт бір қалыпта отыру керек'],
+ ['prog','Бағдарламашы','IRC','В057 Ақпараттық технологиялар','Математика + Информатика','ict',['Astana IT University','Халықаралық ақпараттық технологиялар университеті (IITU)','Satbayev University'],'Код жазу; қатені іздеу; командамен тапсырманы талқылау; жаңа технологияны үйрену','Ұзақ уақыт компьютер алдында отыру, үнемі жаңа нәрсе үйрену керек'],
+ ['cyber','Киберқауіпсіздік маманы','ICR','В058 Ақпараттық қауіпсіздік','Математика + Информатика','ict',['Astana IT University','Л.Н. Гумилев атындағы ЕҰУ'],'Желіні бақылау; осал жерлерді табу; шабуылға жедел жауап беру; қызметкерлерді оқыту','Жауапкершілік жоғары, кейде түнде шұғыл жұмыс болады'],
+ ['data','Деректер талдаушысы','ICE','В057 Ақпараттық технологиялар','Математика + Информатика','ict',['Astana IT University','IITU','әл-Фараби атындағы ҚазҰУ'],'Деректерді жинау және тазалау; график құру; бизнеске қорытынды ұсыну','Статистика мен бағдарламалауды бірге меңгеру керек'],
+ ['energy','Энергетик-инженер','RIC','В062 Электр техникасы және энергетика','Математика + Физика','energy',['Ғ. Дәукеев атындағы Алматы энергетика және байланыс университеті','Satbayev University'],'Электр жабдығын тексеру; сызба оқу; апатты жою; қауіпсіздік ережесін сақтау','Объектіде, кейде ауа райы қолайсыз жерде жұмыс'],
+ ['mech','Машина жасау инженері','RIC','В064 Механика және металл өңдеу','Математика + Физика','manuf',['Satbayev University','Әбілқас Сағынов атындағы Қарағанды техникалық университеті'],'Бөлшекті 3D форматта жобалау; өндірісті бақылау; сапаны тексеру','Зауытта шу мен қауіпсіздік талаптары'],
+ ['civil','Құрылыс инженері','RCI','В074 Қала құрылысы, құрылыс жұмыстары және азаматтық құрылыс','Математика + Физика','constr',['Қазақ бас сәулет-құрылыс академиясы','Satbayev University'],'Құрылыс алаңын бақылау; есептеу; жұмысшылармен сөйлесу; құжат толтыру','Жоба мерзімі қатаң, далада көп жүру керек'],
+ ['arch','Сәулетші','ARI','В073 Сәулет',CR,'constr',['Қазақ бас сәулет-құрылыс академиясы','Satbayev University'],'Ғимараттың эскизін салу; 3D модель жасау; тапсырыс берушімен келісу','Шығармашылық идеяны есеппен және заң нормаларымен үйлестіру керек'],
+ ['design','Дизайнер','AER','В031 Сән, дизайн',CR,'arts',['Т. Жүргенов атындағы Қазақ ұлттық өнер академиясы','Қазақ бас сәулет-құрылыс академиясы'],'Тапсырыс берушіден бриф алу; эскиз және бірнеше нұсқа жасау; сын бойынша түзету','Сынды қабылдап, мерзімге үлгеру керек'],
+ ['journ','Журналист','ASE','В042 Журналистика және репортер ісі',CR,'ict',['әл-Фараби атындағы ҚазҰУ','Л.Н. Гумилев атындағы ЕҰУ'],'Тақырып іздеу; сұхбат алу; фактіні тексеру; мәтін немесе видео дайындау','Тұрақты емес кесте, жалған ақпаратқа жауапкершілік'],
+ ['transl','Аудармашы','ASC','В036 Аударма ісі','Шетел тілі + Дүниежүзі тарихы','prof',['Абылай хан атындағы ҚазХҚжӘТУ','Л.Н. Гумилев атындағы ЕҰУ'],'Құжат аудару; ауызша аударма жасау; терминдер сөздігін жүргізу','Қарапайым аударманы ЖИ жасай алады, сондықтан сала бойынша терең білім керек'],
+ ['philol','Филолог, редактор','AIS','В037 Филология','Қазақ (орыс) тілі + әдебиет','edu',['әл-Фараби атындағы ҚазҰУ','Л.Н. Гумилев атындағы ЕҰУ'],'Мәтін өңдеу; тілді зерттеу; сабақ беру немесе баспада жұмыс істеу','Мұқияттылық пен көп оқу қажет'],
+ ['law','Заңгер','ESC','В049 Құқық','Дүниежүзі тарихы + Құқық негіздері','prof',['Maqsut Narikbayev University','әл-Фараби атындағы ҚазҰУ','Л.Н. Гумилев атындағы ЕҰУ'],'Заңды талдау; келісімшарт жазу; клиентке кеңес беру; сотта сөйлеу','Заң үнемі өзгереді, көп оқу мен жауапкершілік керек'],
+ ['police','Құқық қорғау қызметкері','ERS','В096 Құқық қорғау қызметі','Дүниежүзі тарихы + Құқық негіздері','gov',['ҚР ІІМ-нің оқу орындары'],'Тәртіпті қорғау; құжат рәсімдеу; азаматтармен жұмыс','Физикалық дайындық пен қауіпті жағдайларға дайын болу керек'],
+ ['mgr','Менеджер, HR маманы','ESC','В044 Менеджмент және басқару','Математика + География','all',['Нархоз университеті','KIMEP University','әл-Фараби атындағы ҚазҰУ'],'Команданың жұмысын жоспарлау; қызметкер іріктеу; кездесу өткізу; есеп беру','Әртүрлі адамдармен ортақ тіл табу және нәтижеге жауап беру'],
+ ['biz','Кәсіпкер','EAC','В044 Менеджмент және басқару','Математика + География','trade',['Нархоз университеті','KIMEP University'],'Клиент іздеу; бағаны есептеу; команданы басқару; тәуекелді бағалау','Табыс тұрақсыз, сәтсіздіктен қайта тұра білу керек'],
+ ['fin','Қаржыгер, банкир','CEI','В046 Қаржы, экономика, банк және сақтандыру ісі','Математика + География','fin',['Нархоз университеті','KIMEP University','әл-Фараби атындағы ҚазҰУ'],'Қаржылық есепті талдау; несие тәуекелін бағалау; клиентке кеңес беру','Цифрмен көп жұмыс, қатаң тәртіп пен заң талаптары'],
+ ['acc','Аудитор, бухгалтер','CIE','В045 Аудит және салық салу','Математика + География','prof',['Нархоз университеті','Тұран университеті'],'Құжатты тексеру; салық есебін дайындау; сәйкессіздікті табу','Есеп беру мерзімі жақындағанда жұмыс көбейеді'],
+ ['mkt','Маркетолог','EAS','В047 Маркетинг және жарнама','Математика + География','prof',['Нархоз университеті','KIMEP University'],'Нарықты зерттеу; жарнама жоспарлау; әлеуметтік желі нәтижесін талдау','Тренд тез өзгереді, нәтижені санмен дәлелдеу керек'],
+ ['vet','Ветеринар','RIS','В083 Ветеринария','Биология + Химия','agri',['Қазақ ұлттық аграрлық зерттеу университеті','С. Сейфуллин атындағы Қазақ агротехникалық зерттеу университеті'],'Жануарды қарап, емдеу; вакцина салу; фермада тексеру жүргізу','Жануар сөйлей алмайды, кейде ауыр жағдайларды көру керек'],
+ ['agro','Агроном','RIC','В077 Өсімдік шаруашылығы','Биология + Химия','agri',['Қазақ ұлттық аграрлық зерттеу университеті','С. Сейфуллин атындағы ҚАТЗУ'],'Топырақты тексеру; егіс жоспарлау; дронмен алқапты бақылау','Маусымдық жұмыс, ауылдық жерде және далада көп болу'],
+ ['eco','Эколог','IRS','В051 Қоршаған орта','Биология + География','water',['әл-Фараби атындағы ҚазҰУ','Л.Н. Гумилев атындағы ЕҰУ'],'Ауа мен суды сынау; кәсіпорынды тексеру; экологиялық есеп жазу','Экспедиция, далалық жұмыс, нәтижені дәлелдеу'],
+ ['bio','Биотехнолог, химик','IRC','В050 Биологиялық және сабақтас ғылымдар','Биология + Химия','prof',['әл-Фараби атындағы ҚазҰУ','Л.Н. Гумилев атындағы ЕҰУ'],'Зертханада тәжірибе жасау; нәтижені тіркеу; ғылыми мақала оқу','Нәтиже бірден шықпайды, шыдамдылық керек']
+].map(a=>({id:a[0],n:a[1],code:a[2],grp:a[3],ent:a[4],w:a[5],uni:a[6],day:a[7].split('; '),hard:a[8]}));
+const PB=Object.fromEntries(P.map(p=>[p.id,p]));
+
+const G1={
+ S:['Психолог','Оқушылармен жұмыс істейтін мектеп психологы',[
+  ['Оқушы: «Емтиханнан қорқамын, бәрі есімнен шығып кетеді» дейді. Алғашқы сөзің қандай?',['Қорықпа, бәрі жақсы болады','Қорқу — қалыпты нәрсе. Нақты не уайымдатады, айтып берші?','Көбірек оқу керек'],1,'Психолог алдымен адамның сезімін мойындап, ашық сұрақ қояды. Кеңес беру одан кейін болады.'],
+  ['Сыныпта бір оқушыны бәрі елемей жүр. Не істейсің?',['Бүкіл сыныпқа ұрсамын','Алдымен оқушымен жеке сөйлесіп, жағдайды түсінемін','Өздері шешеді деп күтемін'],1,'Психолог жағдайды алдымен оқушының өзінен біледі, кейін ғана сыныппен жұмыс жасайды.'],
+  ['Сауалнамада оқушылардың 40%-ы ұйқысы қанбайтынын айтты. Келесі қадамың?',['Себебін анықтау үшін қосымша сұрақтар қоямын','Бірден ұйқы туралы плакат іліп қоямын','Бұл менің шаруам емес'],0,'Шешім ұсынбас бұрын психолог мәселенің себебін анықтайды.']]],
+ R:['Инженер','Робот пен құрылыс жобаларының инженері',[
+  ['Робот алға жүрмей, бір орнында айналып тұр. Алдымен нені тексересің?',['Бір дөңгелектің қозғалтқышы мен сымын','Роботтың түсін','Бірден жаңа робот сатып аламын'],0,'Бір орнында айналу көбіне бір жақтағы қозғалтқыштың жұмыс істемейтінін білдіреді.'],
+  ['Көпір макеті 1 кг жүкке шыдауы керек. Қай құрылым берік?',['Үшбұрыштардан тұратын ферма','Тік төртбұрышты рама','Жай тақтай'],0,'Үшбұрыш пішіні өзгермейді, сондықтан нағыз көпірлерде фермалар қолданылады.'],
+  ['Станокпен жұмыс бастамас бұрын не міндетті?',['Қауіпсіздік ережесі мен қорғаныш көзілдірікті тексеру','Бірден бастау, уақыт аз','Нұсқаулықты кейін оқу'],0,'Инженерлік жұмыста қауіпсіздік әрқашан бірінші орында.']]],
+ A:['Дизайнер','Брендтер мен постерлер жасайтын графикалық дизайнер',[
+  ['Балалар кітапханасына логотип керек. Қай идеяны таңдайсың?',['Кітаптан ұшып шыққан құс — қарапайым әрі есте қалады','Кітапхананың толық атауын ұсақ әріппен жазамын','10 түсті және 5 суретті бір логотипке сыйғызамын'],0,'Жақсы логотип қарапайым әрі кішкентай көлемде де танылатындай болады.'],
+  ['Тапсырыс беруші «әдемірек қылшы» деді. Не істейсің?',['Нақты не ұнамағанын сұрап, 2–3 нұсқа көрсетемін','Бәрін басынан өзгертемін','Өзгертпеймін, маған ұнайды'],0,'Дизайнер өз талғамына ғана емес, клиенттің мақсатына да жұмыс істейді.'],
+  ['Постердегі мәтін оқылмайды. Себебі неде?',['Мәтін мен фонның түсі ұқсас, контраст аз','Әріп тым үлкен','Постер тым жарқын'],0,'Оқылуы үшін мәтін мен фонның түсі бір-бірінен анық ерекшеленуі керек.']]],
+ I:['Зерттеуші','Деректер талдаушысы немесе ғалым',[
+  ['Балмұздақ көп сатылған айларда суға кетушілер де көбейген. Қандай қорытынды жасайсың?',['Балмұздақ қауіпті','Екеуіне де ыстық ауа райы әсер етуі мүмкін','Кездейсоқтық, зерттеудің қажеті жоқ'],1,'Екі көрсеткіштің бірге өзгеруі біреуі екіншісінің себебі екенін білдірмейді. Бұл — корреляция мен себептің айырмашылығы.'],
+  ['Жаңа оқу әдісі пайдалы ма, соны қалай тексересің?',['Достарымнан сұраймын','Екі топ құрып, біреуі жаңа әдіспен оқиды да, нәтижелерін салыстырамын','Интернеттегі бір пікірге сенемін'],1,'Ғалымдар бақылау тобы бар тәжірибе жасайды.'],
+  ['Сауалнамаға небәрі 8 адам жауап берді. Не дейсің?',['Іріктеме аз, сондықтан қорытындыны сақтықпен жасау керек','Бұл бүкіл елдің пікірі','Нәтижені жасырамын'],0,'Іріктеме аз болса, қорытындыны бүкіл халыққа таратуға болмайды.']]],
+ E:['Кәсіпкер','Шағын бизнесінің иесі',[
+  ['Мектеп жәрмеңкесінде лимонад сатасың. Бірінші не істейсің?',['Сатып алушылардың не қалайтынын сұрап, өзіндік құнын есептеймін','Ең қымбат ыдыстар сатып аламын','Бағаны кездейсоқ қоямын'],0,'Кәсіпкер алдымен сұраныс пен шығынды есептейді.'],
+  ['Командада бір адам өз жұмысын істемей жүр. Не істейсің?',['Онымен жеке сөйлесіп, себебін біліп, нақты міндет пен мерзім келісемін','Бәрінің алдында ұялтамын','Оның жұмысын өзім істеп қоямын'],0,'Жақсы басшы жеке сөйлесіп, нақты келісімге келеді.'],
+  ['Сатылым күрт азайып кетті. Не істейсің?',['Клиенттердің пікірін жинап, өнімді жақсартамын','Жарнаманы толық тоқтатамын','Жай ғана күтемін'],0,'Клиенттің пікірі — кәсіпкер үшін ең маңызды дерек.']]],
+ C:['Бухгалтер','Компания бухгалтері немесе аудиторы',[
+  ['Кестеде: кіріс 120 000 ₸, шығыс 85 000 ₸, қалдық 45 000 ₸. Қайсысы дұрыс емес?',['Қалдық 35 000 ₸ болуы керек','Бәрі дұрыс','Кіріс қате жазылған'],0,'120 000 − 85 000 = 35 000. Бухгалтер әрбір санды тексереді.'],
+  ['200 құжатты қалай ретке келтіресің?',['Күні мен түрі бойынша папкаларға бөліп, тізімін жасаймын','Бәрін бір қорапқа саламын','Маңыздыларын ғана сақтаймын'],0,'Жүйелі сақталған құжатты кез келген уақытта тез табуға болады.'],
+  ['Есеп тапсыруға 1 күн қалды, бір сан сәйкес келмей тұр. Не істейсің?',['Бастапқы құжатпен салыстырып, қатені табамын','Санды өзім ыңғайлап түзеп жазамын','Байқамаған болып қала беремін'],0,'Санды ойдан түзету заңға қайшы. Бухгалтер қатенің бастауын табады.']]]
+};
+const G2=[
+ ['vet',['Менің пациенттерім сөйлей алмайды.','Құралдарым: стетоскоп, вакцина, таразы.','Фермада да, қаладағы клиникада да жұмыс істеймін.'],['Ветеринар','Дәрігер','Агроном','Биотехнолог, химик']],
+ ['cyber',['Мен ешқашан көрмеген адамдармен күресемін.','Күнде желідегі күдікті әрекеттерді бақылаймын.','Құпиясөздің әлсіздігі менің басты жауым.'],['Бағдарламашы','Киберқауіпсіздік маманы','Құқық қорғау қызметкері','Деректер талдаушысы']],
+ ['arch',['Мен салған дүниеде адамдар өмір сүреді.','Сызғыштан бастап 3D бағдарламаға дейін қолданамын.','Әдемілік пен беріктікті бірдей ойлаймын.'],['Дизайнер','Құрылыс инженері','Сәулетші','Машина жасау инженері']],
+ ['acc',['Менің ең жақын досым — кесте.','Бір теңгенің қайда кеткенін таба аламын.','Жыл соңы — менің ең қызу кезім.'],['Қаржыгер, банкир','Аудитор, бухгалтер','Маркетолог','Менеджер, HR маманы']],
+ ['soc',['Мен жалғыз адамды емес, қоғамды зерттеймін.','Сауалнама мен сұхбат — негізгі құралым.','Сандардың артындағы адамдардың мінез-құлқын түсіндіремін.'],['Психолог','Журналист','Әлеуметтанушы','Мұғалім']],
+ ['journ',['Мен сұрақ қоюды ешқашан тоқтатпаймын.','Фактіні кемінде екі дереккөзден тексеремін.','Менің жұмысымды миллиондар оқиды немесе көреді.'],['Журналист','Аудармашы','Филолог, редактор','Маркетолог']],
+ ['agro',['Менің кеңсем — алқап.','Топырақ пен ауа райын бақылаймын.','Дрон мен спутник суреттері — менің көмекшім.'],['Эколог','Агроном','Ветеринар','Энергетик-инженер']],
+ ['psych',['Мен көп сөйлемеймін, көп тыңдаймын.','Адамның ойы мен сезімін зерттеймін.','Менің жұмысымда құпиялылық өте маңызды.'],['Мұғалім','Психолог','Дәрігер','Менеджер, HR маманы']]
+];
+const G3=[
+ ['I','2, 4, 8, 16, ... Келесі сан қандай?',['24','32','30'],1],
+ ['I','Барлық мысық — жануар. Мұрат — мысық. Демек...',['Мұрат — жануар','Барлық жануар — мысық','Ештеңе айтуға болмайды'],0],
+ ['R','Сағат тілімен айналатын тісті дөңгелек көршісін қай бағытқа айналдырады?',['Сағат тіліне қарсы','Сағат тілімен','Айналдырмайды'],0],
+ ['R','Ауыр жәшікті қалай көтерген дұрыс?',['Тізені бүгіп, арқаны тік ұстап','Арқаны еңкейтіп','Бір қолмен, жылдам'],0],
+ ['C','Қай тұжырымда қате бар?',['1 сағат = 60 минут','1 км = 100 м','1 жыл = 12 ай'],1],
+ ['C','Әліпби бойынша қай сөз бірінші тұрады?',['Әлем','Ғалым','Арман'],2],
+ ['S','Досың: «Бүгін ештеңе ұнамай тұр» деді. Ең жақсы жауап қайсы?',['Не болды? Айтқың келсе, тыңдаймын','Маған да ештеңе ұнамайды','Көңіл-күйіңді түзе'],0],
+ ['S','Сыныпқа келген жаңа оқушы жалғыз отыр. Не істейсің?',['Қасына барып, танысамын','Ол өзі біреумен танысады','Басқаларға ол туралы айтамын'],0],
+ ['E','Жобаға 3 күн және 3 адам бар. Ең алдымен не істейсің?',['Мақсатты анықтап, міндеттерді бөлемін','Бірден жұмысқа кірісемін','Соңғы күні бәрін бірге жасаймыз'],0],
+ ['E','Тауар 2 000 ₸-ге алынып, 2 600 ₸-ге сатылды. Пайда қанша?',['2 600 ₸','400 ₸','600 ₸'],2],
+ ['A','Қай түс жылы түстерге жатады?',['Қызғылт сары','Көгілдір','Күлгін'],0],
+ ['A','Қай түстер жұбы бір-біріне ең күшті контраст береді?',['Көк пен көгілдір','Сары мен күлгін','Сұр мен күміс'],1]
+];
+
+let S={ans:{},dream:'',g1:{},g1r:{},g2:0,g3:null,letter:'',chat:[],qi:0};
+const KEY='kasiplab-v1';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+
+/* ---------- scoring ---------- */
+function interest(){const c=Object.fromEntries(O.map(t=>[t,0]));for(const k in S.ans)c[S.ans[k]]+=2;for(const t in S.g1r)c[t]+=S.g1r[t];const m=Math.max(1,...Object.values(c));return Object.fromEntries(O.map(t=>[t,Math.round(100*c[t]/m)]))}
+function hasAbility(){return Object.keys(S.g1).length>0||!!S.g3}
+function ability(){const r={};for(const t of O){let s=0,m=0;if(t in S.g1){s+=S.g1[t]*2;m+=6}if(S.g3){s+=(S.g3[t]||0)*3;m+=6}r[t]=m?Math.round(100*s/m):null}return r}
+function combined(){const i=interest(),a=ability();return Object.fromEntries(O.map(t=>[t,a[t]==null?i[t]:Math.round(i[t]*.65+a[t]*.35)]))}
+function topTypes(o){return O.slice().sort((x,y)=>o[y]-o[x])}
+function hcode(){return topTypes(combined()).slice(0,3).join('')}
+function matchP(p,prof){const w=[3,2,1];let s=0;[...p.code].forEach((t,i)=>s+=w[i]*prof[t]);return Math.round(s/6)}
+function ranked(prof){return P.map(p=>({p,m:matchP(p,prof)})).sort((a,b)=>b.m-a.m)}
+const answered=()=>Object.keys(S.ans).length;
+
+/* ---------- routing ---------- */
+const VIEWS=['home','test','games','map','catalog','ai','market','parents'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);for(const a of $('nav').children)a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);if(v!=='games')stopRace();render(v);scrollTo(0,0)}
+function render(v){({home:rHome,test:rTest,games:rGames,map:rMap,catalog:rCat,ai:rAI,market:rMarket})[v]?.()}
+
+/* ---------- home ---------- */
+function rHome(){$('typeList').innerHTML=O.map(t=>`<div class="card" style="padding:14px 16px"><b style="font-family:Montserrat;font-size:18px">${t} · ${T[t].n}</b><div class="mut small">${T[t].d}</div></div>`).join('');
+ const n=answered();$('homeStatus').textContent=n>=Q.length?`Сауалнама аяқталды. Сенің кодың: ${hcode()}. «Болашақ картам» бөлімін аш.`:n?`Сауалнама: ${n}/${Q.length} сұраққа жауап берілді. Жалғастыра бер!`:'Тіркелудің қажеті жоқ. Жауаптарың тек өз құрылғыңда сақталады.'}
+
+/* ---------- test ---------- */
+function rot(i){const k=(i*2)%6;return O.slice(k).concat(O.slice(0,k))}
+function rTest(){const b=$('testBox'),i=S.qi;
+ const pct=Math.round(100*Math.min(i,Q.length+1)/(Q.length+1));
+ const lv=i<Q.length?Q[i][0]:4;
+ const top=`<div class="row between small mut"><span>${i<Q.length?`Сұрақ ${i+1} / ${Q.length}`:'Соңғы қадам'}</span><span>${pct}%</span></div><div class="prog" style="margin-top:6px"><i style="width:${pct}%"></i></div><div class="lvls">${LV.map((l,k)=>`<span class="${k===lv&&i<=Q.length?'on':''}">${k+1}. ${l}</span>`).join('')}</div>`;
+ if(i<Q.length){const q=Q[i],ks=rot(i).filter(t=>q[2][t]);const L='АӘБВГҒ';
+  b.innerHTML=top+`<div class="qtext">${esc(q[1])}</div><div class="opts">${ks.map((t,k)=>`<button class="opt${S.ans[i]===t?' sel':''}" data-t="${t}"><span class="k">${L[k]}</span><span>${esc(q[2][t])}</span></button>`).join('')}</div><div class="row"><button class="btn o sm" id="qb" ${i?'':'disabled'}>← Артқа</button>${S.ans[i]?'<button class="btn sm" id="qn">Келесі →</button>':''}</div>`;
+  b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{S.ans[i]=o.dataset.t;S.qi=i+1;save();rTest()});
+  $('qb').onclick=()=>{S.qi=Math.max(0,i-1);save();rTest()};$('qn')&&($('qn').onclick=()=>{S.qi=i+1;save();rTest()});
+ }else if(i===Q.length){
+  b.innerHTML=top+`<div class="qtext">Егер ешкім сені сынамаса және қателесуден қорықпасаң, немен айналысар едің?</div><p class="mut">Еркін жауап. Міндетті емес, бірақ AI кеңесші осы арманыңды ескереді.</p><textarea id="dream" placeholder="Мысалы: Балаларға ғылымды қызықты етіп түсіндіретін видеолар түсірер едім...">${esc(S.dream)}</textarea><div class="row" style="margin-top:14px"><button class="btn o sm" id="qb">← Артқа</button><button class="btn y" id="qd">Нәтижені көру</button></div>`;
+  $('dream').oninput=e=>{S.dream=e.target.value;save()};$('qb').onclick=()=>{S.qi=i-1;save();rTest()};$('qd').onclick=()=>{S.qi=i+1;save();location.hash='map'};
+ }else{
+  const c=hcode();b.innerHTML=`<div class="card" style="text-align:center;padding:32px"><span class="chip g">Сауалнама аяқталды</span><div class="code" style="margin:14px 0">${c}</div><p>${[...c].map(t=>T[t].n).join(' · ')}</p><p class="mut">Енді ойындар арқылы қабілетіңді сынап көр, сонда картаң толығырақ болады.</p><div class="row" style="justify-content:center"><a class="btn y" href="#games">Ойындарға өту</a><a class="btn" href="#map">Болашақ картам</a><button class="btn o" id="qr">Қайта тапсыру</button></div></div>`;
+  $('qr').onclick=()=>{S.ans={};S.qi=0;save();rTest()}}}
+
+/* ---------- games ---------- */
+let gTab='g1',g1s=null,g2s=null,g3s=null,timer=null;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{gTab=b.dataset.g;stopRace();rGames()});
+function rGames(){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gTab));({g1:rG1,g2:rG2,g3:rG3})[gTab]()}
+function rG1(){const b=$('gameBox');
+ if(!g1s){b.innerHTML=`<p>Мамандықты таңда да, сол маманның нақты жұмысындағы 3 жағдайды шеш. Соңында бұл жұмыс саған ұнады ма, соны бағала.</p><div class="grid g3">${O.map(t=>{const g=G1[t],d=t in S.g1;return `<button class="card link" data-t="${t}"><span class="chip">${t} · ${T[t].n}</span>${d?`<span class="chip g">✓ ${S.g1[t]}/3</span>`:''}<h3 style="margin-top:8px">${g[0]}</h3><div class="mut small">${g[1]}</div></button>`}).join('')}</div>`;
+  b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{g1s={t:x.dataset.t,k:0,ok:0,pick:null};rG1()});return}
+ const g=G1[g1s.t];
+ if(g1s.k<3){const [q,os,c,fb]=g[2][g1s.k],p=g1s.pick;
+  b.innerHTML=`<div class="qbox"><div class="row between small mut"><span>${g[0]} · тапсырма ${g1s.k+1}/3</span><button class="btn o sm" id="gx">Шығу</button></div><div class="qtext" style="margin-top:12px">${esc(q)}</div><div class="opts" style="grid-template-columns:minmax(0,1fr)">${os.map((o,k)=>`<button class="opt ${p==null?'':k===c?'good':k===p?'bad':''}" data-k="${k}" ${p==null?'':'disabled'}><span class="k">${'АӘБ'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>${p==null?'':`<div class="card" style="border-color:var(--g)"><b>${p===c?'Дұрыс, маманша ойладың!':'Маман басқаша әрекет етер еді.'}</b><p class="mut" style="margin:6px 0 12px">${esc(fb)}</p><button class="btn sm" id="gn">Келесі →</button></div>`}</div>`;
+  $('gx').onclick=()=>{g1s=null;rG1()};
+  b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{g1s.pick=+o.dataset.k;if(g1s.pick===c)g1s.ok++;rG1()});
+  $('gn')&&($('gn').onclick=()=>{g1s.k++;g1s.pick=null;rG1()});return}
+ b.innerHTML=`<div class="qbox card" style="text-align:center;padding:28px"><span class="chip g">${g[0]}: ${g1s.ok}/3 маманша шешім</span><div class="qtext" style="margin:14px 0">Бұл жұмыс саған қаншалықты ұнады?</div><div class="row" style="justify-content:center">${['Ұнамады','Қызық екен','Өте ұнады!'].map((l,k)=>`<button class="btn ${k===2?'y':'o'}" data-r="${[0,1,3][k]}">${l}</button>`).join('')}</div></div>`;
+ b.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>{S.g1[g1s.t]=g1s.ok;S.g1r[g1s.t]=+x.dataset.r;save();toast('Нәтиже картаңа қосылды');g1s=null;rG1()})}
+function rG2(){const b=$('gameBox');
+ if(!g2s){b.innerHTML=`<div class="card"><p>Мамандықтың атауы жасырын. Анықтамаларды оқып, қай мамандық екенін тап. Неғұрлым аз анықтамамен тапсаң, соғұрлым көп ұпай аласың (3, 2 немесе 1).</p><p class="mut small">Ең жақсы нәтижең: ${S.g2} / 24</p><button class="btn y" id="g2go">Бастау</button></div>`;$('g2go').onclick=()=>{g2s={i:0,n:1,sc:0,done:null,order:G2.map((_,k)=>k).sort(()=>Math.random()-.5)};rG2()};return}
+ if(g2s.i>=G2.length){S.g2=Math.max(S.g2,g2s.sc);save();b.innerHTML=`<div class="card qbox" style="text-align:center"><div class="code">${g2s.sc}/24</div><p>${g2s.sc>=18?'Тамаша! Мамандықтарды жақсы білесің.':'Жақсы бастама! Каталогтан мамандықтар туралы көбірек оқып шық.'}</p><div class="row" style="justify-content:center"><button class="btn" id="g2r">Қайта ойнау</button><a class="btn o" href="#catalog">Каталогқа өту</a></div></div>`;$('g2r').onclick=()=>{g2s=null;rG2()};return}
+ const [ans,cl,os]=G2[g2s.order[g2s.i]],right=PB[ans].n,d=g2s.done;
+ b.innerHTML=`<div class="qbox card"><div class="row between small mut"><span>Жұмбақ ${g2s.i+1}/${G2.length}</span><span>Ұпай: ${g2s.sc}</span></div><h3 style="margin-top:12px">Мен кіммін?</h3><ol class="clues">${cl.slice(0,d?3:g2s.n).map(c=>`<li>${esc(c)}</li>`).join('')}</ol><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">${os.map(o=>`<button class="opt ${d&&o===right?'good':d&&o===d.p&&o!==right?'bad':''}" data-o="${esc(o)}" ${d?'disabled':''}><span>${esc(o)}</span></button>`).join('')}</div>${d?`<p><b>${d.ok?`Дұрыс! +${d.pts} ұпай`:`Жауабы: ${right}`}</b> · <span class="mut">ҰБТ: ${esc(PB[ans].ent)}</span></p><button class="btn sm" id="g2n">Келесі →</button>`:`<p class="mut small">Тағы ${3-g2s.n} анықтама қалды</p>`}</div>`;
+ b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{const p=o.dataset.o;if(p===right){const pts=4-g2s.n;g2s.sc+=pts;g2s.done={ok:1,pts,p}}else if(g2s.n<3){g2s.n++;toast('Қате. Тағы бір анықтама ашылды')}else g2s.done={ok:0,p};rG2()});
+ $('g2n')&&($('g2n').onclick=()=>{g2s.i++;g2s.n=1;g2s.done=null;rG2()})}
+function stopRace(){if(timer){clearInterval(timer);timer=null}if(g3s&&!g3s.end)g3s=null}
+function rG3(){const b=$('gameBox');
+ if(!g3s){const r=S.g3;b.innerHTML=`<div class="card"><p>90 секундта 12 шағын тапсырма: логика, техника, тәртіп, эмпатия, шешім қабылдау және түс сезімі. Әр тапсырма бір типке сәйкес келеді, ал жүйе қайсысын жылдам әрі дұрыс орындағаныңды есептейді.</p>${r?`<p class="mut small">Соңғы нәтиже: ${r.total}/12 дұрыс жауап</p>`:''}<button class="btn y" id="g3go">Бастау</button></div>`;
+  $('g3go').onclick=()=>{g3s={i:0,left:90,res:Object.fromEntries(O.map(t=>[t,0])),ok:0,order:G3.map((_,k)=>k).sort(()=>Math.random()-.5),end:false};timer=setInterval(()=>{g3s.left--;const e=$('tm');e&&(e.textContent=g3s.left);if(g3s.left<=0)finishRace()},1000);rG3()};return}
+ if(g3s.end){const r=S.g3;b.innerHTML=`<div class="card qbox"><div class="row between"><h3>Нәтиже: ${r.total}/12</h3><span class="mut small">${r.time} сек</span></div><div class="bars">${O.map(t=>`<div class="r"><span>${T[t].n}</span><span class="t"><i style="width:${r[t]*50}%;background:var(--g)"></i></span><span>${r[t]}/2</span></div>`).join('')}</div><p class="note">Бұл — тек 12 шағын тапсырманың нәтижесі, қабілеттің нақты өлшемі емес.</p><div class="row"><button class="btn" id="g3r">Қайта ойнау</button><a class="btn o" href="#map">Картама қосу</a></div></div>`;$('g3r').onclick=()=>{g3s=null;rG3()};return}
+ const [t,q,os,c]=G3[g3s.order[g3s.i]];
+ b.innerHTML=`<div class="qbox card"><div class="row between"><span class="mut small">${g3s.i+1}/12</span><span class="timer" id="tm" aria-label="Қалған секунд">${g3s.left}</span></div><div class="prog" style="margin:8px 0 16px"><i style="width:${100*g3s.i/12}%"></i></div><div class="qtext">${esc(q)}</div><div class="opts">${os.map((o,k)=>`<button class="opt" data-k="${k}"><span>${esc(o)}</span></button>`).join('')}</div></div>`;
+ b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(+o.dataset.k===c){g3s.res[t]++;g3s.ok++}g3s.i++;if(g3s.i>=G3.length)finishRace();else rG3()})}
+function finishRace(){clearInterval(timer);timer=null;S.g3={...g3s.res,total:g3s.ok,time:90-g3s.left};g3s.end=true;save();if(gTab==='g3'&&location.hash==='#games')rG3()}
+
+/* ---------- map ---------- */
+let pathSel=null;
+function rMap(){const b=$('mapBox'),n=answered();
+ if(n<Q.length){b.innerHTML=`<div class="card" style="text-align:center;padding:36px"><h3>Картаң әлі дайын емес</h3><p class="mut">Болашақ картасы сауалнамадан кейін ашылады (${n}/${Q.length}).</p><a class="btn y" href="#test">${n?'Жалғастыру':'Сауалнаманы бастау'}</a></div>`;return}
+ const I=interest(),A=ability(),C=combined(),tops=topTypes(C),code=tops.slice(0,3).join(''),R=ranked(C);
+ const ia=topTypes(I)[0],ab=hasAbility()?topTypes(Object.fromEntries(O.map(t=>[t,A[t]??0])))[0]:null;
+ const neu=tops.slice(3).find(t=>!code.includes(t));
+ const pick=t=>R.find(x=>x.p.code[0]===t)?.p||R.find(x=>x.p.code.includes(t)).p;
+ const v3=[['Қызығушылығыңа жақын',ia,pick(ia)],['Қабілетіңе жақын',ab||tops[1],pick(ab||tops[1])],['Әлі зерттемеген жаңа бағыт',neu,pick(neu)]];
+ if(!pathSel||!PB[pathSel])pathSel=R[0].p.id;const pp=PB[pathSel];
+ const hidden=ab&&ab!==ia&&!code.startsWith(ab)?`Ойындарда сен <b>${T[ab].n.toLowerCase()}</b> типіне тән тапсырмаларды жақсы орындадың, бірақ сауалнамада бұл бағытты көп таңдамадың. Бұл — өзің байқамаған қабілетің болуы мүмкін. ${esc(R.filter(x=>x.p.code[0]===ab).slice(0,3).map(x=>x.p.n).join(', '))} сияқты мамандықтарды да зерттеп көр.`:ab?`Ойындардағы нәтижең сауалнамадағы қызығушылығыңмен сәйкес келді (${T[ab].n}). Бұл бағытқа деген қызығушылығың нақты іспен де расталады деген сөз.`:'Ойындарды ойнасаң, жүйе тапсырмада байқалған қабілетіңді сауалнамамен салыстырып, «Сен байқамаған қабілет» талдауын жасайды.';
+ b.innerHTML=`
+ <div class="grid g2" style="align-items:start">
+  <div class="card"><span class="mut small">Сенің Холланд кодың</span><div class="code" style="margin:8px 0">${code}</div><p><b>${[...code].map(t=>T[t].n).join(' · ')}</b></p><p class="mut">${T[code[0]].d}</p>
+   <div class="bars">${tops.map(t=>`<div class="r"><span>${T[t].n}</span><span class="t"><i style="width:${C[t]}%;background:var(--s1)"></i></span><span>${C[t]}%</span></div>`).join('')}</div>
+   <p class="note">Пайыздар — сенің жауаптарыңдағы бейімділіктің салыстырмалы индикаторы, нақты баға емес.</p></div>
+  <div class="card"><h3>Қабілеттер картасы</h3><div class="legend"><span><i style="background:var(--s1)"></i>Қызығушылық (сауалнама)</span><span><i style="background:var(--s2)"></i>Байқалған қабілет (ойындар)</span></div><svg class="radar" id="radar" role="img" aria-label="Қызығушылық пен қабілеттің радар диаграммасы"></svg>${hasAbility()?'':'<p class="mut small">Қабілет сызығы ойындардан кейін пайда болады. <a href="#games">Ойындарға өту</a></p>'}</div>
+ </div>
+ <div class="card" style="margin-top:16px;border-color:var(--g)"><h3>Сен байқамаған қабілет</h3><p style="margin:0">${hidden}</p></div>
+ <h3 style="margin-top:28px">Болашақтың 3 нұсқасы</h3>
+ <div class="grid g3">${v3.map(([l,t,p])=>`<button class="card link" data-p="${p.id}"><span class="chip y">${l}</span><h3 style="margin-top:8px">${p.n}</h3><div class="mut small">${T[t].n} типі · ҰБТ: ${esc(p.ent)}</div></button>`).join('')}</div>
+ <h3 style="margin-top:28px">Зерттеуге ұсынылған мамандықтар</h3>
+ <div class="grid g3">${R.slice(0,6).map(x=>`<button class="card link" data-p="${x.p.id}"><div class="match"><b>${x.p.n}</b><span class="chip">${x.p.code}</span></div><div class="meter"><i style="width:${x.m}%"></i></div><div class="mut small" style="margin-top:6px">Сәйкестік индикаторы: ${x.m}% · ${esc(x.p.grp.split(' ')[0])}</div></button>`).join('')}</div>
+ <p class="note">Жүйе «сен міндетті түрде ${esc(R[0].p.n.toLowerCase())} болуың керек» демейді. Тек жауаптарыңда осы бағыттарға сәйкес келетін қызығушылықтар байқалды. Оларды зерттеп көр.</p>
+ <div class="card" style="margin-top:20px"><div class="row between"><h3 style="margin:0">Менің жолым</h3><select id="pathSel" style="max-width:320px" aria-label="Мамандық">${R.map(x=>`<option value="${x.p.id}" ${x.p.id===pathSel?'selected':''}>${x.p.n}</option>`).join('')}</select></div>
+  <div class="path" style="margin-top:16px">
+   <div><b class="n">1</b><div><b>Мектеп кезеңі</b><br><span class="mut">Бейіндік пәндерге назар аудар: ${esc(pp.ent)}. Олимпиадаға, үйірмеге, волонтерлікке қатыс.</span></div></div>
+   <div><b class="n">2</b><div><b>ҰБТ және мамандық таңдау</b><br><span class="mut">Білім беру бағдарламаларының тобы: ${esc(pp.grp)}. Шекті балл мен грант санын жыл сайын <a href="https://testcenter.kz">testcenter.kz</a> сайтынан тексер.</span></div></div>
+   <div><b class="n">3</b><div><b>Университет</b><br><span class="mut">Мысалы: ${esc(pp.uni.join(', '))}. Толық тізім <a href="https://epvo.kz">epvo.kz</a> сайтындағы білім беру бағдарламаларының тізілімінде.</span></div></div>
+   <div><b class="n">4</b><div><b>Практика</b><br><span class="mut">Күнделікті жұмысы: ${esc(pp.day.join(', ').toLowerCase())}. Осы мамандықтың иесімен сөйлесіп, жұмыс орнына барып көр.</span></div></div>
+   <div><b class="n">5</b><div><b>Мансап</b><br><span class="mut">Сала: ${W[pp.w][0]}. Саладағы орташа жалақы ${W[pp.w][1].toLocaleString('ru-RU')} ₸ (stat.gov.kz, III тоқсан 2026). Қиындығы: ${esc(pp.hard.toLowerCase())}.</span></div></div>
+  </div></div>
+ <div class="grid g2" style="margin-top:20px">
+  <div class="card"><h3>Келесі 5 қадам</h3><ol><li>Өзіңе қызық 3 мамандықты каталогтан оқып шық.</li><li>Сол бағыттағы ойындарды ойна.</li><li>Қажетті ҰБТ пәндері мен дағдыларды анықта.</li><li>Университеттердің бағдарламаларын салыстыр.</li><li>Маманмен сұхбаттас немесе кәсіби ортаға барып көр.</li></ol>
+   <div class="row"><a class="btn" href="#ai">AI кеңесшімен талқылау</a><button class="btn o" id="copyRes">Нәтижені көшіру</button></div></div>
+  <div class="card"><h3>Болашақтағы өзіме хат</h3><p class="mut small">Қандай маман болғың келеді? Неден қорқасың? Бір жылдан кейін осы хатты қайта оқы.</p><textarea id="letter" placeholder="Сәлем, болашақтағы мен...">${esc(S.letter)}</textarea><p class="mut small" style="margin-top:6px">Хат тек осы құрылғыда сақталады.</p></div>
+ </div>`;
+ b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{pathSel=x.dataset.p;rMap();$('pathSel').scrollIntoView({behavior:'smooth',block:'center'})});
+ $('pathSel').onchange=e=>{pathSel=e.target.value;rMap()};
+ $('letter').oninput=e=>{S.letter=e.target.value;save()};
+ $('copyRes').onclick=async()=>{const t=`Кәсіп Lab нәтижем\nХолланд коды: ${code} (${[...code].map(t=>T[t].n).join(', ')})\nҰсынылған мамандықтар: ${R.slice(0,6).map(x=>x.p.n).join(', ')}\nМенің жолым: ${pp.n} — ҰБТ: ${pp.ent}`;try{await navigator.clipboard.writeText(t);toast('Көшірілді')}catch(e){toast('Көшіру мүмкін болмады')}};
+ const svg=$('radar');drawRadar(svg,I,hasAbility()?A:null);if(window.ResizeObserver){const ro=new ResizeObserver(()=>drawRadar(svg,I,hasAbility()?A:null));ro.observe(svg)}}
+function drawRadar(svg,I,A){const w=svg.clientWidth||320,h=svg.clientHeight||340,cx=w/2,cy=h/2+4,r=Math.min(w/2-80,h/2-46);if(r<40)return;
+ const pt=(k,v)=>{const a=-Math.PI/2+k*Math.PI/3;return[cx+Math.cos(a)*r*v/100,cy+Math.sin(a)*r*v/100]};
+ const poly=v=>O.map((t,k)=>pt(k,Math.max(4,v[t]??0)).join(',')).join(' ');
+ let s='';for(const g of[25,50,75,100])s+=`<polygon points="${O.map((_,k)=>pt(k,g).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`;
+ O.forEach((t,k)=>{const[x,y]=pt(k,100),[lx,ly]=pt(k,118);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${T[t].n}</text>`});
+ s+=`<polygon points="${poly(I)}" fill="var(--s1)" fill-opacity=".18" stroke="var(--s1)" stroke-width="2.5"/>`;
+ if(A)s+=`<polygon points="${poly(A)}" fill="var(--s2)" fill-opacity=".22" stroke="var(--s2)" stroke-width="2.5"/>`;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=s}
+
+/* ---------- catalog ---------- */
+let fT='';
+function rCat(){$('fType').innerHTML=`<button data-t="" style="${fT?'':'border-color:var(--navy);font-weight:700'}">Барлығы</button>`+O.map(t=>`<button data-t="${t}" style="${fT===t?'border-color:var(--navy);font-weight:700':''}">${t} · ${T[t].n}</button>`).join('');
+ $('fType').querySelectorAll('button').forEach(b=>b.onclick=()=>{fT=b.dataset.t;rCat()});
+ const q=$('q').value.trim().toLowerCase();
+ const list=P.filter(p=>(!fT||p.code[0]===fT)&&(!q||p.n.toLowerCase().includes(q)||p.grp.toLowerCase().includes(q)));
+ $('catList').innerHTML=list.length?list.map(p=>`<details class="card"><summary style="cursor:pointer;list-style:none"><div class="match"><h3 style="margin:0">${p.n}</h3><span class="chip">${p.code}</span></div><div class="mut small" style="margin-top:6px">ҰБТ: ${esc(p.ent)}</div></summary>
+  <div style="margin-top:12px;font-size:15px"><p><b>Бағдарламалар тобы:</b> ${esc(p.grp)}</p><p><b>Бір күндік жұмысы:</b></p><ul style="margin-top:-8px">${p.day.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><p><b>Қиындығы:</b> ${esc(p.hard)}</p><p><b>Сала жалақысы:</b> ${W[p.w][1].toLocaleString('ru-RU')} ₸ <span class="mut small">(${W[p.w][0]}, stat.gov.kz, III тоқсан 2026)</span></p><p><b>Қайда оқуға болады (мысал):</b> ${esc(p.uni.join(', '))}</p><p class="small"><a href="https://epvo.kz">epvo.kz — бағдарламалар тізілімі</a> · <a href="https://testcenter.kz">testcenter.kz — ҰБТ</a></p></div></details>`).join(''):'<p class="mut">Ештеңе табылмады.</p>';
+ if(!$('d1').options.length){const o=P.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');$('d1').innerHTML=o;$('d2').innerHTML=o;$('d1').value='psych';$('d2').value='soc'}
+ rDuel()}
+function rDuel(){const a=PB[$('d1').value],b=PB[$('d2').value];const rows=[['Холланд коды',p=>p.code+' ('+[...p.code].map(t=>T[t].n).join(', ')+')'],['ҰБТ пәндері',p=>p.ent],['Бағдарламалар тобы',p=>p.grp],['Күнделікті жұмысы',p=>p.day.join(', ')],['Қиындығы',p=>p.hard],['Сала жалақысы',p=>W[p.w][1].toLocaleString('ru-RU')+' ₸ ('+W[p.w][0]+')']];
+ $('duel').innerHTML=`<table class="stack"><thead><tr><th>Көрсеткіш</th><th>${a.n}</th><th>${b.n}</th></tr></thead><tbody>${rows.map(([l,f])=>`<tr><td><b>${l}</b></td><td>${esc(f(a))}</td><td>${esc(f(b))}</td></tr>`).join('')}</tbody></table>`}
+$('q').oninput=rCat;$('d1').onchange=rDuel;$('d2').onchange=rDuel;
+
+/* ---------- market ---------- */
+function rMarket(){const e=Object.entries(W).sort((a,b)=>b[1][1]-a[1][1]),m=e[0][1][1];
+ $('sector').innerHTML=e.map(([k,[n,v]])=>`<div class="r ${k==='all'?'avg':''}"><span>${k==='all'?'<b>'+n+'</b>':n}</span><span class="t"><i style="width:${100*v/m}%"></i></span><span class="v">${v.toLocaleString('ru-RU')} ₸</span></div>`).join('')}
+
+/* ---------- AI ---------- */
+let sample=null,busy=false;
+const CHIPS=['Маған сәйкес мамандықтарды анықта','Менің қабілеттерімді талда','Психолог пен әлеуметтанушыны салыстыр','Қазақстанда қайда оқуға болады?','Ата-анам басқа мамандық қалайды','Математика ұнамайды, бірақ жақсы табыс керек'];
+function ctx(){const n=answered();let s=`Сен — «Кәсіп Lab» платформасының AI кәсіби кеңесшісісің. 13–18 жастағы оқушыға тек қазақ тілінде, жылы әрі қарапайым тілмен жауап бер.
+Ережелер:
+- Шешімді оқушыға қалдыр. «Сен міндетті түрде ... болуың керек» деп айтпа. 2–4 ықтимал бағыт ұсынып, айырмашылығын түсіндір.
+- ҰБТ пәндері, бағдарлама тобы, университет және жалақы туралы ТЕК төмендегі каталогқа сүйен. Каталогта жоқ дерек болса, «нақты білмеймін» деп айт та, ресми сайтты ұсын: testcenter.kz (ҰБТ, грант), epvo.kz (бағдарламалар), stat.gov.kz (статистика), enbek.kz (жұмыс орындары). Сандарды ойдан құрастырма.
+- Жалақы — саланың орташа мәні (stat.gov.kz, 2026 жылғы III тоқсан), жас маманның жалақысы бұдан төмен болуы мүмкін екенін айт.
+- Диагноз қойма. Пайыздар — шартты индикатор.
+- Жауапты қысқа жаз (150 сөзге дейін), қажет болса тізім қолдан, соңында бір нақты келесі қадамды ұсын. Markdown белгілерін (#, **) қолданба.
+- Оқушының аты-жөнін, мекенжайын сұрама. Ол қатты күйзеліс немесе қауіп туралы жазса, сенім артатын ересекпен, мектеп психологымен сөйлесуге кеңес бер және 150 нөміріндегі балаларға арналған сенім телефонын айт.
+`;
+ if(n){const C=combined(),I=interest(),A=ability();s+=`\nОқушының профилі (сауалнама ${n}/${Q.length}):\nХолланд коды: ${hcode()}\nҚызығушылық: ${O.map(t=>T[t].n+' '+I[t]+'%').join(', ')}\n`+(hasAbility()?`Ойындардағы байқалған қабілет: ${O.filter(t=>A[t]!=null).map(t=>T[t].n+' '+A[t]+'%').join(', ')}\n`:'Ойындар әлі ойналмаған.\n')+`Ең сәйкес мамандықтар: ${ranked(C).slice(0,6).map(x=>x.p.n+' ('+x.m+'%)').join(', ')}\n`+(S.dream?`Оқушының арманы (өз сөзі): "${S.dream.slice(0,400)}"\n`:'')}
+ else s+='\nОқушы сауалнаманы әлі тапсырмаған. Қажет болса, «Өзіңді таны» бөліміндегі сауалнамадан өтуге шақыр.\n';
+ s+='\nКаталог (атауы | RIASEC коды | бағдарламалар тобы | ҰБТ бейіндік пәндері | сала орташа жалақысы | университет мысалдары):\n'+P.map(p=>`${p.n} | ${p.code} | ${p.grp} | ${p.ent} | ${W[p.w][1]} ₸ (${W[p.w][0]}) | ${p.uni.join(', ')}`).join('\n');
+ return s}
+function offline(m){const l=m.toLowerCase(),n=answered();if(!n)return 'Алдымен «Өзіңді таны» сауалнамасынан өтсең, мен саған жеке талдау жасай аламын. Әзірге «Мамандықтар» бөлімінен 28 мамандықпен таныса аласың.';
+ const C=combined(),R=ranked(C),c=hcode();
+ if(/қабілет/.test(l)){const A=ability();return `Сенің кодың: ${c}. Ең күшті қызығушылығың — ${T[c[0]].n.toLowerCase()} бағыты: ${T[c[0]].d.toLowerCase()}`+(hasAbility()?`\nОйындарда ең жақсы нәтиже: ${topTypes(Object.fromEntries(O.map(t=>[t,A[t]??0])))[0]&&T[topTypes(Object.fromEntries(O.map(t=>[t,A[t]??0])))[0]].n}.`:'\nОйындарды ойнасаң, қабілетіңді де салыстырамын.')}
+ if(/оқу|университет|қайда/.test(l))return R.slice(0,3).map(x=>`${x.p.n}: ҰБТ — ${x.p.ent}; ${x.p.uni.join(', ')}`).join('\n')+'\nГрант пен шекті баллды testcenter.kz сайтынан тексер.';
+ if(/ата-ана|ата ана/.test(l))return 'Бұл жиі кездесетін жағдай. Ата-анаңмен бірге «Болашақ картаңды» қарап шық та, мамандықтарды «Мамандықтар дуэлі» арқылы салыстырыңдар. Олардың мамандығы мен өзің қызығатын мамандықтың ортақ тұстарын іздеңдер. «Ата-ана мен мұғалім» бөлімінде әңгімеге арналған сұрақтар бар.';
+ if(/салыстыр/.test(l))return 'Мамандықтарды «Мамандықтар» бөліміндегі «Мамандықтар дуэлі» құралымен салыстыра аласың: ҰБТ пәндері, күнделікті жұмысы, қиындықтары және саланың жалақысы қатар көрсетіледі.';
+ return `Жауаптарыңа қарағанда, мына бағыттарды зерттеп көруге болады:\n${R.slice(0,5).map((x,k)=>`${k+1}. ${x.p.n} (${x.p.code}) — ҰБТ: ${x.p.ent}`).join('\n')}\nБұл тек ұсыныс. Әрқайсысын «Сынап көр» ойындарында байқап көр.`}
+function rAI(){const m=$('msgs');if(!S.chat.length)S.chat=[{role:'assistant',content:'Сәлем! Мен Кәсіп AI-мын. Болашақ мамандығыңды зерттеуге көмектесемін.'+(answered()>=Q.length?` Сенің Холланд кодың: ${hcode()}. Неден бастаймыз?`:' Сауалнамадан өтсең, жеке талдау жасай аламын. Әзірге не білгің келеді?')}];
+ m.innerHTML='';for(const c of S.chat)addMsg(c.role,c.content);
+ $('aiChips').innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join('');
+ $('aiChips').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent))}
+function addMsg(r,t){const d=document.createElement('div');d.className='m '+(r==='user'?'u':'a');d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
+async function send(t){t=t.trim();if(!t||busy)return;busy=true;$('csend').disabled=true;S.chat.push({role:'user',content:t});addMsg('user',t);$('cin').value='';const d=addMsg('assistant','Ойланып жатырмын...');
+ let out='';
+ if(sample){try{let h=S.chat.slice(-10);while(h.length&&h[0].role!=='user')h=h.slice(1);h=h.map((x,k)=>k===0?{role:'user',content:ctx()+'\n\n---\nОқушы: '+x.content}:x);const r=await sample(h,{modelTier:'default',cache:false,onText:({text})=>{d.textContent=text;$('msgs').scrollTop=1e9}});out=r.text}
+  catch(e){out=e&&e.code==='rate_limited'?'Қазір сұрақтар тым көп. Бір минуттан кейін қайталап көр.':offline(t);if(e&&e.code==='not_granted'){sample=null;setAIState()}}}
+ else out=offline(t);
+ d.textContent=out;S.chat.push({role:'assistant',content:out});if(S.chat.length>40)S.chat=S.chat.slice(-40);save();busy=false;$('csend').disabled=false}
+$('cform').addEventListener('submit',e=>{e.preventDefault();send($('cin').value)});
+$('clearChat').onclick=()=>{S.chat=[];save();rAI()};
+function setAIState(){$('aiState').innerHTML=sample?'<span class="dot"></span>Онлайн · Claude негізінде':'<span class="dot" style="background:var(--y)"></span>Офлайн кеңес режимі (ережелер бойынша)'}
+
+/* ---------- boot ---------- */
+function start(d){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S={...S,...x}}catch(e){}
+ if(d&&d.S)S={...S,...d.S};
+ window.claude?.hot?.snapshot?.(()=>({S}));
+ addEventListener('hashchange',route);route();setAIState();
+ window.claude?.use?.('sample').then(s=>{sample=s;setAIState()}).catch(()=>{})}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
