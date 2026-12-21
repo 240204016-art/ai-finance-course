@@ -571,7 +571,7 @@ function rMarket(){const e=Object.entries(W).sort((a,b)=>b[1][1]-a[1][1]),m=e[0]
 
 /* ---------- AI ---------- */
 // AI серверінің мекенжайы (Cloudflare Worker). Бос болса, офлайн режим қосылады.
-const AI_URL='';
+const AI_URL='https://ai-finance-course.240204016.workers.dev/';
 let sample=null,busy=false;
 const CHIPS=['Маған сәйкес мамандықтарды анықта','Менің қабілеттерімді талда','Психолог пен әлеуметтанушыны салыстыр','Қазақстанда қайда оқуға болады?','Ата-анам басқа мамандық қалайды','Математика ұнамайды, бірақ жақсы табыс керек'];
 function ctx(){return RULES+dataCtx()}
