@@ -78,7 +78,7 @@ export default {
 
     for (const model of MODELS) {
       try {
-        const r = await env.AI.run(model, { messages, max_tokens: 800, temperature: 0.6 });
+        const r = await env.AI.run(model, { messages, max_tokens: 2048, temperature: 0.6 });
         const text = (r && (r.response ?? r.choices?.[0]?.message?.content)) || '';
         if (text.trim()) return json({ text: text.trim(), model }, 200, h);
       } catch (e) {
