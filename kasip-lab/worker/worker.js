@@ -81,7 +81,7 @@ export default {
       try {
         const r = await env.AI.run(model, { messages, max_tokens: 2048, temperature: 0.6 });
         const text = (r && (r.response ?? r.choices?.[0]?.message?.content)) || '';
-        if (text.trim()) return json({ text: text.trim(), model, notes }, 200, h);
+        if (text.trim()) return json({ text: text.trim(), model, notes, ...(body.debug === 'kasip' ? { raw: JSON.stringify({ ...r, response: undefined, choices: r.choices?.map(c => ({ ...c, message: undefined })) }).slice(0, 800) } : {}) }, 200, h);
         notes.push(model + ': бос жауап ' + JSON.stringify(r).slice(0, 300));
       } catch (e) {
         notes.push(model + ': ' + String(e).slice(0, 200));
