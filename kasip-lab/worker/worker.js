@@ -76,12 +76,15 @@ export default {
       ...msgs,
     ];
 
+    const notes = [];
     for (const model of MODELS) {
       try {
         const r = await env.AI.run(model, { messages, max_tokens: 2048, temperature: 0.6 });
         const text = (r && (r.response ?? r.choices?.[0]?.message?.content)) || '';
-        if (text.trim()) return json({ text: text.trim(), model }, 200, h);
+        if (text.trim()) return json({ text: text.trim(), model, notes }, 200, h);
+        notes.push(model + ': бос жауап ' + JSON.stringify(r).slice(0, 300));
       } catch (e) {
+        notes.push(model + ': ' + String(e).slice(0, 200));
         if (String(e).includes('4006') || String(e).toLowerCase().includes('neuron')) {
           return json({ error: 'daily_limit' }, 429, h);
         }
