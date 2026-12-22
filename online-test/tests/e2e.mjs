@@ -164,6 +164,8 @@ try {
   await A.goto(URL0 + "#/settings"); await A.locator("[data-theme-set=dark]").click(); await shot(A, "m-settings-dark"); await A.goto(URL0 + "#/result/" + ID); await A.waitForTimeout(800); await shot(A, "m-result-dark");
   await A.goto(URL0 + "#/settings"); await A.fill("[name=old]", "secret1"); await A.fill("#pw [name=pass]", "secret1"); await A.locator("#pw [type=submit]").click(); await see(A, "Құпия сөз ауысты");
   await A.locator(".topbar [data-menu]").click(); await A.waitForTimeout(300); await A.screenshot({ path: join(OUT, "m-menu.png") }); await A.locator(".sidebar [data-logout]").click(); await see(A, "Мені есте сақта");
+  assert.ok(!(await A.evaluate(() => JSON.stringify(localStorage) + JSON.stringify(sessionStorage))).includes("Арман")); ok("шыққаннан кейін браузерде профиль ізі қалмады");
+  await A.uncheck("[name=keep]"); await login(A, "+7 (701) 000-00-01"); await see(A, "Сәлем, Арман!"); await A.waitForTimeout(500); assert.ok(!(await A.evaluate(() => localStorage["ot-last"]))); await A.reload(); await see(A, "Сәлем, Арман!"); await A.locator(".topbar [data-menu]").click(); await A.locator(".sidebar [data-logout]").click(); await see(A, "Мені есте сақта"); ok("«Мені есте сақта» өшірулі: профиль тек сессияда");
   await login(A, "+7 (701) 000-00-01"); await see(A, "Сәлем, Арман!"); await A.locator(".card [href='#/home'], h1").first().waitFor(); ok("телефонмен қайта кірді");
   await A.setViewportSize({ width: 1280, height: 800 }); await shot(A, "d-home"); await A.goto(URL0 + "#/lessons"); await see(A, "Тапсырылды"); await shot(A, "d-lessons");
   assert.deepEqual(errors, []);

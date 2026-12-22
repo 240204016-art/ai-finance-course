@@ -4,7 +4,7 @@ import { maxScore } from "./score.js";
 import { orderFor } from "./order.js";
 import * as sync from "./sync.js";
 import { S } from "./app.js";
-import { lessonById, loadState } from "./student.js";
+import { lessonById, loadState, forget } from "./student.js";
 import { questionForm, readAnswer, isAnswered, reviewCard, rulesTable } from "./question.js";
 
 const C = window.CONFIG;
@@ -12,7 +12,7 @@ const C = window.CONFIG;
 export async function testPage(v, id) {
   const l = lessonById(id);
   if (!l || S.user.role === "teacher") return v.go("#/lessons");
-  const st = await loadState(id);
+  const st = await loadState(id, { fresh: true });
   if (st.kind === "done" || st.kind === "pending") return v.go("#/result/" + id);
   if (st.kind === "active") return resume(v, id, st);
   if (st.kind === "slides") return v.go("#/slides/" + id);
@@ -33,6 +33,7 @@ export async function testPage(v, id) {
     // Рұқсат берілмесе, басқа құрылғыда басталған болуы мүмкін: төменде серверден оқимыз
     try { await F.setDoc(r, { uid: S.uid, testId: id, startedAt: F.serverTimestamp() }); } catch (x) { if (x.code !== "permission-denied") throw x; } finally { clearTimeout(slow); }
     const offset = (t0 + Date.now()) / 2;
+    forget();
     const attempt = await read("attempts", r.id);
     if (!attempt) throw fail("Тест басталмады. Тест жабық немесе аккаунт бұғатталған.");
     const started = attempt.startedAt.toMillis();
@@ -167,7 +168,7 @@ export async function resultPage(v, id) {
     return;
   }
 
-  const st = await loadState(id);
+  const st = await loadState(id, { fresh: true });
   if (!st.result) return v.go(st.kind === "active" ? "#/test/" + id : "#/lessons");
   const head = html`<h1>${st.test?.title || l.title}</h1><div class="row"><span class="status ok">Мұғалімге жетті</span><span class="muted">${dateText(st.result.submittedAt.toMillis())}</span></div>`;
   if (!st.score) return put(v.root, html`${head}<div class="card center"><h2>Нәтиже әзірге жабық</h2><p>Балл мен талдау мұғалім тестті жапқаннан кейін осы бетте шығады.</p><a class="btn primary" href="#/home">Басты бет</a></div>`);

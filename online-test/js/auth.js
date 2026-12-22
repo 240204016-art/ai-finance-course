@@ -1,6 +1,6 @@
 import { A, F, auth, db, ref, read } from "./db.js";
 import { $, $$, put, html, icon, busy, toast, fail, phoneDigits, validPhone, phoneMask } from "./util.js";
-import { enter } from "./app.js";
+import { enter, remember } from "./app.js";
 
 const C = window.CONFIG;
 let registering = false; // тіркелу біткенше onAuthStateChanged бетті ауыстырмауы үшін
@@ -40,6 +40,7 @@ export function loginPage(root) {
   onSubmit(root, async (f) => {
     const email = await toEmail(f.login.value);
     await A.setPersistence(auth, f.keep.checked ? A.browserLocalPersistence : A.browserSessionPersistence);
+    remember(f.keep.checked);
     await A.signInWithEmailAndPassword(auth, email, f.pass.value);
   });
 }
@@ -78,6 +79,7 @@ export function registerPage(root, half) {
     try {
       if (!u) {
         await A.setPersistence(auth, A.browserLocalPersistence);
+        remember(true);
         u = (await A.createUserWithEmailAndPassword(auth, f.email.value.trim(), f.pass.value)).user;
       }
       const b = F.writeBatch(db);
