@@ -256,3 +256,7 @@ Email, тегі, есімі, сыныбы, нұсқа, әрекет нөмірі
 
 `soz-sheberleri/game.html` — негізгі мазмұн, `soz-sheberleri/index.html` —
 соның толық HTML нұсқасы (GitHub Pages үшін).
+
+## «Онлайн тест» сайты
+
+`online-test/` папкасы: презентация, онлайн тест, қатемен жұмыс, рейтинг және мұғалім кабинеті (Firebase). Нұсқаулық: [online-test/НҰСҚАУЛЫҚ.md](online-test/НҰСҚАУЛЫҚ.md).
