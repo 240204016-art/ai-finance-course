@@ -10,13 +10,25 @@ import { questionForm, readAnswer, isAnswered, reviewCard } from "./question.js"
 const C = window.CONFIG;
 export const lessonById = (id) => C.lessons.find((l) => l.id === id);
 
+// Серверден оқылған дерек 20 секунд есте тұрады: бөлімнен бөлімге өткенде бет бірден ашылады.
+// Тест пен нәтиже беті fresh: true арқылы әрдайым серверден оқиды.
+const cache = new Map();
+export const forget = () => cache.clear();
+sync.onStatus((_, s) => { if (s.status !== "sending") forget(); });
+export function fetchLesson(uid, id, fresh = false) {
+  const k = pairId(uid, id), hit = cache.get(k);
+  if (!fresh && hit && Date.now() - hit.at < 20000) return hit.data;
+  const data = Promise.all([read("results", k), read("attempts", k), readIfAllowed("tests", id), readIfAllowed("keys", id)]);
+  cache.set(k, { at: Date.now(), data });
+  data.catch(() => cache.delete(k));
+  return data;
+}
+
 // Бір сабақтың осы оқушыға қатысты күйі
-export async function loadState(id) {
-  const rid = pairId(S.uid, id), rec = sync.load(S.uid, id);
-  const [result, attempt, test] = await Promise.all([read("results", rid), read("attempts", rid), readIfAllowed("tests", id)]);
+export async function loadState(id, { fresh = false } = {}) {
+  const [result, attempt, test, key] = await fetchLesson(S.uid, id, fresh), rec = sync.load(S.uid, id);
   const st = { id, result, attempt, test, pending: !result && !!rec?.pending };
   if (result && test) {
-    const key = await readIfAllowed("keys", id);
     if (key) { st.key = key.answers; st.score = scoreTest(test.questions, st.key, result.answers); }
     if (attempt) st.used = result.submittedAt.toMillis() - attempt.startedAt.toMillis();
   }

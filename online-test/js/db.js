@@ -1,6 +1,4 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import * as A from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
-import * as F from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { initializeApp, A, F } from "./firebase.js"; // Firebase SDK, жиналуы: npm run build:firebase
 
 const C = window.CONFIG;
 const real = !!C.firebase.apiKey;
@@ -11,7 +9,8 @@ export const emulated = !real && local;
 export let auth, db;
 if (configured) {
   const app = initializeApp(real ? C.firebase : { apiKey: "demo", projectId: C.emulator.projectId });
-  auth = A.getAuth(app);
+  // getAuth емес: ол Google/Facebook кіруіне арналған артық терезе мен скриптті жүктейді
+  auth = A.initializeAuth(app, { persistence: [A.indexedDBLocalPersistence, A.browserLocalPersistence, A.browserSessionPersistence] });
   auth.languageCode = "kk";
   db = F.getFirestore(app);
   if (emulated) {

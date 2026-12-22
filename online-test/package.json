@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "emulators": "firebase emulators:start --project demo-online-test",
+    "build:firebase": "esbuild tools/firebase-entry.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=js/firebase.js",
     "serve": "python3 -m http.server 5500",
     "test:score": "node tests/score.test.mjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-rules \"node tests/rules.test.mjs\"",
@@ -11,7 +12,8 @@
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.0",
-    "firebase": "^12.7.0",
+    "esbuild": "^0.25.0",
+    "firebase": "^13.5.1",
     "firebase-tools": "^14.27.0"
   }
 }
