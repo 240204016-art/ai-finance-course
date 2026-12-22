@@ -9,10 +9,10 @@ window.CONFIG = {
   // Firebase Console → Project settings → Your apps → Web app.
   // Бос тұрғанда сайт компьютердегі Firebase Emulator-мен жұмыс істейді.
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    appId: "",
+    apiKey: "AIzaSyAr1jp75tx0cq3ZWMk4MgmBbXepGl7ty1I",
+    authDomain: "online-test-93657.firebaseapp.com",
+    projectId: "online-test-93657",
+    appId: "1:580807290436:web:fd8e83483e057b7fefd611",
   },
 
   // Сабақтар. id: slides/<id>/ папкасы мен тест JSON-ындағы id бірдей болуы керек.
