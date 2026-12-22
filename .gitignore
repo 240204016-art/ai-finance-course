@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+
+# Онлайн тест: мұғалім файлдары мен дұрыс жауаптар GitHub-қа ЕШҚАШАН түспейді
+materials/
+private/
+node_modules
+*-debug.log

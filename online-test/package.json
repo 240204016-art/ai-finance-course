@@ -1,0 +1,17 @@
+{
+  "name": "online-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "emulators": "firebase emulators:start --project demo-online-test",
+    "serve": "python3 -m http.server 5500",
+    "test:score": "node tests/score.test.mjs",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-rules \"node tests/rules.test.mjs\"",
+    "test:e2e": "firebase emulators:exec --project demo-online-test \"node tests/e2e.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0",
+    "firebase": "^12.7.0",
+    "firebase-tools": "^14.27.0"
+  }
+}

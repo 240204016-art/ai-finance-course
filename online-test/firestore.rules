@@ -1,0 +1,118 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Көмекші функциялар ----------
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function userPath(id) { return /databases/$(database)/documents/users/$(id); }
+    function docPath(col, id) { return /databases/$(database)/documents/$(col)/$(id); }
+    function me() { return get(userPath(uid())).data; }
+    function hasProfile() { return signedIn() && exists(userPath(uid())); }
+    function isTeacher() { return hasProfile() && me().role == 'teacher'; }
+    function isActive() { return hasProfile() && me().blocked == false; }
+    function text(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // ---------- users: өз жазбасы ғана ----------
+    match /users/{id} {
+      allow get: if signedIn() && (uid() == id || isTeacher());
+      allow list: if isTeacher();
+
+      // Тіркелу: role тек student, blocked тек false. Нөмір phones-та осы uid-ке тіркелуі шарт.
+      allow create: if signedIn() && uid() == id
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'email', 'group', 'role', 'blocked', 'seen', 'fixed'])
+        && request.resource.data.role == 'student'
+        && request.resource.data.blocked == false
+        && text(request.resource.data.name, 100)
+        && text(request.resource.data.group, 40)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.phone is string
+        && getAfter(docPath('phones', request.resource.data.phone)).data.uid == uid()
+        && request.resource.data.seen is map
+        && request.resource.data.fixed is map;
+
+      // Оқушы role, blocked, phone, email өрістерін өзгерте алмайды.
+      allow update: if signedIn() && uid() == id
+        && changed().hasOnly(['name', 'group', 'seen', 'fixed'])
+        && text(request.resource.data.name, 100)
+        && text(request.resource.data.group, 40)
+        && request.resource.data.seen is map
+        && request.resource.data.fixed is map;
+
+      // Мұғалім бұғаттайды және қатемен жұмыс тізімін тазалайды. role тек Firebase консолінен өзгереді.
+      allow update: if isTeacher() && changed().hasOnly(['blocked', 'fixed'])
+        && request.resource.data.blocked is bool;
+    }
+
+    // ---------- phones: нөмір бойынша кіру үшін. Тізімін алуға болмайды ----------
+    match /phones/{phone} {
+      allow get: if true;
+      // Жазба бар болса, create емес update болады, ал update жабық: бір нөмір екі рет тіркелмейді.
+      allow create: if signedIn()
+        && phone.matches('^77[0-9]{9}$')
+        && request.resource.data.keys().hasOnly(['email', 'uid'])
+        && request.resource.data.uid == uid()
+        && request.resource.data.email == request.auth.token.email
+        && getAfter(userPath(uid())).data.phone == phone;
+    }
+
+    // ---------- tests: дұрыс жауапсыз сұрақтар ----------
+    match /tests/{testId} {
+      allow get: if isTeacher()
+        || (hasProfile() && (resource.data.open == true || exists(docPath('results', uid() + '_' + testId))));
+      allow list: if isTeacher();
+      allow write: if isTeacher();
+    }
+
+    // ---------- keys: дұрыс жауаптар ----------
+    match /keys/{testId} {
+      allow get: if isTeacher()
+        || (hasProfile()
+            && exists(docPath('results', uid() + '_' + testId))
+            && (get(docPath('tests', testId)).data.showNow == true || get(docPath('tests', testId)).data.open == false));
+      allow list: if isTeacher();
+      allow write: if isTeacher();
+    }
+
+    // ---------- attempts: басталу уақыты, тек бір рет ----------
+    match /attempts/{id} {
+      allow get: if signedIn() && (id.matches('^' + uid() + '_.*$') || isTeacher());
+      allow list: if isTeacher();
+      allow create: if isActive()
+        && request.resource.data.keys().hasOnly(['uid', 'testId', 'startedAt'])
+        && request.resource.data.uid == uid()
+        && request.resource.data.testId is string
+        && id == uid() + '_' + request.resource.data.testId
+        && request.resource.data.startedAt == request.time
+        && get(docPath('tests', request.resource.data.testId)).data.open == true;
+      allow delete: if isTeacher();
+    }
+
+    // ---------- results: тек жауаптар, балл өрісі жоқ, тек бір рет ----------
+    match /results/{id} {
+      allow get: if signedIn() && (id.matches('^' + uid() + '_.*$') || isTeacher());
+      allow list: if isTeacher();
+      // Тест жабылса да, уақыты өтсе де қабылданады: кабинетте «кеш» деп белгіленеді.
+      allow create: if isActive()
+        && request.resource.data.keys().hasOnly(['uid', 'testId', 'answers', 'submittedAt'])
+        && request.resource.data.uid == uid()
+        && request.resource.data.testId is string
+        && id == uid() + '_' + request.resource.data.testId
+        && request.resource.data.answers is map
+        && request.resource.data.answers.size() <= 500
+        && request.resource.data.submittedAt == request.time
+        && exists(docPath('attempts', id));
+      allow delete: if isTeacher();
+    }
+
+    // ---------- leaderboard: мұғалім жариялаған рейтинг ----------
+    match /leaderboard/{testId} {
+      allow read: if signedIn();
+      allow write: if isTeacher();
+    }
+
+    // Қалғанының бәрі жабық.
+  }
+}
